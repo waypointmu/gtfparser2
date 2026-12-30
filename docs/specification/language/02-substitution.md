@@ -22,7 +22,7 @@ A call's argument text is split into words at blanks. Quotes do not group.
 **SUB-4** `%1`…`%n` the nth word (all following digits belong to n); `%*` the argument text with its
 inner spacing and without outer blanks; `%#` the word count; `%0` the macro's name; `%-n` the text
 from word n+1 on; `%L` last word; `%Ln` nth from last; `%-L` all but the last word; `%-Ln` all but
-the last n.
+the last n. In text run by `/eval`, `eval()` or `/repeat`, `%0` is empty. `%{}` is nothing.
 `/def t = /echo [%*] [%#] [%1] [%2] [%3] [%0] [%-1] [%L] [%-L] [%L2]`, `/t   a   b  c  ` =>
 `[a   b  c] [3] [a] [b] [c] [t] [b  c] [c] [a   b] [b]`
 

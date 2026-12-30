@@ -15,15 +15,16 @@ type mode struct {
 }
 
 type compiler struct {
-	in    *Interp
-	buf   *compileBuf
-	p     *Code
-	s     string
-	i     int
-	mode  mode
-	loops []int // enclosing loops, outermost first
-	capt  int   // depth of $(...)
-	tries int   // depth of /try blocks
+	trimEnd bool // drop written blanks at the end of the text being compiled
+	in      *Interp
+	buf     *compileBuf
+	p       *Code
+	s       string
+	i       int
+	mode    mode
+	loops   []int // enclosing loops, outermost first
+	capt    int   // depth of $(...)
+	tries   int   // depth of /try blocks
 	// structured is set while compiling a control structure in literal mode,
 	// where %; separates but nothing is substituted (LEX-14).
 	structured bool
@@ -181,7 +182,11 @@ func (c *compiler) literalLine() {
 		end++
 	}
 	ref := c.commandRef(line[1:end])
-	c.emitConst(c.literal(strings.TrimLeft(line[end:], " \t")))
+	args := strings.TrimLeft(line[end:], " \t")
+	if assigns(strings.ToLower(strings.TrimPrefix(line[1:end], "@"))) {
+		args = bareName(args)
+	}
+	c.emitConst(c.literal(args))
 	c.emit(opCmd, ref)
 }
 
@@ -642,7 +647,9 @@ func (c *compiler) simple(start int) (special string) {
 		return special
 	}
 	mark, at := len(c.p.code), c.i
+	c.trimEnd = assigns(lower)
 	c.template(tmplStatement)
+	c.trimEnd = false
 	if lower == "shift" && !c.mode.literal && len(c.p.code) == mark+1 && c.p.code[mark].op() == opStr && c.p.strs[c.p.code[mark].a()] == "" {
 		c.p.code = c.p.code[:mark]
 		c.emit(opShift, ref)
@@ -653,6 +660,21 @@ func (c *compiler) simple(start int) (special string) {
 	}
 	c.emit(opCmd, ref)
 	return special
+}
+
+// assigns reports a command for which "name " sets name to nothing: written
+// blanks at the end of its text are not one of them (tf trims them).
+func assigns(name string) bool {
+	return name == "set" || name == "let" || name == "setenv"
+}
+
+// bareName is args without its trailing blanks when it is only a name; blanks
+// at the end of a value are part of it.
+func bareName(args string) string {
+	if t := strings.TrimRight(args, " \t"); !strings.ContainsAny(t, "= \t") {
+		return t
+	}
+	return args
 }
 
 // inlineSet compiles "/set name=value" and /let when the name is written out,
@@ -739,6 +761,16 @@ func (c *compiler) inlineTest(ref, kind int32, mark, at int) (ok bool) {
 	e.blanks()
 	if e.i < len(e.s) {
 		e.expected("end of expression")
+	}
+	// A wrong argument count fails this statement only, as a syntax error does.
+	if msg := badArity(c.p.code[guard+2:], func(i int) *Function {
+		x := c.p.calls[i]
+		if x&refNumbered == 0 {
+			return c.in.funcs[c.p.strs[x>>refShift]]
+		}
+		return c.in.fnSlots[x>>refShift]
+	}); msg != "" {
+		e.fail("%s", msg)
 	}
 	e.emit(opDeref, 0)
 	e.emit(opTest, kind)
@@ -855,6 +887,8 @@ func (c *compiler) ordinary(kind tmplKind) int {
 func (c *compiler) template(kind tmplKind) {
 	p := parts{c: c}
 	s := c.s
+	trimEnd := c.trimEnd && kind == tmplStatement
+	c.trimEnd = false
 	for c.i < len(s) {
 		if kind == tmplBrace {
 			if s[c.i] == '}' {
@@ -891,6 +925,9 @@ func (c *compiler) template(kind tmplKind) {
 		j := c.ordinary(kind)
 		p.add(s[c.i:j])
 		c.i = j
+	}
+	if trimEnd && c.i >= len(s) && p.n == 0 && p.keep == 0 {
+		p.lit = bareName(p.lit)
 	}
 	p.end()
 }
@@ -1082,6 +1119,11 @@ func (c *compiler) selectorCode(sel selector) {
 
 // braced compiles {selector} or {selector-default}, after the brace.
 func (c *compiler) braced() {
+	if c.i < len(c.s) && c.s[c.i] == '}' {
+		c.i++
+		c.emitConst(Str("")) // %{} is nothing
+		return
+	}
 	c.operandSelector()
 	s := c.s
 	if c.i < len(s) && s[c.i] == '-' {

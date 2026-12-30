@@ -122,13 +122,15 @@ func (in *Interp) identify(w *WorldDef) error {
 }
 
 // PutWorld adds or changes a definition for the application, and gives the
-// stored record.
+// stored record. A change is as MergeWorld: an empty field leaves what is there.
 func (in *Interp) PutWorld(w WorldDef) (WorldDef, error) {
-	if !w.Temporary {
-		if err := CheckWorldDef(w); err != nil {
+	full := in.redefinition(w)
+	if !full.Temporary {
+		if err := checkRedefinition(w, full); err != nil {
 			return w, err
 		}
 	}
+	w = full
 	h, ok := in.Host.(WorldAdder)
 	if !ok {
 		return w, ErrUnsupported
@@ -167,4 +169,69 @@ func (in *Interp) WorldDefinitions() []string {
 		}
 	}
 	return append(first, rest...)
+}
+
+// MergeWorld is the record a redefinition of old by w gives (WORLD-03): only
+// non-empty fields change, and flags only add. A temporary world for an
+// address, "(...)", stays temporary, as in tf.
+func MergeWorld(old, w WorldDef) WorldDef {
+	keep := func(into *string, from string) {
+		if from != "" {
+			*into = from
+		}
+	}
+	out := old
+	out.Name = w.Name
+	keep(&out.Type, w.Type)
+	keep(&out.Character, w.Character)
+	keep(&out.Password, w.Password)
+	keep(&out.Host, w.Host)
+	keep(&out.Port, w.Port)
+	keep(&out.File, w.File)
+	keep(&out.SrcHost, w.SrcHost)
+	keep(&out.ID, w.ID)
+	keep(&out.DisplayName, w.DisplayName)
+	keep(&out.Game, w.Game)
+	keep(&out.Link, w.Link)
+	// A defaulted charset does not replace one that was named.
+	named := func(d WorldDef) bool { return d.Charset != "" && d.Charset != d.DefaultedCharset }
+	if w.Charset != "" && (named(w) || !named(old)) {
+		out.Charset, out.DefaultedCharset = w.Charset, w.DefaultedCharset
+	}
+	out.NoProxy = old.NoProxy || w.NoProxy
+	out.TLS = old.TLS || w.TLS
+	out.Echo = old.Echo || w.Echo
+	out.Temporary = old.Temporary && (w.Temporary || strings.HasPrefix(old.Name, "("))
+	if len(w.Options) > 0 {
+		out.Options = map[string]string{}
+		for _, m := range []map[string]string{old.Options, w.Options} {
+			for k, v := range m {
+				out.Options[k] = v
+			}
+		}
+	}
+	return out
+}
+
+// redefinition is the record to store for w: merged with the world of that
+// name if there is one, so that a host is never handed a partial record that
+// would blank what it holds.
+func (in *Interp) redefinition(w WorldDef) WorldDef {
+	if old, ok := in.findWorld(w.Name); ok && strings.EqualFold(old.Name, w.Name) {
+		return MergeWorld(old, w)
+	}
+	return w
+}
+
+// checkRedefinition is CheckWorldDef for the change w, which gives the record
+// full: the name is judged with the address as given, so that a "(...)" world
+// can have its type set, and the address as it will be.
+func checkRedefinition(w, full WorldDef) error {
+	if err := CheckWorldDef(w); errors.Is(err, ErrWorldName) {
+		return err
+	}
+	if (full.Host == "") != (full.Port == "") {
+		return fmt.Errorf("world %s: %w.", full.Name, ErrWorldAddress)
+	}
+	return nil
 }

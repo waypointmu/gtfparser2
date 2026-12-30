@@ -601,12 +601,7 @@ func (in *Interp) quoteSource(c *Call, kind byte, source string) (out lineQueue,
 		if err := in.Policy.Check(who, "process"); err != nil {
 			return out, 1, err
 		}
-		sh, ok := in.Host.(ShellHost)
-		if !ok {
-			return out, 1, errUnsupported
-		}
-		lines, status, err := sh.Shell(source)
-		in.dirs = nil // it may have changed links
+		lines, status, err := in.shell(source)
 		return lineQueue{lines: lines}, status, err
 	case '`':
 		// The command runs with substitution, now, with its output kept.

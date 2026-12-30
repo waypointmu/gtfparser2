@@ -19,6 +19,7 @@ type extState struct {
 	files     map[string]int // every file loaded, by resolved path, by loadRank
 	fileOrder []string
 	jailFiles map[*perm.Jail]string // the file each jail was loaded from
+	jailRanks map[*perm.Jail]int    // the lane each was loaded at
 	required  map[*loading]bool
 	echoOff   bool // /localecho off
 	watch     [2]watchSetting

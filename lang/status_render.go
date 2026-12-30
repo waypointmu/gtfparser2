@@ -20,6 +20,8 @@ func (in *Interp) RenderStatus(row, width int, value func(name string) (string, 
 	if len(fields) == 0 || width <= 0 {
 		return "", nil
 	}
+	in.drawing++
+	defer func() { in.drawing-- }()
 	pad, _ := utf8.DecodeRuneInString(in.text("status_pad"))
 	if pad == utf8.RuneError || pad < ' ' || in.Width.String(string(pad)) != 1 {
 		pad = ' '

@@ -34,7 +34,8 @@ type TraceEvent struct {
 }
 
 // Trace subscribes to kinds, for names containing name (any if ""). No kinds
-// turns tracing off.
+// turns tracing off. A status row is redrawn all the time, so what drawing it
+// runs is traced only when a name asks for it.
 func (d *Debugger) Trace(kinds TraceKind, name string) {
 	d.traceMask, d.traceName = kinds, strings.ToLower(name)
 	if d.attached() {
@@ -43,6 +44,9 @@ func (d *Debugger) Trace(kinds TraceKind, name string) {
 }
 
 func (d *Debugger) emit(e TraceEvent) {
+	if d.in.drawing > 0 && d.traceName == "" {
+		return
+	}
 	if d.hooks.Trace != nil && strings.Contains(strings.ToLower(e.Name), d.traceName) {
 		d.hooks.Trace(e)
 	}

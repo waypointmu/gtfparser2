@@ -146,7 +146,9 @@ never read for paths (`ImportEnvironment` is the host's call). `TFHELP` is an or
   as data. `StatusRow(row, width, value)` draws a status row (width in screen columns, SEAM-APP-70).
 - **SEAM-APP-69** `Sockets()` lists connections with state, host, port, address and login flag; an application
   without a `SocketHost` reports the last three with `SetSocket`. `DefineWorld` refuses with `ErrWorldName`
-  or `ErrWorldAddress`. `SetFeature` and `SetLocalEcho` tell the engine what the application can do and does.
+  or `ErrWorldAddress`. A redefinition, by a script or by `DefineWorld` or `PutWorld`, changes only the fields
+  given (WORLD-03): the engine merges it with the record `WorldList` has and passes the host's `AddWorld` the
+  whole result. To clear a field, change the host's own record. `SetFeature` and `SetLocalEcho` tell the engine what the application can do and does.
 
 - **SEAM-APP-72** `Platform.NoKeyboard` says there is no keyboard to press keys on. The zero value means there
   is one. Scripts read `%gtf_keyboard` (`1` or `0`; unset before any `SetPlatform`, which

@@ -34,7 +34,7 @@ func (in *Interp) newFrame(kind frameKind, ret retKind) *frame {
 	if len(x.frames) > in.floor {
 		p := x.top()
 		f.out, f.input, f.args, f.scope, f.who = p.out, p.input, p.args, p.scope, p.who
-		f.lib = p.lib
+		f.lib, f.unnamed = p.lib, p.unnamed
 		f.status = p.status
 		f.hush, f.unseen = p.hush, p.unseen
 	} else {
@@ -46,6 +46,7 @@ func (in *Interp) newFrame(kind frameKind, ret retKind) *frame {
 			}
 		}
 	}
+	f.unnamed = f.unnamed || kind == fEval
 	return f
 }
 
@@ -1049,7 +1050,7 @@ func (in *Interp) pushMacro(m *Macro, args *argList, ret retKind, who *perm.Prin
 	}
 	f := in.newFrame(fMacro, ret)
 	prev := f.who
-	f.p, f.args, f.name, f.who, f.lib = p, args, m.Name, who, m.lib
+	f.p, f.args, f.name, f.who, f.lib, f.unnamed = p, args, m.Name, who, m.lib, false
 	if in.enumOn(in.vMecho) {
 		f.hush, f.unseen = m.has('i'), !in.sees(in.entryWho, m)
 	}

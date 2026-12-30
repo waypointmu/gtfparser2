@@ -291,17 +291,11 @@ func (e *Engine) SetWorldNameMessage(words func(name string) string) {
 	e.in.SetWorldNameMessage(words)
 }
 
-// DefineWorld adds or changes a world definition. A refused one gives
-// ErrWorldName or ErrWorldAddress.
+// DefineWorld adds or changes a world definition, as PutWorld: in a change, an
+// empty field leaves what is there. A refused one gives ErrWorldName or
+// ErrWorldAddress.
 func (e *Engine) DefineWorld(w WorldDef) error {
-	if err := lang.CheckWorldDef(w); err != nil {
-		return err
-	}
-	h, ok := e.host.(WorldAdder)
-	if !ok {
-		return ErrUnsupported
-	}
-	_, err := h.AddWorld(w)
+	_, err := e.PutWorld(w)
 	return err
 }
 
@@ -708,7 +702,7 @@ func (h *seamHost) AddWorld(w WorldDef) (bool, error) {
 		return s.AddWorld(w)
 	}
 	if i := h.def(w.Name); i >= 0 {
-		h.defs[i] = merge(h.defs[i], w)
+		h.defs[i] = lang.MergeWorld(h.defs[i], w)
 		return true, nil
 	}
 	h.defs = append(h.defs, w)

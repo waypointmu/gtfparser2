@@ -8,3 +8,15 @@ IDs `SEAM-STATE-*`.
 (containers come back as lists, maps or sets), definitions of user rank and below, histories,
 processes, and the worlds when the engine keeps them. It holds world passwords. Connections are not
 state: the application calls `Connected` again.
+
+- **SEAM-STATE-14** Also saved: open log files the engine writes itself (a host's own logger keeps its
+  own), the status rows, the `/lcd` directory and the origins of each saved definition and process.
+- **SEAM-STATE-15** Of the policy, what narrows is saved: restriction levels (everyone's and each
+  origin's), denied capabilities and commands, protections, locks, reserved library names and the seal.
+  Loading adds them to what the start files have set up, after everything else is back. It loosens
+  nothing and gives nothing the system lane. Allowances and lane declarations are the start files' to
+  make again. An entry comes back with the authority of the least trusted code that had a part in it.
+- **SEAM-STATE-16** A state written by another engine cannot be read (`ErrStateIncompatible`). To move a
+  running session from one, the application starts the new engine as at any start, keeps its
+  connections and calls `Connected` for each (which raises `CONNECT` again). What the old engine held
+  only in memory has to be written out by it first, with `/save` and `/saveworld`.

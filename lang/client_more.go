@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/waypointmu/gtfparser2/perm"
 	"github.com/waypointmu/gtfparser2/vfs"
 )
 
@@ -200,13 +201,21 @@ func (in *Interp) lcd(c *Call) Value {
 	if in.restricted(c.f.who, 2) {
 		return c.err("%s", errRestricted)
 	}
+	if err := in.changeDir(c.f.who, dir); err != nil {
+		return c.err("%s", err)
+	}
+	return Int(1)
+}
+
+// changeDir makes dir the /lcd directory, if who may read it and it is one.
+func (in *Interp) changeDir(who *perm.Principal, dir string) error {
 	abs := in.abs(in.inDir(dir))
 	real, err := in.rewrite(abs)
 	if err != nil {
-		return c.err("%s", loadError(dir, err))
+		return errors.New(loadError(dir, err))
 	}
-	if err := in.Policy.Check(c.f.who, "fs:read:"+real); err != nil {
-		return c.err("%s", err)
+	if err := in.Policy.Check(who, "fs:read:"+real); err != nil {
+		return err
 	}
 	check := errUnsupported
 	switch h := in.FS.(type) {
@@ -219,10 +228,10 @@ func (in *Interp) lcd(c *Call) Value {
 		check = h.CheckDir(real)
 	}
 	if check != nil {
-		return c.err("%s", loadError(dir, check))
+		return errors.New(loadError(dir, check))
 	}
 	in.ext.dir = abs
-	return Int(1)
+	return nil
 }
 
 // shell runs a command through the host, with the /lcd directory and the

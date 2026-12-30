@@ -153,9 +153,10 @@ func (in *Interp) foreground() string {
 	return in.front
 }
 
-// checkDef applies WORLD-02 and WORLD-12 to a definition.
-func (in *Interp) checkDef(w WorldDef) bool {
-	if err := CheckWorldDef(w); err != nil {
+// checkDef applies WORLD-02 and WORLD-12 to the change w, which gives the
+// record full.
+func (in *Interp) checkDef(w, full WorldDef) bool {
+	if err := checkRedefinition(w, full); err != nil {
 		if errors.Is(err, ErrWorldName) {
 			in.reportIn("addworld", "%s", in.badName(w.Name, err.Error()))
 		} else {

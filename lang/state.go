@@ -4,7 +4,9 @@ package lang
 // one run of itself to the next. The format is this engine's own.
 //
 // Saved: global variables, the definitions of user rank and below, histories,
-// processes and the world definitions it is given. Not saved: System and Admin
+// processes, the world definitions it is given, what narrows the policy (restriction
+// levels, denials, protections, locks), open log files, the status rows and the
+// /lcd directory. Not saved: System and Admin
 // definitions and those of jails and packages (the boot loads them again),
 // compiled code, breakpoints, traces, suspended runs, open files and world
 // variables, which last as long as a session. The text holds world passwords:
@@ -48,6 +50,16 @@ type savedState struct {
 	History savedHistory `json:"history"`
 	Procs   []savedProc  `json:"procs,omitempty"`
 	Worlds  []WorldDef   `json:"worlds,omitempty"`
+
+	Policy *perm.Narrowing `json:"policy,omitempty"`
+	Logs   []savedLog      `json:"logs,omitempty"`
+	Status [][]StatusField `json:"status,omitempty"`
+	Dir    string          `json:"dir,omitempty"` // /lcd
+}
+
+type savedLog struct {
+	Selector string `json:"selector"`
+	Path     string `json:"path"`
 }
 
 type savedVar struct {
@@ -64,6 +76,7 @@ type savedMacro struct {
 	Options []savedOpts `json:"options,omitempty"`
 	Lib     string      `json:"lib,omitempty"`
 	Lane    string      `json:"lane"`
+	Origins []string    `json:"origins,omitempty"`
 }
 
 type savedOpts struct {
@@ -92,19 +105,22 @@ type savedProc struct {
 	Disp     disposition   `json:"disp,omitempty"`
 	Lane     string        `json:"lane"`
 	Lib      string        `json:"lib,omitempty"`
+	Origins  []string      `json:"origins,omitempty"`
 }
 
 // savedLane is the lane an entry of who's is restored in; "" if it is not saved.
-func savedLane(who *perm.Principal) string {
+// It goes by the whole chain: what less trusted code had a part in does not
+// come back with its author's authority.
+func (in *Interp) savedLane(who *perm.Principal) string {
 	switch {
 	case who == nil:
 		return perm.Untrusted
 	case who.Jailed() || who.Unit() != nil || who.SelfRank() >= perm.RankAdmin:
 		return ""
-	case who.SelfRank() >= perm.RankUser:
+	case who.Rank() >= perm.RankUser:
 		return perm.User
 	}
-	return perm.Untrusted
+	return in.Policy.LaneName(who)
 }
 
 func (in *Interp) busy() bool { return in.held != nil || len(in.ex.frames) > 0 }
@@ -117,12 +133,12 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 	s := savedState{Magic: stateMagic, Format: StateFormat, Front: in.front, IDs: in.worldIDs, Worlds: worlds}
 	for _, name := range slices.Sorted(maps.Keys(in.vars)) {
 		c := in.vars[name]
-		if !c.isSet || c.hostOnly || c.hidden != 0 || c.set == in.reg.builtin || c.special != nil && c.global.String() == c.special.Default {
+		if !c.isSet || c.hostOnly || c.hidden != 0 || c.set == in.reg.builtin || c.special != nil && c.global.String() == c.special.Default && !c.export {
 			continue
 		}
 		lane := perm.User
 		if c.owner != nil {
-			lane = savedLane(c.owner)
+			lane = in.savedLane(c.owner)
 		}
 		if lane != "" {
 			c.global.share()
@@ -130,12 +146,16 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 		}
 	}
 	for _, m := range in.Macros() {
-		lane := savedLane(m.Principal)
+		lane := in.savedLane(m.Principal)
 		if lane == "" {
 			continue
 		}
-		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane}
+		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane, Origins: m.Principal.Origins()}
 		for _, o := range m.Options {
+			// "the current world" is the one it was then.
+			if o.Letter == 'w' && (o.Arg == "" || o.Arg == "+") {
+				o.Arg = m.spec.world
+			}
 			sm.Options = append(sm.Options, savedOpts{string(o.Letter), o.Arg})
 		}
 		s.Macros = append(s.Macros, sm)
@@ -160,13 +180,18 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 	}
 	now := in.Now()
 	for _, p := range in.procs {
-		lane := savedLane(p.who)
+		lane := in.savedLane(p.who)
 		if lane == "" || p.dead || p.event != nil {
 			continue
 		}
 		s.Procs = append(s.Procs, savedProc{p.Quote, p.World, p.Interval, max(p.Next.Sub(now), 0), p.Left, p.Command,
-			p.OnPrompt, p.lines.lines, p.prefix, p.disp, lane, p.lib})
+			p.OnPrompt, p.lines.lines, p.prefix, p.disp, lane, p.lib, p.who.Origins()})
 	}
+	s.Policy = in.Policy.Narrowing()
+	for _, f := range in.logs {
+		s.Logs = append(s.Logs, savedLog{f.selector, f.path})
+	}
+	s.Status, s.Dir = in.status[:], in.ext.dir
 	return json.NewEncoder(w).Encode(s)
 }
 
@@ -198,11 +223,14 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 		return nil, fmt.Errorf("%w: %v", ErrStateCorrupt, err)
 	}
 	enter := func(lane string) *perm.Principal {
-		if lane != perm.User {
+		if lane == perm.Admin || lane == perm.System {
 			lane = perm.Untrusted // never more than recorded, never above user
 		}
 		return in.Policy.Enter(perm.Source{Channel: perm.Restore, Recorded: lane})
 	}
+	// The worlds of -w macros may be added only after this: see compileSpec.
+	in.restoring = true
+	defer func() { in.restoring = false }()
 	in.worldIDs = in.worldIDs || s.IDs
 	in.restoreVars(s.Vars, enter)
 
@@ -228,7 +256,7 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 		if have[key(m.Name, m.Body, m.Options)] {
 			continue
 		}
-		who := enter(sm.Lane)
+		who := in.Policy.WithOrigins(enter(sm.Lane), sm.Origins)
 		in.entry(who, func() { in.define(m, who) })
 	}
 
@@ -253,12 +281,47 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 		in.lastPID++
 		in.procs = append(in.procs, &Process{PID: in.lastPID, Quote: p.Quote, World: p.World, Interval: p.Interval,
 			Next: now.Add(p.Wait), Left: p.Left, Command: p.Command, OnPrompt: p.OnPrompt, lines: lineQueue{lines: p.Lines},
-			prefix: p.Prefix, disp: p.Disp, lib: p.Lib, who: enter(p.Lane).Stored(), Site: in.hostSite()})
+			prefix: p.Prefix, disp: p.Disp, lib: p.Lib, who: in.Policy.WithOrigins(enter(p.Lane), p.Origins).Stored(), Site: in.hostSite()})
 	}
 	if s.Front != "" {
 		in.SetFront(s.Front)
 	}
+	in.restoreSession(&s, enter(perm.User))
+	// Last, so that it does not refuse what is being put back.
+	in.Policy.Narrow(s.Policy)
 	return s.Worlds, nil
+}
+
+// restoreSession puts back the status rows, the /lcd directory and the logs
+// the engine writes itself.
+func (in *Interp) restoreSession(s *savedState, who *perm.Principal) {
+	for row, fields := range s.Status {
+		if row < statusRows && !slices.Equal(in.status[row], fields) {
+			in.setStatus(row, fields)
+		}
+	}
+	if s.Dir != "" {
+		if err := in.changeDir(who, s.Dir); err != nil {
+			in.warn("% /lcd: " + err.Error())
+		}
+	}
+	if _, own := in.logger().(fileLogs); !own {
+		return
+	}
+	for _, l := range s.Logs {
+		if slices.ContainsFunc(in.logs, func(f logFile) bool { return strings.EqualFold(f.selector, l.Selector) }) {
+			continue
+		}
+		path, err := in.filePath(who, l.Path, "fs:write")
+		if err == nil {
+			err = in.appendFile(path, "")
+		}
+		if err != nil {
+			in.warn("% /log: " + err.Error())
+			continue
+		}
+		in.logs = append(in.logs, logFile{l.Selector, path})
+	}
 }
 
 // restoreVars sets the saved globals. A container comes back as a list or a
@@ -293,7 +356,11 @@ func (in *Interp) restoreVars(vars []savedVar, enter func(string) *perm.Principa
 			v = d
 		}
 		c := in.varCell(sv.Name)
-		if c.hostOnly || c.global.String() == sv.Value && c.isSet {
+		if c.hostOnly {
+			continue
+		}
+		if c.global.String() == sv.Value && c.isSet {
+			c.export = c.export || sv.Export
 			continue
 		}
 		who := enter(sv.Lane)

@@ -114,7 +114,10 @@ func addworldWords(s string) (words []string, ok bool) {
 	return words, true
 }
 
-// WorldAdder is a Host that lets a script define worlds.
+// WorldAdder is a Host that lets a script define worlds. AddWorld stores the
+// record given in place of any of that name: the engine has merged a
+// redefinition with what WorldList holds. A host that is not a WorldLister gets
+// only what the redefinition named, and must merge it itself (MergeWorld).
 type WorldAdder interface {
 	AddWorld(WorldDef) (redefined bool, err error)
 }
@@ -196,16 +199,23 @@ func (in *Interp) addworld(c *Call) Value {
 		_, _, _, ok := gameAddress(words[i])
 		return ok
 	}
-	if len(words) >= 2 && strings.EqualFold(w.Name, "default") || !url(0) && (url(2) || len(words) >= 4) {
+	// The words go into these in turn, and the rest name the file.
+	var fields []*string
+	switch {
+	case strings.EqualFold(w.Name, "default"): // it has no address
+		fields = []*string{&w.Character, &w.Password}
+	case !url(0) && (url(2) || len(words) >= 4):
 		w.Character, w.Password, words = words[0], words[1], words[2:]
+		fallthrough
+	default:
+		fields = []*string{&w.Host, &w.Port}
+		if url(0) {
+			fields = fields[:1]
+		}
 	}
-	if url(0) {
-		w.Host, words = words[0], words[1:]
-	} else {
-		for _, field := range []*string{&w.Host, &w.Port} {
-			if len(words) > 0 {
-				*field, words = words[0], words[1:]
-			}
+	for _, field := range fields {
+		if len(words) > 0 {
+			*field, words = words[0], words[1:]
 		}
 	}
 	w.File = strings.Join(words, " ")
@@ -225,9 +235,11 @@ func (in *Interp) addWorld(cmd string, w WorldDef) bool {
 		w.DefaultedCharset = in.text("default_charset")
 		w.Charset = w.DefaultedCharset
 	}
-	if !in.checkDef(w) {
+	full := in.redefinition(w)
+	if !in.checkDef(w, full) {
 		return false
 	}
+	w = full
 	// A copied entry of a world file carries another world's id. No world is
 	// dropped for that: it gets an id of its own.
 	if id := w.ID; in.identify(&w) != nil {

@@ -116,23 +116,24 @@ type savedIO struct {
 }
 
 type frame struct {
-	p      *Proto
-	who    *perm.Principal // authority of the running code
-	pc     int
-	stmt   int // index of the current statement
-	base   int // value stack height on entry
-	kind   frameKind
-	ret    retKind
-	own    scope
-	scope  *scope
-	args   *argList
-	out    sink
-	input  *stream
-	saved  []savedIO
-	status Value
-	value  Value // the value of the last command that produced one (EXP-25)
-	isFunc bool  // called as name()
-	negate bool  // called as /!name
+	unnamed bool // evaluated text, and what it opens: %0 is empty
+	p       *Proto
+	who     *perm.Principal // authority of the running code
+	pc      int
+	stmt    int // index of the current statement
+	base    int // value stack height on entry
+	kind    frameKind
+	ret     retKind
+	own     scope
+	scope   *scope
+	args    *argList
+	out     sink
+	input   *stream
+	saved   []savedIO
+	status  Value
+	value   Value // the value of the last command that produced one (EXP-25)
+	isFunc  bool  // called as name()
+	negate  bool  // called as /!name
 	// hush marks the body of an invisible macro, unseen one that whoever
 	// started the run may not read: neither is traced by %mecho.
 	hush, unseen bool
@@ -392,6 +393,9 @@ func (in *Interp) selectorValue(f *frame, s selector) Value {
 	case selCount:
 		return Int(int64(a.count()))
 	case selName:
+		if f.unnamed {
+			return Str("")
+		}
 		return Str(a.name)
 	case selFrom:
 		return a.after(s.n)

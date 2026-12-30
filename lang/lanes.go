@@ -337,6 +337,7 @@ func (in *Interp) UnloadJail(j *perm.Jail) {
 	for jail := range in.ext.jailFiles {
 		if jail.Dead() {
 			delete(in.ext.jailFiles, jail)
+			delete(in.ext.jailRanks, jail)
 		}
 	}
 	in.procs = slices.DeleteFunc(in.procs, func(p *Process) bool {

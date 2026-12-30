@@ -90,3 +90,4 @@ here are additive (PROP-00).
 |---|---|---|
 | DBG-80 | `%mecho` keeps its behaviour (`%mprefix` repeated by depth; invisible macros only with `all`). | output unchanged |
 | DBG-81 | Structured trace by kind (macro, command, trigger match, send, variable, Lua/JS call, refusal) with time, script, line, lane; selectable and bounded. | trace sends only -> only sends |
+| DBG-82 | Drawing a status row, which happens all the time, is traced only when the trace names what to look for. | trace everything, redraw -> no events; trace `gtf__more_field`, redraw -> its calls |

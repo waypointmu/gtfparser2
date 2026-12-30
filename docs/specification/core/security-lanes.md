@@ -140,6 +140,7 @@ Names are the ones Lua and JavaScript packages use; TF adds names only for thing
 | JAIL-13 | A jail's limits (budgets, send rate 50 per second, disable after 3 breaches in 60 s) follow those of packages. | 100 sends in one second -> excess dropped |
 
 | JAIL-14 | Exception to JAIL-06: jailed code may call macros of libraries loaded outside the jail (the standard library, other `-lib` libraries). Such a macro runs as jail code: the jail's lane, grants, world and variables; it sees no more than the jail does. It is not a way out. | jail without `send` calls a library macro that sends -> refused; with `send` it reaches only the jail's world |
+| JAIL-15 | Loading a file into a jail again, for the same world, replaces the earlier jail and everything it created (JAIL-12), unless a higher lane loaded that one. With `-o` it is not run again. | load twice -> its trigger runs once |
 
 ## 10. Grants and the permission store
 

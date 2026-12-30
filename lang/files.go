@@ -133,12 +133,7 @@ func (in *Interp) openStream(who *perm.Principal, name, mode string) (*stream1, 
 		if err := in.Policy.Check(who, "process"); err != nil {
 			return nil, err
 		}
-		sh, ok := in.Host.(ShellHost)
-		if !ok {
-			return nil, errors.New("not supported by this client")
-		}
-		lines, status, err := sh.Shell(name)
-		in.dirs = nil // it may have changed links
+		lines, status, err := in.shell(name)
 		if err != nil {
 			return nil, err
 		}

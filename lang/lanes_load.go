@@ -120,6 +120,14 @@ func (in *Interp) loadWith(c *Call, s loadSpec, name string) Value {
 			return c.err("%s", err)
 		}
 		in.noteUnit(u)
+		// Loading a file again replaces what it made, as /load does outside a
+		// jail: without this every trigger would run once more. A lane does
+		// not remove what a higher one loaded.
+		for old, p := range in.ext.jailFiles {
+			if p == path && jail.Replaces(old) && in.ext.jailRanks[old] <= who.Rank() {
+				in.UnloadJail(old)
+			}
+		}
 	}
 	if s.lib != "" {
 		if s.protect != "" {
@@ -141,9 +149,9 @@ func (in *Interp) loadWith(c *Call, s loadSpec, name string) Value {
 	if jail != nil {
 		in.jails = append(in.jails, jail)
 		if in.ext.jailFiles == nil {
-			in.ext.jailFiles = map[*perm.Jail]string{}
+			in.ext.jailFiles, in.ext.jailRanks = map[*perm.Jail]string{}, map[*perm.Jail]int{}
 		}
-		in.ext.jailFiles[jail] = path
+		in.ext.jailFiles[jail], in.ext.jailRanks[jail] = path, who.Rank()
 	}
 	pushed := in.pushLoad(fl, c.ret, s.quiet)
 	if s.silent {

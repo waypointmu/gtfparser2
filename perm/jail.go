@@ -74,6 +74,12 @@ func (pol *Policy) NewJail(loader, code *Principal, s JailSpec) (*Principal, *Ja
 // Unload kills the jail: everything it still holds is refused (JAIL-12).
 func (j *Jail) Unload() { j.dead = true }
 
+// Replaces reports that j takes the place of o when a file is loaded again:
+// they are for the same world, inside the same jail.
+func (j *Jail) Replaces(o *Jail) bool {
+	return j.parent == o.parent && strings.EqualFold(j.World, o.World)
+}
+
 // Dead reports that the jail or a parent was unloaded.
 func (j *Jail) Dead() bool {
 	for ; j != nil; j = j.parent {

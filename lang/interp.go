@@ -72,6 +72,8 @@ type Interp struct {
 	lastStream int
 	status     [statusRows][]StatusField
 	// diagnostics counts them; statusFailed is what stopped a status field.
+	drawing      int  // status rows being drawn (debug_trace.go)
+	restoring    bool // LoadState is putting definitions back
 	diagnostics  int
 	statusFailed map[string]string
 	// watched is each world's latest lines, for /watchdog; watcher is who

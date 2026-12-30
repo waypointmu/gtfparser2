@@ -22,6 +22,8 @@ and afterwards the global is `new`.
 [literal]
 
 **LVAR-6** `/set name` prints `% name=value` or `% name not set globally` [literal].
+A blank left after the name, as when a substitution gave nothing (`/set v %*` with no arguments),
+sets it to the empty string; written blanks at the end of a statement do not count.
 
 **LVAR-7** `/let` creates or changes a local in the current scope. Creating one that hides a global
 warns (hook SHADOW) [literal, two spaces after `Warning:`]

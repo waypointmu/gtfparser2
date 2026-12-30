@@ -277,22 +277,35 @@ func (in *Interp) link(c *Code, buf *compileBuf) (*Proto, error) {
 		p.calls = append(p.calls, site)
 	}
 	// Argument counts of built-ins reject the whole text (FN-C03).
-	if len(p.calls) > 0 {
-		for pc := 0; pc < len(c.code); pc++ {
-			o := c.code[pc].op()
-			if o == opCall {
-				if fn := p.calls[c.code[pc].a()].fn; fn != nil {
-					if msg := fn.arity(int(c.code[pc+1])); msg != "" {
-						return nil, &SyntaxError{Msg: fn.Name + ": " + msg}
-					}
-				}
-			}
-			if o.wide() {
-				pc++
-			}
+	if msg := badArity(c.code, func(i int) *Function { return p.calls[i].fn }); msg != "" {
+		return nil, &SyntaxError{Msg: msg}
+	}
+	// So does /@ with the name of no built-in (LMAC-14).
+	for i, r := range p.cmds {
+		if r.builtin && c.cmds[i]&refNumbered == 0 && r.cell.builtin == nil && !in.Policy.Protected() {
+			return nil, &SyntaxError{Msg: r.name + ": not a builtin command"}
 		}
 	}
 	return p, nil
+}
+
+// badArity is the complaint about the first call in code that gives a built-in
+// the wrong number of arguments, or "".
+func badArity(code []instr, fn func(call int) *Function) string {
+	for pc := 0; pc < len(code); pc++ {
+		o := code[pc].op()
+		if o == opCall {
+			if f := fn(int(code[pc].a())); f != nil {
+				if msg := f.arity(int(code[pc+1])); msg != "" {
+					return f.Name + ": " + msg
+				}
+			}
+		}
+		if o.wide() {
+			pc++
+		}
+	}
+	return ""
 }
 
 // verify checks that code is safe to run: every index and jump is in range and

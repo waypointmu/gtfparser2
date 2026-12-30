@@ -308,7 +308,9 @@ func (c *Call) expr(text string, ret retKind) Value {
 	return Value{}
 }
 
-// assignment splits "name", "name=value" or "name value".
+// assignment splits "name", "name=value" or "name value". A blank after the
+// name makes it an assignment even of nothing: written blanks at the end of a
+// statement are trimmed, so one is left only when a substitution gave nothing.
 func assignment(args string) (name, value string, has, spacedEq bool) {
 	i := 0
 	for i < len(args) && args[i] != '=' && args[i] != ' ' && args[i] != '\t' {
@@ -322,7 +324,7 @@ func assignment(args string) (name, value string, has, spacedEq bool) {
 		return name, args[i+1:], true, false
 	}
 	value = strings.TrimLeft(args[i:], " \t")
-	return name, value, value != "", strings.HasPrefix(value, "=")
+	return name, value, true, strings.HasPrefix(value, "=")
 }
 
 func (c *Call) set(local bool) Value {

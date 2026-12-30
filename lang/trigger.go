@@ -250,7 +250,7 @@ func (in *Interp) compileSpec(m *Macro, who *perm.Principal) (result error) {
 					return fmt.Errorf("No world %s", o.Arg)
 				}
 			default:
-				if h, ok := in.Host.(WorldHost); ok && !h.HasWorld(o.Arg) {
+				if h, ok := in.Host.(WorldHost); ok && !in.restoring && !h.HasWorld(o.Arg) {
 					return fmt.Errorf("No world %s", o.Arg)
 				}
 				s.world = o.Arg

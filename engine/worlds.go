@@ -103,47 +103,6 @@ func (e *Engine) TempWorld(host, port string, tls bool) (WorldDef, error) {
 // WorldDefinitions is the lines of a world file.
 func (e *Engine) WorldDefinitions() []string { return e.in.WorldDefinitions() }
 
-// merge is a redefinition (WORLD-03): only non-empty fields change, and flags
-// only add.
-func merge(old, w WorldDef) WorldDef {
-	keep := func(into *string, from string) {
-		if from != "" {
-			*into = from
-		}
-	}
-	out := old
-	out.Name = w.Name
-	keep(&out.Type, w.Type)
-	keep(&out.Character, w.Character)
-	keep(&out.Password, w.Password)
-	keep(&out.Host, w.Host)
-	keep(&out.Port, w.Port)
-	keep(&out.File, w.File)
-	keep(&out.SrcHost, w.SrcHost)
-	keep(&out.ID, w.ID)
-	keep(&out.DisplayName, w.DisplayName)
-	keep(&out.Game, w.Game)
-	keep(&out.Link, w.Link)
-	// A defaulted charset does not replace one that was named.
-	named := func(d WorldDef) bool { return d.Charset != "" && d.Charset != d.DefaultedCharset }
-	if w.Charset != "" && (named(w) || !named(old)) {
-		out.Charset, out.DefaultedCharset = w.Charset, w.DefaultedCharset
-	}
-	out.NoProxy = old.NoProxy || w.NoProxy
-	out.TLS = old.TLS || w.TLS
-	out.Echo = old.Echo || w.Echo
-	out.Temporary = old.Temporary && w.Temporary
-	if len(w.Options) > 0 {
-		out.Options = map[string]string{}
-		for _, m := range []map[string]string{old.Options, w.Options} {
-			for k, v := range m {
-				out.Options[k] = v
-			}
-		}
-	}
-	return out
-}
-
 // socketsOf are the open sockets of a world, the world itself or "name#n".
 func (h *seamHost) socketsOf(world string) []string {
 	return slices.DeleteFunc(slices.Clone(h.conns), func(k string) bool {
