@@ -73,7 +73,7 @@ with `'`, `"` or a backquote.
 
 ```session
 > /list back
-% 414: /def -p5 -aB -mglob -t'* waves.' back = wave %1
+% 415: /def -p5 -aB -mglob -t'* waves.' back = wave %1
 << Ann waves.
 >> wave Ann
 Ann waves.
@@ -151,9 +151,9 @@ Returns the number of the last macro listed, 0 if none.
 
 ```session
 > /list hp*
-% 414: /def hp_low = flee
+% 415: /def hp_low = flee
 > /list -s -t* eat
-% 415: (trig) 'You are hungry.' eat
+% 416: (trig) 'You are hungry.' eat
 ```
 
 For lists by kind use [`/listtrig`, `/listgag`](../gtflib/definitions.md#listing) and friends.
@@ -193,8 +193,8 @@ Removes by number, which is how to remove an unnamed macro. Find the number with
 
 ```session
 > /list -t*
-% 414: /def -p1 -mglob -t'noise' = /echo noise heard
-> /undefn 414
+% 415: /def -p1 -mglob -t'noise' = /echo noise heard
+> /undefn 415
 << noise
 noise
 ```

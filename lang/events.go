@@ -291,7 +291,10 @@ func (in *Interp) emitCommand(c *Call) Value {
 	args := strings.TrimLeft(c.Args, " \t")
 	world := in.Here()
 	if strings.HasPrefix(args, "-w") {
-		word, rest, _ := strings.Cut(args, " ")
+		word, rest, err := cutOption(args, "w")
+		if err != nil {
+			return in.reportOption("EMIT", err)
+		}
 		if word[2:] != "" {
 			world = word[2:]
 		}

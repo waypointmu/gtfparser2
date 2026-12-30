@@ -112,6 +112,7 @@ command 110 loadcall
 command 111 color_on
 command 112 color_off
 command 113 ref
+command 114 ~yield_to_host
 function 0 abs
 function 1 acos
 function 2 asin

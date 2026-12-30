@@ -101,7 +101,11 @@ func (in *Interp) setScoped(who *perm.Principal, c *VarCell, w *workspace, v Val
 // setWorkspace is /set -w[world] [name[=value]].
 func (c *Call) setWorkspace(args string) Value {
 	in := c.In
-	word, rest := cutBlank(args)
+	word, rest, err := cutOption(args, "w")
+	if err != nil {
+		return in.reportOption("SET", err)
+	}
+	rest = strings.TrimLeft(rest, " \t")
 	name, value, has, _ := assignment(rest)
 	w, ok := c.workspaceFor(word[2:], has)
 	if !ok {
@@ -149,7 +153,10 @@ func (c *Call) setWorkspace(args string) Value {
 // unsetWorkspace is /unset -w[world] name.
 func (c *Call) unsetWorkspace(args string) Value {
 	in := c.In
-	word, name := cutBlank(args)
+	word, name, err := cutOption(args, "w")
+	if err != nil {
+		return in.reportOption("UNSET", err)
+	}
 	w, ok := c.workspaceFor(word[2:], true)
 	if !ok {
 		return Int(0)

@@ -578,6 +578,16 @@ func (in *Interp) registerInterop() {
 	in.command0("interop", in.interopCommand).dataToo = true
 	in.command0("offer", in.offerCommand)
 	in.command0("unoffer", in.unofferCommand)
+	// /~yield_to_host name... lets a library's macros stand aside for commands
+	// of the same name that the application gives, whenever it gives them.
+	in.command0("~yield_to_host", func(c *Call) Value {
+		for _, name := range strings.Fields(c.Args) {
+			if m := in.lookup(in.cmdCell(name), c.f.who); m != nil && in.Policy.CheckModify(c.f.who, m.def()) == nil {
+				m.yields = true
+			}
+		}
+		return Int(1)
+	})
 	in.dataFn("interop", 2, 2, func(c *Call, a []Value) (Value, error) {
 		return in.now(in.interopEval(c.f.who, a[0].String(), a[1].String()))
 	})

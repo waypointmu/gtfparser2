@@ -196,7 +196,7 @@ yes
 
 ```session
 > /listgag
-% 414: /def -p0 -ag -mglob -t'*spam*'
+% 415: /def -p0 -ag -mglob -t'*spam*'
 ```
 
 ## Purging

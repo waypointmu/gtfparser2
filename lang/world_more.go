@@ -344,7 +344,10 @@ func (in *Interp) visibleWorlds(c *Call) []WorldDef {
 func isDefault(w WorldDef) bool { return strings.EqualFold(w.Name, "default") }
 
 func (in *Interp) saveworld(c *Call) Value {
-	opts, file := options(c.Args)
+	opts, file, ok := c.options("")
+	if !ok {
+		return Int(0)
+	}
 	appendTo := slices.Contains(opts, "a")
 	if file == "" {
 		m := in.lookup(in.cmds["worldfile"], c.f.who)
@@ -398,7 +401,10 @@ func (in *Interp) saveworld(c *Call) Value {
 }
 
 func (in *Interp) listworlds(c *Call) Value {
-	opts, pattern := options(c.Args)
+	opts, pattern, ok := c.options("TmS")
+	if !ok {
+		return Int(0)
+	}
 	temp, short, saved := false, false, false
 	sortBy, kind, style := "name", "", MatchGlob
 	if in.vMatching.isSet {
@@ -512,7 +518,10 @@ const noRelay = "% Relay connections are not supported on this platform."
 // connect is /connect [-lqxfbaL] [-r [relay]] [name | host port | URL]. -L,
 // connect from this computer, is what happens anyway.
 func (in *Interp) connect(c *Call) Value {
-	opts, rest := options(c.Args)
+	opts, rest, ok := c.options("")
+	if !ok {
+		return Int(0)
+	}
 	r := ConnectRequest{Quiet: in.enumOn(in.varCell("quiet"))}
 	viaRelay, relay := false, ""
 	for _, o := range opts {
@@ -666,7 +675,10 @@ func (in *Interp) cycle(c *Call, n int) int {
 
 // fg is /fg [-n] [-s] [-q] [-l] [-<] [->] [-c<n>] [world].
 func (in *Interp) fg(c *Call) Value {
-	opts, name := options(c.Args)
+	opts, name, ok := c.options("c")
+	if !ok {
+		return Int(0)
+	}
 	name = strings.TrimSpace(name)
 	none, silent, quiet := false, false, false
 	step := 0
@@ -734,7 +746,10 @@ func (in *Interp) fg(c *Call) Value {
 }
 
 func (in *Interp) listsockets(c *Call) Value {
-	opts, pattern := options(c.Args)
+	opts, pattern, ok := c.options("TmS")
+	if !ok {
+		return Int(0)
+	}
 	short := slices.Contains(opts, "s")
 	var match Matcher
 	if pattern = strings.TrimSpace(pattern); pattern != "" {
@@ -908,7 +923,10 @@ func (in *Interp) registerWorldOps() {
 	in.command0("listsockets", in.listsockets)
 	in.command0("liststreams", in.liststreams)
 	in.command0("prompt", func(c *Call) Value {
-		opts, text := options(c.Args)
+		opts, text, ok := c.options("a")
+		if !ok {
+			return Int(0)
+		}
 		for _, o := range opts {
 			if o == "p" {
 				s, ok := decodeAttr(text)
@@ -923,7 +941,10 @@ func (in *Interp) registerWorldOps() {
 		return Bool(in.setPrompt(c, text))
 	})
 	in.command0("substitute", func(c *Call) Value {
-		opts, text := options(c.Args)
+		opts, text, ok := c.options("a")
+		if !ok {
+			return Int(0)
+		}
 		attrs, decode := "", false
 		for _, o := range opts {
 			switch {

@@ -528,7 +528,10 @@ func (in *Interp) registerInput() {
 		if err := in.Policy.Check(c.f.who, "log"); err != nil {
 			return c.err("%s", err)
 		}
-		opts, target := options(c.Args)
+		opts, target, ok := c.options("w")
+		if !ok {
+			return Int(0)
+		}
 		selector := ""
 		if len(opts) > 0 {
 			selector = "-" + opts[len(opts)-1]

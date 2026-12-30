@@ -8,7 +8,7 @@
 /if (clock_format =~ "") /set clock_format=%H:%M%; /endif
 /set status_field_defaults=@more:8:Br :1 @world :1 @read:6 :1 @active:11 :1 @log:5 :1 @mail:6 :1 insert:6 :1 kbnum:4 :1 @clock:5
 
-/set status_std_int_more=status_int_more()
+/set status_std_int_more=gtf__more_field()
 /set status_std_int_world=fg_world() =~ "" ? "(no world)" : strcat(!is_open(fg_world()) ? "!" : "",  fg_world())
 /set status_std_int_read=nread() ? "(Read)" : ""
 /set status_std_int_active=nactive() ? strcat("(Active:", pad(nactive(), 2), ")") : ""
@@ -19,6 +19,12 @@
 
 ;; A count in at most four columns.
 /def -i gtf__count = /result {1} < {2} ? {1} : strcat({1} / 1000, "k")
+
+;; The @more field is empty unless output is limited or paused.
+/def -i gtf__more_field = \
+  /@limit%; \
+  /if (!{?} & !morepaused()) /result ""%; /endif%; \
+  /result status_int_more()
 
 ;; Text for the @more field.
 /def -i status_int_more = \

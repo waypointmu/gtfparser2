@@ -79,25 +79,23 @@
 
 /def -i -F -q -pmaxpri -mglob -T'{}' -h'LOGIN' ~default_login_hook = /~gtf_login_connect
 
-;;; Telnet worlds answer the server's prompts.
+;;; Telnet worlds answer the server's prompts. The library's PROMPT hooks are
+;;; quiet (-q), so they only look: the prompt reaches the client as it came.
 /def -i -F -q -pmaxpri -mglob -T'{telnet|telnet.*}' -h'WORLD' ~world_hook_telnet = /set lp=on
 
 ;; The first prompt after connecting turns local echo back on.
 /def -i -F -q -pmaxpri -mglob -T'{telnet|telnet.*}' -h'CONNECT' ~con_hook_telnet = \
-  /def -i -n1 -F -pmaxpri -h'PROMPT *' -w'%1' ~gtfrt_echo_%1 = \
-    /set localecho=on%%; \
-    /(prompt({*}))
+  /def -i -n1 -F -q -pmaxpri -h'PROMPT *' -w'%1' ~gtfrt_echo_%1 = /set localecho=on
 
 /def -i -F -q -pmaxpri -mglob -T'{telnet|telnet.*}' -h'LOGIN' ~login_hook_telnet = \
   /let _world=%1%; \
   /foreach _ask,_field in map_new("login","character", "password","password")%; \
-    /def -i -n1 -F -pmaxpri -mregexp -h'PROMPT (?i)^%{_ask}: *$$' -w'%{_world}' ~gtfrt_%{_ask}_%{_world} = \
+    /def -i -n1 -F -q -pmaxpri -mregexp -h'PROMPT (?i)^%{_ask}: *$$' -w'%{_world}' ~gtfrt_%{_ask}_%{_world} = \
       /(send(world_info("%{_field}")))%; \
   /done
 
 ;; A password prompt is never echoed.
-/def -i -F -pmaxpri -mregexp -T'^telnet(\\..*)?$$' -h'PROMPT [Pp]assword: *$$' ~telnet_passwd = \
-  /(prompt({*}))%; \
+/def -i -F -q -pmaxpri -mregexp -T'^telnet(\\..*)?$$' -h'PROMPT [Pp]assword: *$$' ~telnet_passwd = \
   /set localecho=off%; \
   /def -i -n1 -F -q -pmaxpri -h'SEND' ~gtfrt_echo_on = /set localecho=on
 
@@ -112,7 +110,7 @@
 
 /def -i -F -q -pmaxpri -mglob -T'{}' -h'CONNECT' ~detect_worldtype_hook = \
   /let _safe=$[gtf__inert({1})]%; \
-  /def -i -F -pmaxpri -h'PROMPT *' -w'%1' ~gtfrt_detect_%1 = /~gtfrt_detect %{_safe} %%*%; \
+  /def -i -F -q -pmaxpri -h'PROMPT *' -w'%1' ~gtfrt_detect_%1 = /~gtfrt_detect %{_safe} %%*%; \
   /repeat -5 1 /@purge -i -msimple ~gtfrt_detect_%{_safe}
 
 /def -i ~gtfrt_detect = \
@@ -126,8 +124,7 @@
     /@addworld -T%{_type} %{_world}%; \
     /set lp=on%; \
     /if (_type =~ "telnet") /set localecho=on%; /endif%; \
-  /endif%; \
-  /(prompt(_prompt))
+  /endif
 
 ;;; Proxy
 /def -i ~gtf_default_proxy_connect = /result strcat("telnet ", world_info("host"), " ", world_info("port"))

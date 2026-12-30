@@ -188,7 +188,11 @@ func (in *Interp) statusOptions(c *Call, letters string) (o statusOptions, rest 
 	o.pad = 1
 	rest = strings.TrimLeft(c.Args, " \t")
 	for len(rest) > 1 && rest[0] == '-' {
-		word, r, _ := strings.Cut(rest, " ")
+		word, r, err := cutOption(rest, "ABrs")
+		if err != nil {
+			c.In.reportOption(strings.ToUpper(c.Name), err)
+			return o, "", false
+		}
 		rest = strings.TrimLeft(r, " \t")
 		if word == "--" {
 			break

@@ -22,10 +22,17 @@ type host struct {
 	ops         []engine.OpRequest
 	worlds      []engine.WorldDef
 	prompts     []string
+	sentTo      func(world string)
 }
 
-func (h *host) Echo(line string)         { h.shown = append(h.shown, line) }
-func (h *host) Send(_, line string) bool { h.sent = append(h.sent, line); return true }
+func (h *host) Echo(line string) { h.shown = append(h.shown, line) }
+func (h *host) Send(world, line string) bool {
+	h.sent = append(h.sent, line)
+	if h.sentTo != nil {
+		h.sentTo(world)
+	}
+	return true
+}
 func (h *host) StartOp(r engine.OpRequest) error {
 	h.ops = append(h.ops, r)
 	return nil

@@ -28,6 +28,7 @@ type Macro struct {
 	spec      trigSpec
 
 	lib      string // library it was loaded as part of
+	yields   bool   // a command the application gives under this name wins
 	exported bool   // /protect -export: runs with its owner's authority
 	shared   bool   // /export inside a jail
 

@@ -463,8 +463,11 @@ func (in *Interp) recallOptions(args string) (o recallSpec, rest string, err err
 	}
 	rest = strings.TrimLeft(args, " \t")
 	for len(rest) > 0 && rest[0] == '-' {
-		var word string
-		word, rest = optionWord(rest)
+		word, r, err := cutOption(rest, "wtamfABC")
+		if err != nil {
+			return o, rest, err
+		}
+		rest = strings.TrimLeft(r, " \t")
 		if word == "-" || word == "--" {
 			return o, rest, nil
 		}
@@ -920,12 +923,11 @@ func (in *Interp) recordline(c *Call) Value {
 	codes := false
 	rest := strings.TrimLeft(c.Args, " \t")
 	for len(rest) > 0 && rest[0] == '-' {
-		word := rest
-		if i := strings.IndexAny(rest, " \t"); i >= 0 {
-			word, rest = rest[:i], rest[i+1:] // one blank: the text keeps the rest
-		} else {
-			rest = ""
+		word, r, err := cutOption(rest, "wta")
+		if err != nil {
+			return in.reportOption("RECORDLINE", err)
 		}
+		rest = r // one blank: the text keeps the rest
 		if word == "-" || word == "--" {
 			break
 		}
@@ -996,8 +998,11 @@ func (in *Interp) histsizeCommand(c *Call) Value {
 	var sel histSelector
 	rest := strings.TrimSpace(c.Args)
 	for len(rest) > 0 && rest[0] == '-' {
-		var word string
-		word, rest = optionWord(rest)
+		word, r, err := cutOption(rest, "w")
+		if err != nil {
+			return in.reportOption("HISTSIZE", err)
+		}
+		rest = strings.TrimLeft(r, " \t")
 		if word == "-" || word == "--" {
 			break
 		}

@@ -944,7 +944,10 @@ func (in *Interp) triggerCommand(c *Call) Value {
 	global, only, listing := false, false, false
 	world, event := in.Here(), ""
 	for strings.HasPrefix(args, "-") && len(args) > 1 {
-		word, rest, _ := strings.Cut(args, " ")
+		word, rest, err := cutOption(args, "wh")
+		if err != nil {
+			return in.reportOption("TRIGGER", err)
+		}
 		args = strings.TrimLeft(rest, " \t")
 		if word == "--" {
 			break

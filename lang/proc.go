@@ -370,7 +370,11 @@ func (in *Interp) procOptions(c *Call, quote bool) (o procOptions, rest string, 
 	rest = strings.TrimLeft(c.Args, " \t")
 	o.delay = -1
 	for strings.HasPrefix(rest, "-") && len(rest) > 1 {
-		word, r, _ := strings.Cut(rest, " ")
+		word, r, err := cutOption(rest, "wd")
+		if err != nil {
+			in.reportOption(strings.ToUpper(c.Name), err)
+			return o, "", false
+		}
 		rest = strings.TrimLeft(r, " \t")
 		if word == "--" {
 			break

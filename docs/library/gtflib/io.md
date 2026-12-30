@@ -204,7 +204,8 @@ js(code)     /js code
 ```
 
 Run Lua or JavaScript. `lua()` and `js()` are macros of this file; `/lua` and `/js` run them.
-They work only if the application has the language.
+They work only if the application has the language. An application that has its own `/lua` or `/js`
+command gets that one instead.
 
 ```session
 > /lua return 1

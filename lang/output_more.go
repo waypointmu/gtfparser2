@@ -82,7 +82,10 @@ func (in *Interp) echoCommand(c *Call) Value {
 		}
 	}
 	for strings.HasPrefix(args, "-") {
-		word, rest, _ := strings.Cut(args, " ")
+		word, rest, err := cutOption(args, "aw")
+		if err != nil {
+			return in.reportOption("ECHO", err)
+		}
 		if word == "-" || word == "--" {
 			args = rest
 			break
@@ -177,7 +180,10 @@ func (in *Interp) sendCommand(c *Call) Value {
 	raw, hooks, all := false, false, false
 	world, kind := "", ""
 	for strings.HasPrefix(text, "-") {
-		word, rest, _ := strings.Cut(text, " ")
+		word, rest, err := cutOption(text, "wT")
+		if err != nil {
+			return c.In.reportOption("SEND", err)
+		}
 		text = rest
 		if word == "-" || word == "--" {
 			break

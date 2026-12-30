@@ -324,7 +324,7 @@ admin> /def leak=/set copy=%apikey
 % copy=s3cret
 admin> /def fixed=/echo the key is s3cret
 > /list fixed
-% 415: /def fixed = /echo the key is s3cret
+% 416: /def fixed = /echo the key is s3cret
 ```
 
 A rule on a variable holds for every name `var_alias()` gives it, and `var_alias()` refuses a name

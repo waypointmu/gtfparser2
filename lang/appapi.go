@@ -221,8 +221,12 @@ func (in *Interp) noteLimit(op, args string) {
 		}
 		rest := strings.TrimLeft(args, " \t")
 		for strings.HasPrefix(rest, "-") {
-			word, r := optionWord(rest)
-			rest = r
+			word, r, err := cutOption(rest, "am")
+			if err != nil {
+				in.reportOption("LIMIT", err)
+				return
+			}
+			rest = strings.TrimLeft(r, " \t")
 			if word == "-" || word == "--" {
 				break
 			}

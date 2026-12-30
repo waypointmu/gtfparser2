@@ -34,7 +34,7 @@ refused. Named keys (arrows, function keys) are better set up by defining `key_<
 ```session
 > /setup
 > /list -i -b'^Xw'
-% 415: /def -b'^Xw' = who
+% 416: /def -b'^Xw' = who
 ```
 
 (The number depends on your script. Listing bindings needs `-i` here.)

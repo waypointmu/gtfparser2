@@ -3,7 +3,8 @@
 Extends PROP-50..54. The engine contains no Lua or JS: a host registers each language through a seam.
 
 Core: `/interop [-v<var>] <lang> <code>`, `interop(lang, code)`, `interop_call(lang, "module#fn", args...)`.
-`/lua`, `/js`, `lua()`, `js()` are library macros over them (`gtflib/io.tf`). `/calllua` keeps its meaning.
+`/lua`, `/js`, `lua()`, `js()` are library macros over them (`gtflib/io.tf`);
+a `/lua` or `/js` command the application registers takes the place of the macro. `/calllua` keeps its meaning.
 
 | Lua / JS value | TF value |
 |---|---|

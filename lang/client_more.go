@@ -23,7 +23,10 @@ func (in *Interp) listvar(c *Call) Value {
 		style = MatchStyle(in.vMatching.global.n)
 	}
 	for strings.HasPrefix(args, "-") {
-		word, rest, _ := strings.Cut(args, " ")
+		word, rest, err := cutOption(args, "m")
+		if err != nil {
+			return in.reportOption("LISTVAR", err)
+		}
 		args = strings.TrimLeft(rest, " \t")
 		if word == "-" || word == "--" {
 			break

@@ -80,24 +80,6 @@ func arg(a []Value, i int) string {
 	return ""
 }
 
-// options splits the leading "-x" words from a command's arguments. "-" or
-// "--" ends them.
-func options(args string) (opts []string, rest string) {
-	rest = strings.TrimLeft(args, " \t")
-	for len(rest) > 0 && rest[0] == '-' {
-		word, r := rest, ""
-		if i := strings.IndexAny(rest, " \t"); i >= 0 {
-			word, r = rest[:i], strings.TrimLeft(rest[i:], " \t")
-		}
-		rest = r
-		if word == "-" || word == "--" {
-			break
-		}
-		opts = append(opts, word[1:])
-	}
-	return opts, rest
-}
-
 var errRestricted = perm.ErrRestricted
 
 // restricted refuses, with tf's wording, what /restrict has ruled out for who.

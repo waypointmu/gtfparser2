@@ -27,6 +27,7 @@ var commandNumbers = []string{
 	"loadcall",
 	"color_on", "color_off",
 	"ref",
+	"~yield_to_host",
 }
 
 var functionNumbers = []string{

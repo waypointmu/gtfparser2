@@ -866,7 +866,7 @@ func (in *Interp) command(f *frame, ref *cmdRef, args string, spans []HistorySpa
 				m = nil
 			}
 		}
-		if m != nil {
+		if m != nil && !(m.yields && ref.cell.builtin != nil) {
 			if m.Body == "" && ret != rValue {
 				// An empty body sends an empty line (LMAC-12).
 				ok := Bool(in.sendText(""))

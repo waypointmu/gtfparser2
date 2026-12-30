@@ -41,8 +41,7 @@
   /def -i -F -q -pmaxpri -w'%{_world}' -mregexp -t'' ~gtfrt_cs_line_%{_world} = \
     /~gtfrt_cs_read %{_safe} 0 %%{*}%; \
   /def -i -F -q -pmaxpri -w'%{_world}' -h'PROMPT *' ~gtfrt_cs_prompt_%{_world} = \
-    /~gtfrt_cs_read %{_safe} 1 %%{*}%%; \
-    /(prompt({*}))%; \
+    /~gtfrt_cs_read %{_safe} 1 %%{*}%; \
   /let _wait=$[gtf__setting("cs_wait")]%; \
   /repeat -%{_wait-30} 1 /~gtfrt_cs_expire $[gtf__inert(_safe)] %{gtf_cs_serial}
 

@@ -81,33 +81,49 @@ func (in *Interp) getopts(c *Call, spec string, init Value, reset bool) bool {
 		if w == "" || w[0] != '-' {
 			break
 		}
-		args.shift(1)
 		if w == "-" || w == "--" {
+			args.shift(1)
 			break
 		}
-		for i := 1; i < len(w); i++ {
-			kind, ok := kinds[w[i]]
+		// A quoted value may run on into later words.
+		text, from, end := args.text, args.start[args.shifted], args.end[args.shifted]
+		for i := from + 1; i < end; i++ {
+			letter := text[i]
+			kind, ok := kinds[letter]
 			if !ok {
-				in.reportIn(args.name+" -"+w[i:i+1], "invalid option")
+				args.shift(1)
+				in.reportIn(args.name+" -"+string(letter), "invalid option")
 				in.report("", "options:%s", usage.String())
 				return false
 			}
 			if kind == 0 {
-				set(w[i], Int(1))
+				set(letter, Int(1))
 				continue
 			}
-			value := w[i+1:]
+			value := text[i+1 : end]
+			after := end
+			if value != "" && isQuote(value[0]) {
+				if value, after, ok = quotedArg(text, i+1); !ok {
+					in.reportIn(args.name+" -"+string(letter), "unmatched %c", text[i+1])
+					return false
+				}
+				for end = after; end < len(text) && text[end] != ' ' && text[end] != '\t'; end++ {
+				}
+			}
 			if kind == ':' {
-				set(w[i], Str(value))
+				set(letter, Str(value))
 			} else {
 				p, err := in.compileExpr(value, in.typed())
 				if err != nil || len(p.code) == 0 {
-					in.reportIn(args.name+" -"+w[i:i+1], "expression syntax error: expected operand, found end of body.")
+					in.reportIn(args.name+" -"+string(letter), "expression syntax error: expected operand, found end of body.")
 					return false
 				}
-				set(w[i], in.evalSync(c.f.who, p))
+				set(letter, in.evalSync(c.f.who, p))
 			}
-			break
+			i = after - 1
+		}
+		for args.count() > 0 && args.start[args.shifted] < end {
+			args.shift(1)
 		}
 	}
 	return true

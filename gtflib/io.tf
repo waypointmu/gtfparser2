@@ -236,6 +236,7 @@
 ;;; /lua, /js, lua() and js() over the engine's interop. The host registers each
 ;;; language; the call needs script.lua or script.js. As a command the value is
 ;;; printed, as a function returned; /lua -v<var> <code> leaves it in <var>.
+;;; A command of the same name from the application takes their place.
 /def -i lua = \
   /if ({1} =/ "-v?*") /@interop %1 lua %-1%; \
   /else /result interop("lua", {*})%; \
@@ -244,3 +245,5 @@
   /if ({1} =/ "-v?*") /@interop %1 js %-1%; \
   /else /result interop("js", {*})%; \
   /endif
+;; An application's own /lua or /js wins over these.
+/~yield_to_host lua js
