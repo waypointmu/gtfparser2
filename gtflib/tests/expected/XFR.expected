@@ -1,0 +1,35 @@
+=== XFR.put
+send|@edit remote
+send|i
+send|one
+send|two
+send|.
+send|q
+send|ed ru
+send|1,$d
+send|a
+send|one
+send|two
+send|.
+send|w
+send|q
+send|@edit prog
+send|i
+send|one
+send|two
+send|.
+send|q
+send|ed /x.c
+send|1,$d
+send|a
+send|one
+send|two
+send|.
+send|w
+send|q
+status|1
+=== XFR.get-lp
+send|ed /x.c
+send|1,$p
+send|q
+status|1

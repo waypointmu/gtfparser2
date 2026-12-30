@@ -1,0 +1,10 @@
+=== LEX-13.file-level-not-substituted
+show|a%;/echo b
+show|%v $[1+1]
+status|1
+=== LEX-13.def-stores-verbatim
+show|% 751: /def t = /echo $[1+1]
+status|751
+=== LEX-13.typed-not-substituted
+show|%v $[1+1] a%;/echo b
+status|1

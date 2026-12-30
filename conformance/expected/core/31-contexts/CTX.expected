@@ -1,0 +1,51 @@
+=== CTX-01.background-trigger
+show|ping b
+send|pong ping from w
+send|typed
+send|v> pong ping from v
+status|1
+=== CTX-02.typed-follows-fg
+send|one
+send|three
+send|v> two
+status|1
+=== CTX-03.fg-in-handler
+send|before
+send|v> after
+send|v> typed
+status|1
+=== CTX-04.fg-from-background
+send|second
+send|typed
+send|v> first
+status|1
+=== CTX-06.background-not-shown
+show|saw note in v
+show|saw note in w
+show|note w
+status|1
+=== CTX-10.send-world
+show|tell
+send|yo
+send|v> hi
+send|v> hi
+send|v> yo
+status|1
+=== CTX-11.repeat-pinned
+send|typed
+send|v> tick
+status|1
+=== CTX-12.repeat-unpinned-background
+send|tick
+send|typed
+status|1
+=== CTX-13.trigger-world-option
+show|who
+send|only w
+send|v> only v
+status|1
+=== CTX-14.repeat-switch
+show|all
+send|here
+send|v> there
+status|1

@@ -1,0 +1,9 @@
+=== HK-10.send-builtin
+rules: HK-10
+connect: yes
+--- script
+/def -hSEND h = /echo hooked [%*]
+/def t = hello %*
+--- steps
+> /send raw1
+> /test send("raw2")

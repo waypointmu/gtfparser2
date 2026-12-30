@@ -1,0 +1,18 @@
+=== HK-8.redef
+show|% <dir>/case.tf, line 3: DEF: Redefined macro x
+show|hook [macro x]
+show|% DEF: Redefined macro x
+show|hook [macro x]
+status|754
+=== HK-8.conflict
+show|% DEF: warning: macro "kill" conflicts with the builtin command.
+show|hook [kill]
+status|752
+=== HK-8.shadow
+show|% t: Warning:  Local variable "q" overshadows global variable of same name.
+show|hook [q]
+status|1
+=== HK-8.loadfail
+show|% LOAD: /nonexistent/x.tf: No such file or directory
+show|hook [/nonexistent/x.tf]
+status|0

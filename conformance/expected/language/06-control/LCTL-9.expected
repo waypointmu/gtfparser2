@@ -1,0 +1,6 @@
+=== LCTL-9.branches
+show|% t: Warning: "%1" substitution in expression is legal, but can be confusing.  Try using "{1}" instead.
+show|big
+show|one
+show|small
+status|1

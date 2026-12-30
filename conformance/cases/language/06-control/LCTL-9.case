@@ -1,0 +1,8 @@
+=== LCTL-9.branches
+rules: LCTL-9
+--- script
+/def t = /if (%1 > 1) /echo big%; /elseif (%1 == 1) /echo one%; /else /echo small%; /endif
+--- steps
+> /t 5
+> /t 1
+> /t 0

@@ -1,0 +1,7 @@
+=== LMAC-11.invocation
+show|[m] [hello]
+status|1
+=== LMAC-11.no-such-command
+show|% t: nosuchthing: no such command or macro
+show|[1]
+status|1

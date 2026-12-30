@@ -1,0 +1,10 @@
+=== LMAC-4.illegal-names
+show|% DEF: illegal macro name "#x".
+show|[0]
+show|% DEF: illegal macro name "@x".
+show|% DEF: illegal macro name "!x".
+show|% DEF: illegal macro name "x y".
+show|% DEF: "if" is a reserved word.
+show|% DEF: "Eval" is a reserved word.
+show|[0]
+status|1

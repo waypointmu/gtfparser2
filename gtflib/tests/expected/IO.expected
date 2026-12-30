@@ -1,0 +1,59 @@
+=== IO-01.echo
+show|spaced    out
+show|bold x
+show|% echo: No world 
+show|0
+status|1
+=== IO-02._echo
+show|-p raw @{B}x
+show|1
+show|-w  a
+status|1
+=== IO-10.send
+show|% send: Not connected.
+show|0
+send|noeol-dash
+send|spaced
+send|
+send|
+status|1
+=== IO-20.sys
+show|!a
+show|!b
+show|3
+show|0
+status|1
+=== IO-50.time
+show|2026-marker
+show|fixed
+show|1
+status|1
+=== IO-51.rand
+show|0
+show|5
+show|% rand: too many arguments
+show|1
+status|1
+=== IO-54.vercmp
+show|-1 -8 0 1 17
+show|% vercmp: Bad version format "x"
+show|-2
+show|% vercmp: Bad version format "5.0beta1"
+show|-2
+status|1
+=== IO-56.cd
+show|% Current directory is /
+show|[/]
+show|% Current directory is <dir>
+show|1
+status|1
+=== IO-60.kecho
+show|% kprefix=>>
+show|[>>][on]
+show|[off]
+show|% kecho=off
+show|% qprefix=a b
+show|[a b][on]
+show|% kprefix=all
+show|[all]
+status|1

@@ -1,0 +1,7 @@
+=== HK-11.disconnect
+rules: HK-11
+connect: yes
+--- script
+/def -hDISCONNECT h = /echo gone %1
+--- steps
+> /dc

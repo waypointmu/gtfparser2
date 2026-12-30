@@ -1,0 +1,6 @@
+=== EXP-3.small-integers
+rules: EXP-3
+--- script
+/test echo(1000000*1000)
+/test echo(-2000000000 - 1)
+--- steps

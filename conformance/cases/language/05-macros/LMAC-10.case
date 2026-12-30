@@ -1,0 +1,7 @@
+=== LMAC-10.nested-def
+rules: LMAC-10
+--- script
+/def outer = /def inner = /echo %%1 %1%%;/echo tail
+--- steps
+> /outer A
+> /inner B

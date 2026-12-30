@@ -1,0 +1,13 @@
+=== EXP-18.assignment-operators
+rules: EXP-18
+--- script
+/def t = /test echo(strcat(x:=5, " ", x+=2, " ", x-=1, " ", x*=3, " ", x/=4, " ", ++x, " ", --x))%;/test echo((1,2,3))
+--- steps
+> /t
+
+=== EXP-18.illegal-object
+rules: EXP-18
+--- script
+/def t = /test 3 := 4%;/echo after
+--- steps
+> /t

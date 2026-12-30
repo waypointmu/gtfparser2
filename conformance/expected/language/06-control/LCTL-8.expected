@@ -1,0 +1,4 @@
+=== LCTL-8.runtime-error-in-condition
+show|% t: nofunc: no such function
+show|caller
+status|1

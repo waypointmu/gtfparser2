@@ -1,0 +1,8 @@
+=== LCTL-10.while
+rules: LCTL-10
+--- script
+/def t = /let i=0%;/while (i < 3) /echo i=%i%; /test ++i%; /done
+/def u = /let i=0%;/while /test i < 2%; /do /echo i=%i%; /test ++i%; /done
+--- steps
+> /t
+> /u

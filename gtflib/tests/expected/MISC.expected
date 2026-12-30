@@ -1,0 +1,21 @@
+=== DEF-30.listdef
+show|- /def -p1 -aB -mglob -t'zz1' h1
+show|% LIST -P: "-P" requires "-mregexp -t<pattern>"
+show|- /def -p1 -aB -mglob -t'zz1' h1
+show|- /def -p1 -aB -mglob -t'yy' h2
+status|1
+=== ACT-13.none
+show|%?
+status|1
+=== LIB-05.status
+show|a
+show|c
+show|c
+status|1
+=== TOL-04.getline
+show|one
+status|1
+=== TOL-21.qworld
+send|:| NAME                                                                                                                                                                                                                                                                                                                                                                                                            TYPE                                                                                                                                                                                                                                                                                          HOST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         PORT
+send|:| w                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             127.0.0.1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   <port>
+status|1

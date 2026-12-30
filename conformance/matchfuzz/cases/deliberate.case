@@ -1,0 +1,24 @@
+=== MF.fold-final-sigma
+rules: ENH-01
+--- script
+/test echo(strcat("sigma ", "ΣΟΦΌΣ" =/ "σοφός"))
+
+=== MF.fold-titlecase
+rules: ENH-01
+--- script
+/test echo(strcat("title ", "ǆ" =/ "[ǅ]", " ", "ǅ" =/ "ǆ"))
+
+=== MF.fold-all-alphabets
+rules: ENH-01
+--- script
+/test echo(strcat("lit ", "Привет Москва!" =/ "*москва*", " ", "RENÉ" =/ "rené", " ", "ИВАН waves" =/ "{rené|иван} waves", " ", "Rene" =/ "René"))
+
+=== MF.negated-set-at-end
+rules: PAT-24
+--- script
+/test echo(strcat("neg ", "" =/ "[^a]", " ", "a" =/ "a[^b]"))
+
+=== MF.star-non-ascii
+rules: PAT-26
+--- script
+/test echo(strcat("star ", "é" =/ "*é", " ", "aß" =/ "*ß"))

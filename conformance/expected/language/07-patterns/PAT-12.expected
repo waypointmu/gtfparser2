@@ -1,0 +1,22 @@
+=== PAT-12.smart-case
+show|abc ABC => 1
+show|Abc abc => 0
+show|noi abc ABC => 0
+show|i Abc abc => 1
+show|aBs ac => 1
+show|S ABC => 1
+show|Abc Abc => 1
+show|class [A-Z] a => 0
+show|accent é É => 1
+show|accent É é => 0
+show|sharp s => 0
+show|W => 1
+status|1
+=== PAT-12.trigger-upper-in-pattern
+show|m hit [Foo]
+show|m hit [a Foo b]
+status|1
+=== PAT-12.trigger-lower-pattern
+show|m hit [Foo]
+show|m hit [FOO]
+status|1

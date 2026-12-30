@@ -1,0 +1,12 @@
+=== PAT-11.unanchored-leftmost
+rules: PAT-11
+--- script
+/set warn_curly_re=on
+/def t = \
+/test n := regmatch("b+", "aabbcbbbb"), echo(strcat("b+ aabbcbbbb", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("^b", "ab"), echo(strcat("^b ab", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("b$$", "ab"), echo(strcat("b(dollar) ab", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("a|ab", "xab"), echo(strcat("a|ab xab", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("x*", "abc"), echo(strcat("x* abc", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))
+--- steps
+> /t

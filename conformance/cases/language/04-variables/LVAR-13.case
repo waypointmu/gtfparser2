@@ -1,0 +1,6 @@
+=== LVAR-13.shift
+rules: LVAR-13
+--- script
+/def t = /echo %#:%*%;/shift%;/echo %#:%*%;/shift 5%;/echo %#:[%*] [%?]
+--- steps
+> /t a  b   c

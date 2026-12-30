@@ -1,0 +1,12 @@
+=== EXP-1.whatis-literals
+rules: EXP-1
+--- script
+/test echo(strcat(whatis(1)," ",whatis(1.5)," ",whatis(0:01)," ",whatis(time())," ",whatis(1e3)," ",whatis("s")))
+--- steps
+
+=== EXP-1.whatis-variables
+rules: EXP-1
+--- script
+/def t = /test x:=2%;/set y=2%;/test echo(strcat(whatis(x)," ",whatis(y)," ",x+y," ",whatis(x+y)," ",whatis(borg)," ",whatis(nosuch)))
+--- steps
+> /t

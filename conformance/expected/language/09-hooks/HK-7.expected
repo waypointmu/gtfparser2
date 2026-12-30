@@ -1,0 +1,4 @@
+=== HK-7.nomacro
+show|% nosuch: no such command or macro
+show|[nosuch][1]
+status|1

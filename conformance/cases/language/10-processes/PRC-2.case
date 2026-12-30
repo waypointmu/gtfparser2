@@ -1,0 +1,8 @@
+=== PRC-2.now
+rules: PRC-2
+--- script
+/def t = /echo tick
+--- steps
+> /repeat -n -1 2 /t
+> /echo between
+~ 1.5s

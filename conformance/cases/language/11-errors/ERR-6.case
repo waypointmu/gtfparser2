@@ -1,0 +1,48 @@
+=== ERR-6.expected-endif
+rules: ERR-6
+--- script
+/def t = /if ({1}) /echo a
+--- steps
+> /t 1
+
+=== ERR-6.expected-then
+rules: ERR-6
+--- script
+/def t = /if /test 1%; /echo a%; /endif
+--- steps
+> /t
+
+=== ERR-6.expected-do
+rules: ERR-6
+--- script
+/def t = /while /test 0%; /echo a%; /done
+--- steps
+> /t
+
+=== ERR-6.expected-done
+rules: ERR-6
+--- script
+/def t = /while (0) /echo a
+--- steps
+> /t
+
+=== ERR-6.unexpected-endif
+rules: ERR-6
+--- script
+/def t = /echo a%;/endif
+--- steps
+> /t
+
+=== ERR-6.after-endif
+rules: ERR-6
+--- script
+/def t = /if ({1}) /echo a%; /endif /x
+--- steps
+> /t 1
+
+=== ERR-6.break-argument
+rules: ERR-6
+--- script
+/def t = /while ({1}) /break x%; /done
+--- steps
+> /t 1

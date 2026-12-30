@@ -1,0 +1,8 @@
+=== LEX-18.empty-statement
+send|hello
+send|
+send|bye
+status|1
+=== LEX-18.trailing-separator
+send|hello
+status|1

@@ -1,0 +1,7 @@
+=== LEX-8.blank-ends-continuation
+rules: LEX-8
+--- script
+/echo a \
+
+/echo b
+--- steps

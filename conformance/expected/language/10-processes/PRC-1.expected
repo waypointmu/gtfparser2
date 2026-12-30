@@ -1,0 +1,17 @@
+=== PRC-1.three
+show|tick
+show|tick
+show|tick
+status|1
+=== PRC-1.first-delayed
+show|before
+show|tick
+status|1
+=== PRC-1.hms
+show|before
+show|tick
+status|1
+=== PRC-1.ptime
+show|before
+show|tick
+status|1

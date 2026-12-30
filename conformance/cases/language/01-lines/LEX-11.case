@@ -1,0 +1,6 @@
+=== LEX-11.indented-command-warns
+rules: LEX-11
+--- script
+/echo a
+    /echo b
+--- steps

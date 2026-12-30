@@ -1,0 +1,6 @@
+=== PRC-10.subst-twice
+rules: PRC-10
+--- script
+/def q = /quote -S /echo p: `/echo x%%y
+--- steps
+> /q

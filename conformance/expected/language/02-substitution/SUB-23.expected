@@ -1,0 +1,4 @@
+=== SUB-23.text-changes-expression
+show|x=9
+show|[1) + (x := 9]
+status|1

@@ -1,0 +1,19 @@
+=== LTRG-15.rematch-game
+rules: LTRG-15
+--- script
+/def -p5 -F -t"an old line" a = /test substitute("has new text")
+/def -p4 -F -t"*old*" b = /echo b-ran
+/def -p3 -F -t"*new*" c = /echo c got %*
+/def -p2 -F -t"*" d = /echo d got %*
+--- steps
+< an old line
+
+=== LTRG-15.rematch-trigger
+rules: LTRG-15
+--- script
+/def -p5 -F -t"an old line" a = /test substitute("has new text")
+/def -p4 -F -t"*old*" b = /echo b-ran
+/def -p3 -F -t"*new*" c = /echo c got %*
+/def -p2 -F -t"*" d = /echo d got %*
+--- steps
+> /trigger an old line

@@ -1,0 +1,27 @@
+=== LTRG-7.status
+rules: LTRG-7
+--- script
+/def -t"go" -q -p3 -F q = /echo q
+/def -t"go" -p2 -F e =
+/def -t"go" c = /echo c
+--- steps
+> /trigger go
+
+=== LTRG-7.status-borg
+rules: LTRG-7
+--- script
+/def -t"go" -q -p3 -F q = /echo q
+/def -t"go" -p2 -F e =
+/def -t"go" c = /echo c
+--- steps
+> /set borg=off
+> /trigger go
+
+=== LTRG-7.status-none
+rules: LTRG-7
+--- script
+/def -t"go" -q -p3 -F q = /echo q
+/def -t"go" -p2 -F e =
+/def -t"go" c = /echo c
+--- steps
+> /trigger nothing

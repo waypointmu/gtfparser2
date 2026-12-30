@@ -1,0 +1,5 @@
+=== EXP-12.string-equality
+rules: EXP-12
+--- script
+/test echo(strcat("a"=~"a", " ", "a"=~"A", " ", "a"!~"b"))
+--- steps

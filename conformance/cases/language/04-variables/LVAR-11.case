@@ -1,0 +1,6 @@
+=== LVAR-11.let-in-eval-and-capture
+rules: LVAR-11
+--- script
+/def t = /eval /let q=1%;/echo [%q]%;/echo $(/let r=1) [%r]
+--- steps
+> /t

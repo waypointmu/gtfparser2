@@ -1,0 +1,7 @@
+=== EXP-24.one-parameter-per-argument
+rules: EXP-24
+--- script
+/def p = /echo %# [%1] [%2] [%*] [%0]
+/def t = /test p("a b","","c")
+--- steps
+> /t

@@ -1,0 +1,52 @@
+[
+  {
+    "case": "MF.fold-all-alphabets",
+    "engine": "*",
+    "reason": "Deliberate difference ENH-01: wildcards ignore case in every alphabet; tf folds only ASCII outside sets.",
+    "shown": [
+      "lit 1 1 1 0"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "MF.fold-final-sigma",
+    "engine": "*",
+    "reason": "ENH-01: every alphabet includes the Greek final sigma.",
+    "shown": [
+      "sigma 1"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "MF.fold-titlecase",
+    "engine": "*",
+    "reason": "ENH-01: title-case letters are letters of an alphabet too.",
+    "shown": [
+      "title 1 1"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "MF.negated-set-at-end",
+    "engine": "*",
+    "reason": "PAT-24: a set needs a character; tf's defect is not copied.",
+    "shown": [
+      "neg 0 0"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "MF.star-non-ascii",
+    "engine": "*",
+    "reason": "PAT-26: tf never finds a non-ASCII literal after '*'; not copied.",
+    "shown": [
+      "star 1 1"
+    ],
+    "sent": null,
+    "status": "1"
+  }
+]

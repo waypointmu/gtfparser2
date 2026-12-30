@@ -1,0 +1,7 @@
+=== LMAC-13.function-call
+rules: LMAC-13
+--- script
+/def add = /result {1}+{2}
+/def t = /test echo(add(2,3))
+--- steps
+> /t

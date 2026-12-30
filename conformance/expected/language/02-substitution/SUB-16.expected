@@ -1,0 +1,8 @@
+=== SUB-16.macro-body
+show|[some %1 body $[1]]
+status|1
+=== SUB-16.missing-macro
+show|% macro not defined: nosuch
+show|[]
+show|after
+status|1

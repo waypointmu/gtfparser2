@@ -1,0 +1,8 @@
+=== LMAC-16.plain-statement-sent
+show|[1]
+send|hello there 2
+status|1
+=== LMAC-16.not-connected
+show|% t: Not connected.
+show|[0]
+status|1

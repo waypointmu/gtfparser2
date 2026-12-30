@@ -1,0 +1,14 @@
+=== HK-2.multi-event
+rules: HK-2
+--- script
+/def -h"bgtext|ACTIVITY" h = /echo got %*
+--- steps
+> /trigger -hBGTEXT a
+> /trigger -hactivity b
+
+=== HK-2.unknown-event
+rules: HK-2
+--- script
+/def -hMYEVENT h = /echo no
+--- steps
+> /list h

@@ -1,0 +1,5 @@
+=== LEX-14.control-at-file-level
+rules: LEX-14
+--- script
+/if (1) /echo %x $[1]%; /endif
+--- steps

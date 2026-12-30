@@ -1,0 +1,9 @@
+=== ERR-2.file-and-line
+show|% <dir>/case.tf, line 1: nosuch: no such command or macro
+show|% <dir>/case.tf, line 3: t: zzz: no such command or macro
+show|% <dir>/case.tf, line 4: nofunc: no such function
+show|% <dir>/case.tf, line 5: SET: illegal variable name: 1bad
+status|1
+=== ERR-2.continued-lines
+show|% <dir>/case.tf, lines 1-2: nofunc: no such function
+status|1

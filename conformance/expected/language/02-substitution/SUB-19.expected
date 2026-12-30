@@ -1,0 +1,3 @@
+=== SUB-19.backslash
+show|a%v $[1] \ A x41 n e
+status|1

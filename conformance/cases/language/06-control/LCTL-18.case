@@ -1,0 +1,9 @@
+=== LCTL-18.exit-from-macro
+rules: LCTL-18
+--- script
+/def ex = /echo e1%;/exit%;/echo e2
+/def ex2 = /ex%;/echo e3
+/ex2
+/echo not-reached
+--- steps
+> /eval /echo alive

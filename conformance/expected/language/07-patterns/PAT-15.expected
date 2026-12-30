@@ -1,0 +1,13 @@
+=== PAT-15.group-count
+show|4 [hi][][y][]
+status|1
+=== PAT-15.return-values
+show|z abc => 0
+show|b abc => 1
+show|(a)(b) ab => 3
+show|(a)(z)? ab => 2
+show|(z)?(a) a => 3
+show|(a)|(b) b => 3
+show|(a)|(b) a => 2
+show|((a)b) ab => 3
+status|1

@@ -1,0 +1,16 @@
+=== LTRG-2.fallthru-order
+rules: LTRG-2
+--- script
+/def -t"go" -p1 -F a = /echo a
+/def -t"go" -p1 -F b = /echo b
+--- steps
+> /trigger go
+
+=== LTRG-2.priority
+rules: LTRG-2
+--- script
+/def -t"go" -p1 -F low = /echo low
+/def -t"go" -p9 -F high = /echo high
+/def -t"go" -p5 mid = /echo mid
+--- steps
+> /trigger go

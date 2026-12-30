@@ -1,0 +1,7 @@
+=== SUB-3.missing-is-empty
+rules: SUB-3
+--- script
+/def t = /echo [%2]
+--- steps
+> /t
+> /t one

@@ -1,0 +1,6 @@
+=== SUB-20.values-stay-one-statement
+show|a%;/echo INJECTED
+show|p%;q
+show|a%;/echo INJECTED
+show|a%;/echo INJECTED
+status|1

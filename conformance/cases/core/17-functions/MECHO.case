@@ -1,0 +1,28 @@
+# The %mecho trace (DBG-80).
+
+=== DBG-80-depth
+rules: DBG-80
+--- script
+/def m = /test echo(strcat("m ", {*}))
+/def outer = /m a b%; /let z=1%; /if (z) /test echo("y")%; /endif%; /test $[1+2]
+/def -i hidden = /test echo("h")
+/def usesh = /hidden
+--- steps
+> /set mecho=on
+> /outer
+> /usesh
+> /set mecho=all
+> /usesh
+> /set mecho=off
+> /outer
+
+=== DBG-80-prefix-eval
+rules: DBG-80
+--- script
+/def m = /test echo("m")
+/def ev = /eval /m x%%; /m y
+--- steps
+> /set mprefix=>
+> /set mecho=on
+> /ev
+> /set mecho=off

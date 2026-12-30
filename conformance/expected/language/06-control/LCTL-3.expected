@@ -1,0 +1,4 @@
+=== LCTL-3.structure-checked-first
+show|% t: macro syntax error: expected /endif, found end of body.
+show|d
+status|1

@@ -1,0 +1,127 @@
+=== PAT-2.case-lower-simple
+rules: PAT-2
+--- script
+/def -msimple -t"abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger ABC
+> /trigger xabcx
+> /trigger xABCx
+
+=== PAT-2.case-upper-simple
+rules: PAT-2
+--- script
+/def -msimple -t"Abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger Abc
+> /trigger ABC
+> /trigger xAbcx
+
+=== PAT-2.hi-there-simple
+rules: PAT-2
+--- script
+/def -msimple -t"Hi There" m = /echo m hit [%*]
+--- steps
+> /trigger Hi There
+> /trigger hi there
+> /trigger say Hi There
+
+=== PAT-2.case-lower-substr
+rules: PAT-2
+--- script
+/def -msubstr -t"abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger ABC
+> /trigger xabcx
+> /trigger xABCx
+
+=== PAT-2.case-upper-substr
+rules: PAT-2
+--- script
+/def -msubstr -t"Abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger Abc
+> /trigger ABC
+> /trigger xAbcx
+
+=== PAT-2.hi-there-substr
+rules: PAT-2
+--- script
+/def -msubstr -t"Hi" m = /echo m hit [%*]
+--- steps
+> /trigger Hi There
+> /trigger hi there
+> /trigger say Hi There
+
+=== PAT-2.case-lower-glob
+rules: PAT-2
+--- script
+/def -mglob -t"abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger ABC
+> /trigger xabcx
+> /trigger xABCx
+
+=== PAT-2.case-upper-glob
+rules: PAT-2
+--- script
+/def -mglob -t"Abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger Abc
+> /trigger ABC
+> /trigger xAbcx
+
+=== PAT-2.hi-there-glob
+rules: PAT-2
+--- script
+/def -mglob -t"hi*" m = /echo m hit [%*]
+--- steps
+> /trigger Hi There
+> /trigger hi there
+> /trigger say Hi There
+
+=== PAT-2.case-lower-regexp
+rules: PAT-2
+--- script
+/def -mregexp -t"abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger ABC
+> /trigger xabcx
+> /trigger xABCx
+
+=== PAT-2.case-upper-regexp
+rules: PAT-2
+--- script
+/def -mregexp -t"Abc" m = /echo m hit [%*]
+--- steps
+> /trigger abc
+> /trigger Abc
+> /trigger ABC
+> /trigger xAbcx
+
+=== PAT-2.hi-there-regexp
+rules: PAT-2
+--- script
+/def -mregexp -t"^hi" m = /echo m hit [%*]
+--- steps
+> /trigger Hi There
+> /trigger hi there
+> /trigger say Hi There
+
+=== PAT-2.received-lines
+rules: PAT-2
+--- script
+/def -msimple -t"abc" -p1 -F s = /echo simple %*
+/def -msubstr -t"abc" -p1 -F u = /echo substr %*
+/def -mglob -t"abc" -p2 -F g = /echo glob %*
+/def -mregexp -t"abc" -p0 -F r = /echo regexp %*
+--- steps
+< abc
+< ABC
+< xx abc yy

@@ -1,0 +1,7 @@
+=== ERR-9.variable-condition-in-macro
+show|ok
+status|1
+=== ERR-9.hostile-text
+show|% t: unmatched { or illegal character '%'
+show|alive
+status|1

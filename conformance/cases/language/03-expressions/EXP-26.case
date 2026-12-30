@@ -1,0 +1,15 @@
+=== EXP-26.number-formats
+rules: EXP-26
+--- script
+/test echo(2/3.0)
+/test echo(1e20)
+/test echo(1e-7)
+/test echo(1e3)
+/test echo(1234567.0*1)
+/test echo(-2.0*1)
+/test echo(sqrt(16))
+/test echo(1.0/3*3)
+/test echo(0.1+0.2)
+/test echo(7.000001)
+/test echo(strcat(1.50, " ", 100.000000))
+--- steps

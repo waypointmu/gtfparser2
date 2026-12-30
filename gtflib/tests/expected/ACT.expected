@@ -1,0 +1,23 @@
+=== ACT-01.push-pop
+show|[b a ]
+show|[b][a]
+show|[y x ][y][x]
+show|[p][q  r]
+show|q
+show|[r]
+show|[ r]
+status|1
+=== ACT-02.queue
+show|[ x y]
+show|[x][y]
+show|[ z][z][]
+show|[p][q  r]
+status|1
+=== ACT-03.empty
+show|[][]
+show|[]
+status|1
+=== ACT-14.none
+show|% No active worlds.
+show|% No active worlds.
+status|1

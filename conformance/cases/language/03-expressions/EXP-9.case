@@ -1,0 +1,20 @@
+=== EXP-9.no-and-and
+rules: EXP-9
+--- script
+/def t = /echo a%;/test 1 && 2%;/echo b
+--- steps
+> /t
+
+=== EXP-9.no-percent
+rules: EXP-9
+--- script
+/def t = /test echo(5 % 2)
+--- steps
+> /t
+
+=== EXP-9.no-postfix-increment
+rules: EXP-9
+--- script
+/def t = /test x:=1%;/test x++%;/echo x=%x
+--- steps
+> /t

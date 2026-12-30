@@ -1,0 +1,8 @@
+=== SUB-20.values-stay-one-statement
+rules: SUB-20
+--- script
+/def mk = /set v=a%%;/echo INJECTED
+/mk
+/def t = /echo %v%;/echo %*%;/set w=%v%;/echo %w%;/echo $(/echo %v)
+--- steps
+> /t p%;q

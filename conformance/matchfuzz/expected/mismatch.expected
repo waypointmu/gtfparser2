@@ -1,0 +1,52 @@
+=== MF.captures-leak-to-glob-substr-bodies
+show|a[xy]
+show|b[qq]
+show|c[qq]
+status|1
+=== MF.empty-hook-pattern
+show|xy
+status|1
+=== MF.hook-pattern-leading-space
+show|ab
+status|1
+=== MF.listvar-style-option
+show|/set qqv=Hello
+show|/set qqv=Hello
+show|/set qqv=Hello
+show|/set qqv=Hello
+status|1
+=== MF.listvar-value-pattern
+show|/set qqv=Hello
+show|/set qqv=Hello
+status|1
+=== MF.listvar-bad-regexp
+show|% <dir>/case.tf, line 1: LISTVAR: regexp error: character 1: missing closing parenthesis
+status|1
+=== MF.list-t-macros-without-trigger
+show|% 751: q1 
+show|% 752: (trig) 'abc' q2 
+show|% 751: q1 
+show|% 751: q1 
+show|% 752: (trig) 'abc' q2 
+status|1
+=== MF.failed-compile-clears-captures
+show|% <dir>/case.tf, line 2: regmatch: regexp error: character 1: missing closing parenthesis
+show|0 []
+status|1
+=== MF.regexp-verbs
+show|accept 1
+show|utf8 1
+show|skip 1
+show|atomic 1
+status|1
+=== MF.regexp-long-line
+show|word 1
+show|end 1
+show|alt 2
+status|1
+=== MF.set-title-case
+show|set 1
+status|1
+=== MF.matching-plus-one
+show|% <dir>/case.tf, line 1: Invalid matching value "+1".  Valid values are: simple (0), glob (1), regexp (2), substr (3)
+status|1

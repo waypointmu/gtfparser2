@@ -1,0 +1,8 @@
+=== LVAR-2.scopes
+rules: LVAR-2
+--- script
+/def a = /if /test 1%; /then /let z=in%; /endif%; /echo z [%z]
+/def b = /eval /let q=1%;/echo q [%q]
+--- steps
+> /a
+> /b

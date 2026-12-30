@@ -1,0 +1,7 @@
+=== PRC-3.sync
+rules: PRC-3
+--- script
+/def t = /echo tick
+--- steps
+> /repeat -S 2 /echo sync
+> /ps

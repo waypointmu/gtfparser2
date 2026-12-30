@@ -1,0 +1,55 @@
+=== VARC-08.listvar
+show|/set zz1=1
+show|/set zz2=b c
+show|zz1
+show|zz2
+show|/set zz1=1
+show|/set zz2=b c
+show|r=2
+status|1
+=== SYS-05.localecho
+show|1
+status|1
+=== SYS-04.beep
+show|r=0
+show|r=1
+status|1
+=== SYS-08.watchdog
+show|% watchdog disabled.
+show|% watchname disabled.
+show|% watchdog enabled, searching for 1 out of 5 lines
+show|% watchdog disabled.
+show|% watchdog disabled.
+show|% WATCHDOG: invalid or missing numeric argument
+status|0
+=== SYS-02.features
+show|r=1
+show|r=0
+status|1
+=== RES-01.restrict
+show|% restriction level: none
+show|r=0
+show|r=2
+show|% Restriction level can not be lowered.
+show|% RESTRICT: Invalid /restrict value "bogus".  Valid values are: none (0), shell (1), file (2), world (3)
+show|% SH: restricted
+show|r=0
+show|% LOAD: restricted
+show|r=0
+show|% restriction level: file
+status|2
+=== CTL-06.quit-fn
+show|in
+status|1
+=== VARC-05.export
+show|r=1
+show|% EXPORT: nosuch not defined.
+show|r=0
+status|1
+=== SYS-06.sys
+show|!one
+show|!two
+show|r=0
+show|r=3
+show|r=0
+status|1

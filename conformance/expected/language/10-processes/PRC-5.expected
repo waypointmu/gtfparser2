@@ -1,0 +1,6 @@
+=== PRC-5.count-zero
+show|% REPEAT: invalid repeat count (0)
+status|0
+=== PRC-5.count-bad
+show|% REPEAT: invalid repeat count (x /ec)
+status|0

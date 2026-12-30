@@ -1,0 +1,23 @@
+=== LMAC-15.negated-builtin
+show|% t: test: no such command or macro
+show|a=0
+show|% t: test: no such command or macro
+show|b=0
+show|% u: test: no such command or macro
+show|no
+show|none
+show|% test: no such command or macro
+show|typed=0
+status|1
+=== LMAC-15.negated-commands
+show|set=0
+show|let=0
+show|unset=0
+show|eval=0
+show|def=0
+show|undef=0
+show|purge=1
+show|% LOAD: missing filename
+show|load=1
+show|yes
+status|1

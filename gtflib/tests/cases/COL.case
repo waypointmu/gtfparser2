@@ -1,0 +1,21 @@
+=== COL-01.basic
+rules: COL-01 COL-02
+--- script
+/def c = /test echo(strcat(ascii({1}), substr({1}, 1)))
+/def t = /c %start_color_black%; /c %start_color_red%; /c %start_color_white%; /c %start_color_bgblack%; /c %start_color_bgwhite%; /c %start_color_gray%; /c %start_color_brightred%; /c %start_color_brightwhite%; /c %start_color_bggray%; /c %start_color_bgbrightwhite%; /c %end_color
+--- steps
+> /t
+=== COL-04.gray
+rules: COL-04
+--- script
+/def c = /test echo(strcat(ascii({1}), substr({1}, 1)))
+/def t = /c %start_color_gray0%; /c %start_color_gray23%; /c %start_color_bggray5
+--- steps
+> /t
+=== COL-05.cube
+rules: COL-05
+--- script
+/def c = /test echo(strcat(ascii({1}), substr({1}, 1)))
+/def t = /c %start_color_rgb123%; /c %start_color_bgrgb555%; /c %start_color_rgb000
+--- steps
+> /t

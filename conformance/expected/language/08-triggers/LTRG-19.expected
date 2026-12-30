@@ -1,0 +1,4 @@
+=== LTRG-19.exceeded
+show|% TRIGGER: Trigger rate exceeded %max_trig (5) in less than 10s.  Setting %borg off.
+show|borg=off
+status|1

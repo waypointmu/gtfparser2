@@ -1,0 +1,44 @@
+=== HK-9.send-intercept
+rules: HK-9
+connect: yes
+--- script
+/def -hSEND h = /echo hooked [%*]
+/def t = hello %*
+--- steps
+> /t a b
+
+=== HK-9.send-quiet
+rules: HK-9
+connect: yes
+--- script
+/def -q -hSEND h = /echo hooked [%*]
+/def t = hello
+--- steps
+> /t
+
+=== HK-9.send-gag
+rules: HK-9
+connect: yes
+--- script
+/def -ag -hSEND h
+/def t = hello
+--- steps
+> /t
+
+=== HK-9.send-pattern
+rules: HK-9
+connect: yes
+--- script
+/def -h'SEND k*' h = /echo hooked [%*]
+/def t = kill orc%;look
+--- steps
+> /t
+
+=== HK-9.send-typed
+rules: HK-9
+connect: yes
+--- script
+/def -h'SEND k*' h = /echo hooked [%*]
+--- steps
+> kill orc
+> look

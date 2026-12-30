@@ -1,0 +1,64 @@
+=== FN-encode_attr.basic
+rules: FN-encode_attr FN-decode_attr
+--- script
+/test echo(encode_attr("a@b"))
+/test echo(strcat(strlen(decode_attr("@{B}hi")), " ", decode_attr("a@@b"), " ", strip_attr("plain")))
+--- steps
+
+=== FN-strcmpattr.basic
+rules: FN-strcmpattr
+--- script
+/test echo(strcat(strcmpattr("a","b"), " ", strcmpattr("b","a"), " ", strcmpattr("a","a"), " ", strcmpattr("ab","a")))
+--- steps
+
+=== FN-ansi.plain
+rules: FN-decode_ansi FN-encode_ansi
+--- script
+/test echo(strcat(decode_ansi("plain"), "|", encode_ansi("plain"), "|", strlen(decode_ansi(strcat(char(27), "[1mx")))))
+--- steps
+
+=== FN-keyboard.empty
+rules: FN-kbhead FN-kbtail FN-kbpoint FN-kblen FN-kbgoto FN-kbwordleft FN-kbwordright FN-kbmatch
+--- script
+/test echo(strcat("[", kbhead(), "][", kbtail(), "] ", kbpoint(), " ", kblen(), " ", kbgoto(99), " ", kbdel(3), " ", kbcharback(2), " ", kbcharfwd(1), " ", kbwordleft(), " ", kbwordright(0), " ", kbmatch(), " ", nread()))
+--- steps
+
+=== FN-world.none
+rules: FN-fg_world FN-is_connected FN-is_open FN-nactive FN-world_info FN-send
+--- script
+/test echo(strcat("[", fg_world(), "] ", is_connected("nosuch"), " ", is_open("nosuch"), " ", nactive(), " [", world_info("nosuch","port"), "] ", send("x")))
+/test echo(strcat(idle("nosuch"), " ", sidle("nosuch"), " ", prompt("x")))
+--- steps
+
+=== FN-screen.headless
+rules: FN-columns FN-lines FN-isatty FN-morepaused FN-morescroll
+--- script
+/test echo(strcat(morepaused(), " ", morescroll(1), " ", isatty()))
+--- steps
+
+=== FN-fake_recv.no-world
+rules: FN-fake_recv
+--- script
+/test echo(strcat("r=", fake_recv("x")))
+--- steps
+
+=== FN-echo.options
+rules: FN-echo
+--- script
+/test echo(strcat(echo("x","B"), ""))
+/test echo("@{B}y", "", 1)
+/echo -p @{B}bold@{n} x
+/echo -aB -- -y
+/echo -e err
+/echo -w hi
+/test echo("e", "", 0, "e")
+--- steps
+=== FN-fake_recv.world
+rules: FN-fake_recv FN-prompt FN-send
+connect: yes
+--- script
+/def -t"boo *" t = /echo got %*
+/def u = /test echo(strcat("r=", fake_recv("boo now")))%;/test fake_recv("boo a", "w")%;/test fake_recv("boo b", "nosuch")%;/test echo(strcat(fg_world(), " ", is_connected(), " ", is_open("w"), " ", send("hi"), " ", world_info("name")))
+/def v = /test fake_recv("boo c%{*}boo d", "w", "r")
+--- steps
+> /u

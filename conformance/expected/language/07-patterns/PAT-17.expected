@@ -1,0 +1,7 @@
+=== PAT-17.after-failed-regmatch
+show|[][]
+show|[]
+status|1
+=== PAT-17.after-failed-regmatch-in-trigger
+show|[]
+status|1

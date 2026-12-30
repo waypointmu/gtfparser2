@@ -1,0 +1,27 @@
+=== ERR-7.pipe-to-server
+rules: ERR-7
+--- script
+/def t = /echo a %| hello
+--- steps
+> /t
+
+=== ERR-7.pipe-from-server
+rules: ERR-7
+--- script
+/def t = hello %| /echo a
+--- steps
+> /t
+
+=== ERR-7.pipe-from-special
+rules: ERR-7
+--- script
+/def t = /let a=1 %| /echo a
+--- steps
+> /t
+
+=== ERR-7.pipe-unfinished
+rules: ERR-7
+--- script
+/def t = /echo a %|
+--- steps
+> /t

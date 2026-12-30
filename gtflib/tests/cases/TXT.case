@@ -1,0 +1,159 @@
+=== TXT-01.car
+rules: TXT-01
+--- script
+/def t = /echo [$(/car a b c)][$(/cadr a b c)][$(/caddr a b c)][$(/car)][$(/cadr a)][$(/caddr a b)]
+--- steps
+> /t
+> /cadr a b c
+=== TXT-02.cdr
+rules: TXT-02
+--- script
+/def t = /echo [$(/cdr a)][$(/cdr a  b   c)][$(/cddr a b c d)][$(/cdddr a b c d  e)][$(/cdr)]
+--- steps
+> /t
+> /cdr  a  b   c
+=== TXT-03.length-reverse
+rules: TXT-03
+--- script
+/def t = /echo [$(/length)][$(/length a  b c)][$(/reverse a b c)][$(/reverse)][$(/reverse a)][$(/reverse a   b)]
+--- steps
+> /t
+> /reverse x y z
+=== TXT-04.remove
+rules: TXT-04
+--- script
+/def t = /echo [$(/remove b a b c b)][$(/remove B a b)][$(/remove a* a* ab)][$(/remove a a a)][$(/remove x)][$(/remove c a   b c)]
+--- steps
+> /t
+> /remove b a b c b
+=== TXT-05.unique
+rules: TXT-05
+--- script
+/def t = /echo [$(/unique a b a c b a)]%; /echo [$(/unique)][$(/unique x)][$(/unique A a  A)]
+--- steps
+> /t
+> /unique q q r
+=== TXT-06.mapcar
+rules: TXT-06
+--- script
+/def t = /mapcar /echo a b%; /mapcar /echo%; /mapcar /_echo c   d
+/def p = /echo <%*>
+/def u = /mapcar /p x y%; /echo %?
+--- steps
+> /t
+> /u
+=== TXT-07.maplist
+rules: TXT-07
+--- script
+--- steps
+> /maplist /echo a b c
+> /maplist /echo
+=== TXT-10.textencode
+rules: TXT-10
+--- script
+/def t = /echo $(/textencode a_b)%; /echo $[textencode("Hello World!")]%; /echo [$(/textencode)][$[textencode("Az09 -")]]
+--- steps
+> /t
+> /textencode x y.
+=== TXT-11.textdecode
+rules: TXT-11
+--- script
+/def t = /echo $(/textdecode _65__66_)%; /echo $[textdecode("a_b")]%; /echo [$[textdecode("_x_ _65 66_ __ x_97_y_")]]
+--- steps
+> /t
+> /textdecode _72_i
+=== TXT-13.tr
+rules: TXT-13
+--- script
+/require tr.tf
+/def t = /echo [$(/tr abc xyz aabbccdd)][$(/tr ab x abab)][$(/tr a b A a   a)][$(/tr x y)]
+--- steps
+> /t
+> /tr lo 01 hello  world
+=== TXT-20.fgrep
+rules: TXT-20
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /fgrep -i beta%; /echo st=%?%; /p %| /fgrep a%; /echo st=%?%; /p %| /fgrep -c a%; /p %| /fgrep -v alpha%; /p %| /fgrep Alpha%; /echo st=%?
+/def u = /p %| /fgrep -cv zz%; /p %| /fgrep -vi BETA%; /p %| /fgrep a t
+--- steps
+> /t
+> /u
+=== TXT-21.grep
+rules: TXT-21
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /grep *two*%; /p %| /grep *TWO%; /p %| /grep two%; /echo st=%?%; /p %| /grep -v *two*%; /p %| /grep -c *a*%; /p %| /grep -i ALPHA*
+--- steps
+> /t
+=== TXT-22.egrep
+rules: TXT-22
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /egrep -i ^BETA%; /p %| /egrep ^BETA%; /echo st=%?%; /p %| /egrep -v ^a%; /p %| /egrep -c o$$
+--- steps
+> /t
+=== TXT-23.head
+rules: TXT-23
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def q = /for i 1 12 /echo l%%i
+/def t = /p %| /head -n1%; /echo st=%?%; /p %| /head -n0%; /echo st=%?%; /q %| /head%; /echo st=%?
+--- steps
+> /t
+=== TXT-24.wc
+rules: TXT-24
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /wc%; /echo st=%?%; /p %| /wc -l%; /p %| /wc -w%; /p %| /wc -c%; /p %| /wc -lc%; /p %| /wc -cwl
+--- steps
+> /t
+=== TXT-25.fmt
+rules: TXT-25
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two%; /_echo%; /echo gamma
+/def br = /while (tfread(l) >= 0) /echo [%l]%; /done
+/def t = /p %| /fmt %| /br%; /echo st=%?
+--- steps
+> /t
+=== TXT-26.uniq
+rules: TXT-26
+--- script
+/require textutil.tf
+/def p = /echo a%; /echo a%; /echo b%; /echo a%; /echo A%; /echo%; /echo
+/def br = /while (tfread(l) >= 0) /echo [%l]%; /done
+/def t = /p %| /uniq %| /br%; /echo st=%?
+--- steps
+> /t
+=== TXT-27.randline
+rules: TXT-27
+--- script
+/require textutil.tf
+/def p = /echo same%; /echo same
+/def br = /while (tfread(l) >= 0) /echo [%l]%; /done
+/def t = /p %| /randline %| /br
+--- steps
+> /t
+=== TXT-28.copyio
+rules: TXT-28
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /copyio%; /echo st=%?%; /let h=$[tfopen("o","w")]%; /p %| /tee %h%; /test tfclose(h)
+/def u = /p %| /copyio i o2%; /echo st=%?
+--- steps
+> /t
+=== TXT-29.files
+rules: TXT-29
+--- script
+/require textutil.tf
+/def p = /echo alpha one%; /echo Beta two
+/def t = /p %| /writefile out.txt%; /echo st=%?%; /p %| /writefile -a out.txt%; /readfile out.txt%; /echo st=%?%; /readfile nosuch%; /echo st=%?
+--- steps
+> /t

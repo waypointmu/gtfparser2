@@ -1,0 +1,66 @@
+=== HIST-04.text
+show|abc
+show|r=1
+status|1
+=== HIST-04.markup
+show|x bold @ y
+show|r=1
+status|1
+=== HIST-05.pattern
+show|a2
+show|a4
+show|r=2
+show|a2
+show|b3
+show|--
+show|a2
+show|a4
+show|r=4
+show|r=0
+show|a2
+show|a2
+show|r=2
+status|1
+=== HIST-06.ranges
+show|a4
+show|b5
+show|r=2
+show|b5
+show|r=1
+show|r=0
+status|1
+=== HIST-06.errors
+show|% RECALL: missing arguments
+show|r=0
+show|% RECALL: missing arguments
+show|r=0
+show|% RECALL: extra characters after recall range: x
+show|r=0
+show|% RECALL: extra characters after recall range: x
+show|r=0
+show|% RECALL: extra characters after recall range: :10
+show|r=0
+show|% RECALL -z: invalid option
+show|% RECALL: options: -lig -w<string> -a<string> -f<string> -t<string> -m<string> -vq -A<integer> -B<integer> -C<integer>
+show|r=0
+show|% RECALL -g: only one of the -ligw options may be used.
+show|r=0
+status|1
+=== HIST-07.frame
+show|z
+show|================ Recall start ================
+show|z
+show|================= Recall end =================
+show|================ Recall start ================
+show|z
+show|================= Recall end =================
+status|1
+=== HIST-08.histsize
+show|% global history capacity is 1000 lines.
+show|% local history capacity is 100 lines.
+show|% input history capacity is 100 lines.
+show|% local history capacity changed to 5 lines.
+show|% HISTSIZE: invalid or missing numeric argument
+show|% HISTSIZE -z: invalid option
+show|% HISTSIZE: options: -lgi -w<string>
+status|0

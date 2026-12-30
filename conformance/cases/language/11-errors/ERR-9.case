@@ -1,0 +1,14 @@
+=== ERR-9.variable-condition-in-macro
+rules: ERR-9
+--- script
+/def t = /if ({1}) /echo ok%; /endif
+--- steps
+> /t 1
+
+=== ERR-9.hostile-text
+rules: ERR-9
+--- script
+/def t = /echo %{%;/echo )
+--- steps
+> /t
+> /eval /echo alive

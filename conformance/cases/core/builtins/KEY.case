@@ -1,0 +1,35 @@
+=== KEY-15.dokey
+rules: KEY-15 KEY-11
+--- script
+/def dokey_zz = /echo zz
+/def t = /dokey zap%;/echo r=%?%;/dokey ZZ
+--- steps
+> /t
+
+=== HIST-08.histsize-local
+rules: HIST-08
+--- script
+/def t = /histsize -l%;/echo r=%?%;/histsize -l 5%;/echo r=%?
+--- steps
+> /t
+
+=== LOG-01.log
+rules: LOG-01
+--- script
+/def t = /log%;/echo r=%?
+--- steps
+> /t
+
+=== LIM-02.unlimit
+rules: LIM-02
+--- script
+/def t = /unlimit%;/echo r=%?%;/limit%;/echo r=%?
+--- steps
+> /t
+=== KEY-07.bind
+rules: KEY-07 KEY-08
+--- script
+/def t = /bind ^Xq=/echo a%;/list -b%;/unbind ^Xq%;/echo r=%?%;/unbind ^Xq%;/echo r=%?
+--- steps
+> /t
+

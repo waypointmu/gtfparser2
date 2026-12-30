@@ -1,0 +1,65 @@
+=== TOL-05.name
+rules: TOL-05
+connect: yes
+--- script
+/require tools.tf
+--- steps
+> /name Zed
+=== TOL-10.pfx
+rules: TOL-10 TOL-11 TOL-12
+connect: yes
+--- script
+/require pcmd.tf
+/def t = /let a=%outputprefix%; /pfxgen%; /test echo(outputprefix !~ a)%; /test echo(regmatch("^<pre:[0-9]+:[0-9]+>$$", outputprefix))%; /test echo(regmatch("^<suf:[0-9]+:[0-9]+>$$", outputsuffix))
+/def u = /set outputprefix=P%; /set outputsuffix=S%; /pfxon%; /pfxoff%; /set outputprefix=P%; /set outputsuffix=S%; /pfcmd look%; /set outputprefix=Q%; /set outputsuffix=R%; /pcmd -ww two  words
+--- steps
+> /t
+> /u
+=== TOL-20.qdef
+rules: TOL-20 TOL-22 TOL-23 TOL-24
+connect: yes
+--- script
+/require quoter.tf
+/def mm = b
+/def w = /let h=$[tfopen("f","w")]%; /test tfwrite(h,"one"), tfwrite(h,"two words"), tfclose(h)
+--- steps
+> /qdef mm
+> /qdef say mm
+> /w
+> /qfile f
+> /qfile say > f
+> /qtf /echo hi
+> /qsh echo x
+> /set qdef_prefix=pp
+> /qdef mm
+=== TOL-40.alias
+rules: TOL-40 TOL-41 TOL-42
+connect: yes
+--- script
+/require alias.tf
+--- steps
+> /alias hi /echo yo
+> /alias
+> HI up
+> hix y
+> /alias ll /send A %1%;/send B %*
+> ll zz q
+> /alias hi /echo again %1
+> hi x
+> /alias
+> /alias h*
+> /unalias hi
+> hi
+> /unalias hi
+> /purgealias
+> /alias
+> ll zz
+=== TOL-43.alias-old
+rules: TOL-43
+connect: yes
+--- script
+/set alias=old
+/require alias.tf
+/alias hi /send %1 %2
+--- steps
+> hi there

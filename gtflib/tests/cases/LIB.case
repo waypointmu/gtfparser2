@@ -1,0 +1,19 @@
+=== LIB-02.invisible
+rules: LIB-02
+--- script
+/def t = /list for%; /list first%; /list car
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /test echo({PR})%; /else /test echo(l)%; /endif%; /done
+/def u = /list %| /nn
+--- steps
+> /t
+> /u
+=== LIB-03.words
+rules: LIB-03
+--- script
+--- steps
+> /length "a b" c
+=== LIB-04.options
+rules: LIB-04
+--- script
+--- steps
+> /echo -- -x

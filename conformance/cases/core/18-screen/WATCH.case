@@ -1,0 +1,67 @@
+# /watchdog and /watchname.
+
+=== WATCH-dog
+rules: SYS-08
+--- script
+/watchdog 2 5
+--- steps
+< same line
+< same line
+< same line
+< other
+< same line
+
+=== WATCH-name
+rules: SYS-08
+--- script
+/watchname 3 5
+--- steps
+< bob waves
+< bob nods
+< bob grins
+< bob sits
+< amy waves
+
+=== WATCH-off
+rules: SYS-08
+--- script
+/watchdog 1 5
+/watchdog off
+--- steps
+< twice
+< twice
+
+=== WATCH-one
+rules: SYS-08
+--- script
+/watchdog 1 5
+--- steps
+< a
+< a
+< a
+< a
+
+=== WATCH-window
+rules: SYS-08
+--- script
+/watchdog 1 3
+--- steps
+< a
+< b
+< c
+< a
+< d
+< a
+< a
+
+=== WATCH-three
+rules: SYS-08
+--- script
+/watchdog 3 8
+--- steps
+< a
+< a
+< a
+< a
+< a
+< a

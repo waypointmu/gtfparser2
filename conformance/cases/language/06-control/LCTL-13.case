@@ -1,0 +1,9 @@
+=== LCTL-13.break-outside-loop
+rules: LCTL-13
+--- script
+/def b3 = /echo a%; /break%; /echo b
+/def b4 = /b3%; /echo c
+/break
+/echo still
+--- steps
+> /b4

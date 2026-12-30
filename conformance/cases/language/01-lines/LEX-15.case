@@ -1,0 +1,6 @@
+=== LEX-15.typed-plain-sent
+rules: LEX-15
+connect: yes
+--- script
+--- steps
+> typed line %1 $[1]

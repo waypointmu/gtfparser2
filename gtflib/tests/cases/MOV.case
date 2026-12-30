@@ -1,0 +1,109 @@
+=== MOV-01.mark
+rules: MOV-01 MOV-02
+connect: yes
+--- script
+/require map.tf
+/def p = /echo [%path]
+--- steps
+> /mark
+> n
+> look
+> sw
+> north
+> ne
+> /p
+> /path
+> /map d
+> /p
+> /unpath
+> /p
+> /unmark
+> u
+> /p
+=== MOV-03.revert
+rules: MOV-03
+connect: yes
+--- script
+/require map.tf
+/def p = /echo [%path]
+--- steps
+> /mark
+> n
+> sw
+> /revert
+> /p
+> /revert
+> /revert
+> /p
+> /map xx
+> /revert
+> /p
+=== MOV-04.savepath
+rules: MOV-04
+connect: yes
+--- script
+/require map.tf
+/def zz = /echo zz
+--- steps
+> /mark
+> n
+> e
+> /savepath home
+> /unmark
+> /home
+> /dopath 2 n e
+> /dopath look 2
+> /dopath 3 /zz x
+> /list home
+=== MOV-10.speedwalk
+rules: MOV-10 MOV-11
+connect: yes
+--- script
+/require spedwalk.tf
+--- steps
+> /speedwalk
+> ne3ses
+> n 3e
+> hello
+> 2u
+> 10d
+> /speedwalk
+> 2w
+=== MOV-12.speedwalk-map
+rules: MOV-12
+connect: yes
+--- script
+/require map.tf
+/require spedwalk.tf
+/def p = /echo [%path]
+--- steps
+> /mark
+> /speedwalk
+> 2w
+> /p
+=== MOV-20.tick
+rules: MOV-20 MOV-21
+--- script
+/require tick.tf
+/def t = /echo %ticksize %next_tick%; /tick%; /tickoff%; /echo %next_tick%; /ticksize 100%; /echo %ticksize%; /tickoff%; /tick
+--- steps
+> /t
+=== MOV-22.tick-fires
+rules: MOV-22 MOV-23
+--- script
+/require tick.tf
+--- steps
+> /ticksize 12
+> /tickon
+~ 15s
+> /tickoff
+=== MOV-22.tick-action
+rules: MOV-22
+--- script
+/require tick.tf
+/def tick_action = /echo mine
+--- steps
+> /ticksize 12
+> /tickset
+~ 13s
+> /tickoff

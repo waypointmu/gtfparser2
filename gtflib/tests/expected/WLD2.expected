@@ -1,0 +1,10 @@
+=== WLD-10.world
+show|% CONNECT: nosuch: no such world
+status|0
+=== WLD-40.help
+show|% <dir>/case.tf, line 1: DC: no current socket
+show|% You are not connected to a world.
+show|% Use "/help" to get help on TinyFugue.
+show|% Not connected.
+show|% send: Not connected.
+status|0

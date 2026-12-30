@@ -1,0 +1,106 @@
+# Two worlds: w is in front, v behind. A send to v shows as "v> ".
+
+=== CTX-01.background-trigger
+rules: CTX-01
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"ping *" = pong %1 from ${world_name}
+--- steps
+<v ping a
+< ping b
+> typed
+
+=== CTX-02.typed-follows-fg
+rules: CTX-02
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+--- steps
+> one
+> /fg -q v
+> two
+> /fg -q w
+> three
+
+=== CTX-03.fg-in-handler
+rules: CTX-03
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"go" = before %; /fg -q v %; after
+--- steps
+< go
+> typed
+
+=== CTX-04.fg-from-background
+rules: CTX-04
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"go" = first %; /fg -q w %; second
+--- steps
+<v go
+> typed
+
+=== CTX-06.background-not-shown
+rules: CTX-06
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"note *" = /echo saw %1 in ${world_name}
+--- steps
+<v note v
+< note w
+
+=== CTX-10.send-world
+rules: CTX-10
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"tell" = /test send("hi", "v") %; /test send("yo")
+--- steps
+< tell
+<v tell
+
+=== CTX-11.repeat-pinned
+rules: CTX-11
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"later" = /repeat -w -0.2 1 tick
+--- steps
+<v later
+~ 1s
+> typed
+
+=== CTX-12.repeat-unpinned-background
+rules: CTX-12
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"later" = /repeat -0.2 1 tick
+--- steps
+<v later
+~ 1s
+> typed
+
+=== CTX-13.trigger-world-option
+rules: CTX-13
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -wv -t"who" = only v
+/def -ww -t"who" = only w
+--- steps
+<v who
+< who
+
+=== CTX-14.repeat-switch
+rules: CTX-14
+worlds: 2
+--- script
+/def -ag -h"BGTRIG|ACTIVITY"
+/def -t"all" = /repeat -S -wv 1 there %; here
+--- steps
+< all

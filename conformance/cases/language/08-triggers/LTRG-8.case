@@ -1,0 +1,14 @@
+=== LTRG-8.undef-during-pass
+rules: LTRG-8
+--- script
+/def -t"go" -p2 -F a = /undef b
+/def -t"go" -p1 -F b = /echo B-ran
+--- steps
+> /trigger go
+
+=== LTRG-8.def-during-pass
+rules: LTRG-8
+--- script
+/def -t"go" -p2 -F a = /def -t"go" -p1 -F n = /echo new-ran
+--- steps
+> /trigger go

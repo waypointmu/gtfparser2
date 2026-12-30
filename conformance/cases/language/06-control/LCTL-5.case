@@ -1,0 +1,8 @@
+=== LCTL-5.condition-from-source
+rules: LCTL-5
+--- script
+/def mk = /set v=1) /echo INJECTED%%;/if (1
+/mk
+/def t = /if (%v) /echo yes%; /endif
+--- steps
+> /t

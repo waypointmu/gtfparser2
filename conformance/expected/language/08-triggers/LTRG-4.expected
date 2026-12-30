@@ -1,0 +1,13 @@
+=== LTRG-4.count
+show|ran
+show|hi
+show|ran
+show|hi
+show|hi
+status|0
+=== LTRG-4.chance-zero
+show|always
+show|hi
+show|always
+show|hi
+status|1

@@ -1,0 +1,5 @@
+=== LVAR-13.shift
+show|3:a  b   c
+show|2:b   c
+show|0:[] [0]
+status|1

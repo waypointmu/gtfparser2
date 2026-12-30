@@ -1,0 +1,45 @@
+=== FN-encode_attr.basic
+show|a@@b
+show|2 a@b plain
+status|1
+=== FN-strcmpattr.basic
+show|-1 1 0 98
+status|1
+=== FN-ansi.plain
+show|plain|plain|1
+status|1
+=== FN-keyboard.empty
+show|[][] 0 0 0 0 0 0 0 0 -1 0
+status|1
+=== FN-world.none
+show|% <dir>/case.tf, line 1: send: Not connected.
+show|[] 0 0 0 [] 0
+show|0.0 0.0 0
+status|1
+=== FN-screen.headless
+show|0 0 0
+status|1
+=== FN-fake_recv.no-world
+show|% <dir>/case.tf, line 1: fake_recv: no open world 
+show|r=0
+status|1
+=== FN-echo.options
+show|x
+show|1
+show|y
+show|bold x
+show|-y
+show|err
+show|% <dir>/case.tf, line 6: echo: No world 
+show|e
+status|1
+=== FN-fake_recv.world
+show|got boo now
+show|boo now
+show|r=1
+show|got boo a
+show|boo a
+show|% fake_recv: no open world nosuch
+show|w 1 1 1 w
+send|hi
+status|1

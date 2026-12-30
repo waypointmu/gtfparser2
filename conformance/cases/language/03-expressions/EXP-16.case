@@ -1,0 +1,6 @@
+=== EXP-16.arithmetic-types
+rules: EXP-16
+--- script
+/test echo(strcat(7/2, " ", -7/2, " ", 1.5+1.5, " ", 1.5*2, " ", 2.0*1, " ", 7/2.0, " ", 5/0.5))
+/test echo(strcat(whatis(7/2), " ", whatis(1.5+1), " ", whatis(1.5*2), " ", whatis(1.5-0.5)))
+--- steps

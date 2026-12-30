@@ -1,0 +1,9 @@
+=== LCTL-20.status-values
+show|[0]
+show|[s]
+show|[1]
+show|1
+status|1
+=== LCTL-20.status-across-typed-lines
+show|[42]
+status|1

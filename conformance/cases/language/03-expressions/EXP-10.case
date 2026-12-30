@@ -1,0 +1,5 @@
+=== EXP-10.precedence
+rules: EXP-10
+--- script
+/test echo(strcat(1+2*3, " ", 10-3-2, " ", 3>2>1, " ", (1+2)*3, " ", -2*-3))
+--- steps

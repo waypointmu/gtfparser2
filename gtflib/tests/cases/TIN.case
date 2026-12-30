@@ -1,0 +1,33 @@
+=== TIN.math
+rules: TIN
+--- script
+/require tintin.tf
+/def t = /math x 2+3*4%; /echo %? [%x]%; /let q=1%; /math q q+4%; /echo %q
+--- steps
+> /t
+=== TIN.verbatim-ignore
+rules: TIN
+--- script
+/require tintin.tf
+/def t = /echo %sub%; /verbatim%; /echo %sub%; /verbatim%; /echo %sub%; /verbatim on%; /echo %sub%; /verbatim off%; /echo %sub%; /ignore%; /echo %borg%; /ignore%; /echo %borg%; /ignore off%; /echo %borg
+--- steps
+> /t
+=== TIN.variables
+rules: TIN
+--- script
+/require tintin.tf
+/def t = /variable v1 hello world%; /echo [%v1]%; /unvariable v1%; /echo [%v1]%; /showme hello  there%; /nop abc%; /write%; /action zz=/echo Z%; /unaction zz
+--- steps
+> /t
+< zz
+=== TIN.misc
+rules: TIN
+connect: yes
+--- script
+/require tintin.tf
+--- steps
+> /all say x
+> /boss
+> /char
+> /message x
+> /presub x

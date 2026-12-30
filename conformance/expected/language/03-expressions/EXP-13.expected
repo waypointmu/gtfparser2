@@ -1,0 +1,7 @@
+=== EXP-13.glob-operator
+show|1 0
+status|1
+=== EXP-13.invalid-glob
+show|% t: glob error: unmatched '['
+show|r=0
+status|1

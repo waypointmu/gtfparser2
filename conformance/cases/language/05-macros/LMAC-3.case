@@ -1,0 +1,20 @@
+=== LMAC-3.quoted-expression-option
+rules: LMAC-3
+--- script
+/def -p"1+2" q = /echo q
+--- steps
+> /list q
+
+=== LMAC-3.literal-priority-listed
+rules: LMAC-3
+--- script
+/def -p3 q = /echo q
+--- steps
+> /list q
+
+=== LMAC-3.grouped-flags
+rules: LMAC-3
+--- script
+/def -iq g = /echo g
+--- steps
+> /g

@@ -1,0 +1,19 @@
+=== PAT-15.group-count
+rules: PAT-15
+--- script
+/def t = /test n := regmatch("(?<name>\\w+) (x)?(y)", "hi y")%; /echo %n [%P1][%P2][%P3][%P4]
+--- steps
+> /t
+
+=== PAT-15.return-values
+rules: PAT-15
+--- script
+/test echo(strcat("z abc => ", regmatch("z", "abc")))
+/test echo(strcat("b abc => ", regmatch("b", "abc")))
+/test echo(strcat("(a)(b) ab => ", regmatch("(a)(b)", "ab")))
+/test echo(strcat("(a)(z)? ab => ", regmatch("(a)(z)?", "ab")))
+/test echo(strcat("(z)?(a) a => ", regmatch("(z)?(a)", "a")))
+/test echo(strcat("(a)|(b) b => ", regmatch("(a)|(b)", "b")))
+/test echo(strcat("(a)|(b) a => ", regmatch("(a)|(b)", "a")))
+/test echo(strcat("((a)b) ab => ", regmatch("((a)b)", "ab")))
+--- steps

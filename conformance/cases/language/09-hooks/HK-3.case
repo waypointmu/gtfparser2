@@ -1,0 +1,8 @@
+=== HK-3.selection
+rules: HK-3
+--- script
+/def -hBGTEXT -p2 -F a = /echo a
+/def -hBGTEXT -p1 b = /echo b
+/def -hBGTEXT -p0 -F c = /echo c
+--- steps
+> /trigger -hBGTEXT x

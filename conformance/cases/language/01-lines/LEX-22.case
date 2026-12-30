@@ -1,0 +1,23 @@
+=== LEX-22.pipe-to-server
+rules: LEX-22
+connect: yes
+--- script
+/def t = /echo before%;/echo a %| hello
+--- steps
+> /t
+
+=== LEX-22.trailing-pipe
+rules: LEX-22
+--- script
+/def t = /echo before%;/echo a %|
+/def u = /t%;/echo d
+--- steps
+> /u
+
+=== LEX-22.pipe-from-set
+rules: LEX-22
+--- script
+/def t = /echo before%;/set a=1 %| /echo b
+/def u = /t%;/echo d
+--- steps
+> /u

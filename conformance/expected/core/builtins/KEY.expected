@@ -1,0 +1,25 @@
+=== KEY-15.dokey
+show|% DOKEY: No editing function zap
+show|r=0
+show|zz
+status|1
+=== HIST-08.histsize-local
+show|% local history capacity is 100 lines.
+show|r=100
+show|% local history capacity changed to 5 lines.
+show|r=5
+status|1
+=== LOG-01.log
+show|% Logging disabled.
+show|r=1
+status|1
+=== LIM-02.unlimit
+show|r=0
+show|r=0
+status|1
+=== KEY-07.bind
+show|% 752: /def -b'^Xq' = /echo a
+show|r=1
+show|% UNBIND: No binding for ^Xq
+show|r=0
+status|1

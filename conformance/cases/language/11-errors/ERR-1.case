@@ -1,0 +1,6 @@
+=== ERR-1.unknown-command-continues
+rules: ERR-1
+--- script
+/def t = /zzz%;/echo [%?]%;/echo end
+--- steps
+> /t

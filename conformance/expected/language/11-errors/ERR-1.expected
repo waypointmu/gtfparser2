@@ -1,0 +1,5 @@
+=== ERR-1.unknown-command-continues
+show|% t: zzz: no such command or macro
+show|[1]
+show|end
+status|1

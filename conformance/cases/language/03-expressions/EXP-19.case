@@ -1,0 +1,6 @@
+=== EXP-19.lazy-variable-read
+rules: EXP-19
+--- script
+/def t = /test y:=5%;/test echo(y - --y)
+--- steps
+> /t

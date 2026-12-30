@@ -1,0 +1,15 @@
+=== MF.fold-final-sigma
+show|sigma 0
+status|1
+=== MF.fold-titlecase
+show|title 0 0
+status|1
+=== MF.fold-all-alphabets
+show|lit 0 0 0 0
+status|1
+=== MF.negated-set-at-end
+show|neg 1 1
+status|1
+=== MF.star-non-ascii
+show|star 0 0
+status|1

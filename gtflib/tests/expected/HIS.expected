@@ -1,0 +1,7 @@
+=== HIS-01.relog
+show|% <dir>/case.tf, line 3: DEF: Redefined macro cat
+show|% Recalling to log file f
+show|% Logging to file f
+show|1
+show|<def>
+status|0

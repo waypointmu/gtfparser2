@@ -1,0 +1,12 @@
+=== WLD-01.addworld
+rules: WLD-01 WLD-02 WLD-03 WLD-04
+--- script
+/def t = /addworld a3 ch pw h3 3%; /addworld -Tlp a3%; /echo $[world_info("a3","host")] $[world_info("a3","character")] $[world_info("a3","type")]%; /addtiny -x t1 h 1%; /addlp t2 h 1%; /addlpp t3 h 1%; /adddiku t4 h 1%; /addtelnet t5 h 1%; /echo $[world_info("t1","type")] $[world_info("t2","type")] $[world_info("t3","type")] $[world_info("t4","type")] $[world_info("t5","type")]
+--- steps
+> /t
+=== WLD-12.purgeworld
+rules: WLD-12 WLD-13
+--- script
+/def t = /addworld t1 h 1%; /addworld t2 h 1%; /addworld t3 h 1%; /addworld t4 h 1%; /purgeworld t[34]%; /echo $(/listworlds -s)%; /purgeworld t1 t2%; /echo $(/listworlds -s)
+--- steps
+> /t

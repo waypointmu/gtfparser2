@@ -1,0 +1,9 @@
+=== LTRG-6.borg-off
+rules: LTRG-6
+--- script
+/def -t"hi" a = /echo ran
+--- steps
+> /set borg=off
+< hi
+> /set borg=on
+< hi

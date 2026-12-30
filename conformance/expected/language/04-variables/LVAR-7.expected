@@ -1,0 +1,5 @@
+=== LVAR-7.let-shadows
+show|% t: Warning:  Local variable "v" overshadows global variable of same name.
+show|l
+show|g
+status|1

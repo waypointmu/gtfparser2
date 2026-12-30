@@ -1,0 +1,6 @@
+=== EXP-28.stored-forms
+rules: EXP-28
+--- script
+/def t = /set r=$[2.0*3]%;/set s=$[1.5+1.5]%;/set u=$[10/4]%;/set w=$[0.1+0.2]%;/echo %r %s %u %w%;/echo $[r+1] $[s+1]
+--- steps
+> /t

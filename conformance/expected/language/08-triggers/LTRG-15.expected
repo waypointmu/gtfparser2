@@ -1,0 +1,9 @@
+=== LTRG-15.rematch-game
+show|c got has new text
+show|d got has new text
+show|has new text
+status|1
+=== LTRG-15.rematch-trigger
+show|c got has new text
+show|d got has new text
+status|3

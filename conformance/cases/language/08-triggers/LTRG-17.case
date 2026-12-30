@@ -1,0 +1,17 @@
+=== LTRG-17.attr-gag-borg-off
+rules: LTRG-17
+--- script
+/def -ag -t"hi" a = /echo body
+--- steps
+> /set borg=off
+< hi
+> /set gag=off
+< hi
+
+=== LTRG-17.attr-gag-chance
+rules: LTRG-17
+--- script
+/def -ag -c0 -t"hi" a = /echo body
+--- steps
+< hi
+< bye

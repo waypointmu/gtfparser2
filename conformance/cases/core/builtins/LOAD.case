@@ -1,0 +1,18 @@
+=== LOAD-07.require
+rules: LOAD-07
+--- script
+/test fwrite("f.tf", "/loaded T"), fwrite("f.tf", "/echo in")
+/load -q f.tf
+/load -q f.tf
+/require -q f.tf
+/def t = /require -q nosuch%;/echo r=%?
+--- steps
+> /t
+
+=== SYS-07.lcd
+rules: SYS-07
+--- script
+/test tfwrite(tfopen("sub.tf", "w"), "/echo from-lcd")
+/def t = /lcd nosuchdir%;/echo r=%?
+--- steps
+> /t

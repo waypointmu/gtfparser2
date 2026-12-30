@@ -1,0 +1,13 @@
+=== EXP-17.division-by-zero
+rules: EXP-17
+--- script
+/test echo(1/0)
+/test echo("after")
+--- steps
+
+=== EXP-17.overflow
+rules: EXP-17
+--- script
+/test echo(1e308*1e10)
+/test echo("after")
+--- steps

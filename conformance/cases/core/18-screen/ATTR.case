@@ -1,0 +1,61 @@
+# Colours and attributes of shown lines.
+
+=== ATTR-partial
+rules: MAC-20 TRG-04
+attrs: yes
+--- script
+/def -P1Cred -t"(gold)" p1
+--- steps
+< you see gold here, and gold there
+
+=== ATTR-groups
+rules: MAC-20
+attrs: yes
+--- script
+/def -P1Cgreen;2u -t"(foo)-(bar)" p1
+--- steps
+< x foo-bar y
+
+=== ATTR-line
+rules: TRG-04
+attrs: yes
+--- script
+/def -aCcyan -msubstr -t"whole" p1
+/def -ag -msubstr -t"hidden" p2
+--- steps
+< a whole line
+< hidden line
+< plain line
+
+=== ATTR-both
+rules: TRG-04 MAC-20
+attrs: yes
+--- script
+/def -aB -P0Cred -t"mid" p1
+--- steps
+< left mid right
+
+=== ATTR-echo
+rules: HIST-04
+attrs: yes
+--- script
+/def go = /echo -aCred red%; /echo -p x @{Cgreen}green@{n} y
+--- steps
+> /go
+
+=== ATTR-substitute
+rules: LTRG-14
+attrs: yes
+--- script
+/def -P0Cred -t"old" p1 = /test substitute("new text")
+--- steps
+< an old line
+
+=== ATTR-recall
+rules: HIST-04 MAC-20
+attrs: yes
+--- script
+/def -P0Cred -t"gem" p1
+--- steps
+< a gem here
+> /recall /1

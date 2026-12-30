@@ -1,0 +1,43 @@
+=== PAT-14.regmatch-captures
+rules: PAT-14
+--- script
+/def t = /test n := regmatch("a(b+)c", "xxabbbcyy")%; /echo %n [%P0][%P1][%P2][%PL][%PR]
+--- steps
+> /t
+
+=== PAT-14.expression-form
+rules: PAT-14
+--- script
+/def t = /test regmatch("(\\d+)-(\\d+)", "r 10-32 z")%; /test echo(strcat({P1} + {P2}, " ", {PL}, "|", {PR}))
+--- steps
+> /t
+
+=== PAT-14.unused-and-absent
+rules: PAT-14
+--- script
+/def t = /test regmatch("(a)?(b)", "xb")%; /echo [%P0][%P1][%P2][%P3][%P9]
+--- steps
+> /t
+
+=== PAT-14.trigger-captures
+rules: PAT-14
+--- script
+/def -mregexp -t"^x(\\d+)" x = /echo %P1 %P0 [%PL][%PR] [%*][%1]
+--- steps
+> /trigger x42 rest
+< x42 rest
+< ax42
+
+=== PAT-14.trigger-captures-middle
+rules: PAT-14
+--- script
+/def -mregexp -t"(\\w+) tells" x = /echo [%PL][%P0][%P1][%PR]
+--- steps
+< > Bob tells you hi
+
+=== PAT-14.glob-trigger-has-no-captures
+rules: PAT-14
+--- script
+/def -mglob -t"*tells*" x = /echo [%P0][%P1]
+--- steps
+< Bob tells you

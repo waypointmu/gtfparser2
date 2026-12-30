@@ -1,0 +1,79 @@
+=== HIST-04.text
+rules: HIST-04
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /recordline -l abc
+> /r -q -l 1
+
+=== HIST-04.markup
+rules: HIST-04
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /recordline -l -p x @{B}bold@{n} @@ y
+> /r -q -l 1
+
+=== HIST-05.pattern
+rules: HIST-05
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /recordline -l a1
+> /recordline -l a2
+> /recordline -l b3
+> /recordline -l a4
+> /recordline -l b5
+> /r -q -l /2 a*
+> /r -q -l -A1 9 a2
+> /r -q -l -msimple 9 a1
+> /r -q -l -mregexp 9 a[12]
+
+=== HIST-06.ranges
+rules: HIST-06
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /recordline -l a1
+> /recordline -l a2
+> /recordline -l b3
+> /recordline -l a4
+> /recordline -l b5
+> /r -q -l 2
+> /r -q -l - -2
+> /r -q -l 0
+
+=== HIST-06.errors
+rules: HIST-06
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /r
+> /r -l
+> /r -l x
+> /r -l 1-2x
+> /r -l /0:10
+> /r -l -z 1
+> /r -l -g 1
+
+=== HIST-07.frame
+rules: HIST-07
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /echo z
+> /recall -l 1
+> /recall -l 1
+
+=== HIST-08.histsize
+rules: HIST-08
+--- script
+/def r = /recall %*%; /echo r=%?
+--- steps
+> /histsize
+> /histsize -l
+> /histsize -i
+> /histsize -l 5
+> /histsize -l abc
+> /histsize -z
+

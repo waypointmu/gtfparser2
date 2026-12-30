@@ -1,0 +1,6 @@
+=== SUB-6.random-of-one-word
+rules: SUB-6
+--- script
+/def t = /echo [%R]
+--- steps
+> /t only

@@ -1,0 +1,12 @@
+=== EXP-9.no-and-and
+show|% t: expression syntax error: expected operand, found '&'.
+show|a
+show|b
+status|1
+=== EXP-9.no-percent
+show|% t: expression syntax error: expected ',' or ')' after function argument, found '%'.
+status|0
+=== EXP-9.no-postfix-increment
+show|% t: expression syntax error: expected operand, found end of body.
+show|x=1
+status|1

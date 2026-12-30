@@ -1,0 +1,16 @@
+=== LCTL-1.keyword-case
+rules: LCTL-1
+--- script
+/IF (1) /echo upper%; /ENDIF
+/def t = /If /test %1%; /Then /echo mixed%; /ElSe /echo no%; /EndIf
+--- steps
+> /t 1
+> /t 0
+
+=== LCTL-1.then-after-parenthesized-condition
+rules: LCTL-1
+--- script
+/def t = /if ({1}) /then /echo yes%; /else /echo no%; /endif
+--- steps
+> /t 1
+> /t 0

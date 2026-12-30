@@ -1,0 +1,30 @@
+=== PAT-1.matching-default-at-definition
+show|lit
+status|0
+=== PAT-1.matching-glob-is-default
+show|globbed a*
+show|globbed abc
+status|0
+=== PAT-1.matching-regexp-at-definition
+show|re xxabcxx
+status|0
+=== PAT-1.m-number-0
+show|m0 a.*
+status|0
+=== PAT-1.m-number-1
+show|m1 a.*
+status|0
+=== PAT-1.m-number-2
+show|m2 a.*
+show|m2 abc
+show|m2 xa.*x
+show|m2 axyz
+status|1
+=== PAT-1.m-number-3
+show|m3 a.*
+show|m3 xa.*x
+status|0
+=== PAT-1.trigger-nonmatch-status
+show|st=0
+show|s
+status|1

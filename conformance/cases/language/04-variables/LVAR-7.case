@@ -1,0 +1,8 @@
+=== LVAR-7.let-shadows
+rules: LVAR-7
+--- script
+/set v=g
+/def t = /let v=l%;/echo %v
+--- steps
+> /t
+> /eval /echo %v

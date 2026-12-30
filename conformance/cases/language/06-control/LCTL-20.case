@@ -1,0 +1,13 @@
+=== LCTL-20.status-values
+rules: LCTL-20
+--- script
+/def t = /test 0%;/echo [%?]%;/test "s"%;/echo [%?]%;/set a=1%;/echo [%?]%;/echo %?
+--- steps
+> /t
+
+=== LCTL-20.status-across-typed-lines
+rules: LCTL-20
+--- script
+--- steps
+> /test 42
+> /eval /echo [%?]

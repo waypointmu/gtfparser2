@@ -1,0 +1,13 @@
+=== ERR-8.unmatched-paren
+rules: ERR-8
+--- script
+/def t = /echo a%;/echo $(/echo b
+--- steps
+> /t
+
+=== ERR-8.return-in-capture
+rules: ERR-8
+--- script
+/def t = /echo [$(/return 1)]
+--- steps
+> /t

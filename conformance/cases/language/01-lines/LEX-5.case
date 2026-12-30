@@ -1,0 +1,7 @@
+=== LEX-5.indented-semicolon
+rules: LEX-5
+--- script
+/echo before
+  ; indented
+/echo after
+--- steps

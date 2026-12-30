@@ -1,0 +1,8 @@
+=== PRC-11.delayed
+rules: PRC-11
+--- script
+
+--- steps
+> /quote -1 /echo d: `/echo one%; /echo two
+> /echo before
+~ 2.5s

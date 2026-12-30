@@ -1,0 +1,7 @@
+=== LCTL-8.runtime-error-in-condition
+rules: LCTL-8
+--- script
+/def t = /if (nofunc()) /echo yes%; /else /echo no%; /endif%;/echo after
+/def u = /t%;/echo caller
+--- steps
+> /u

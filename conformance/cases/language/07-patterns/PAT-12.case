@@ -1,0 +1,34 @@
+=== PAT-12.smart-case
+rules: PAT-12
+--- script
+/test echo(strcat("abc ABC => ", regmatch("abc", "ABC")))
+/test echo(strcat("Abc abc => ", regmatch("Abc", "abc")))
+/test echo(strcat("noi abc ABC => ", regmatch("(?-i)abc", "ABC")))
+/test echo(strcat("i Abc abc => ", regmatch("(?i)Abc", "abc")))
+/test echo(strcat("aBs ac => ", regmatch("a\\Bc", "ac")))
+/test echo(strcat("S ABC => ", regmatch("\\Sbc", "ABC")))
+/test echo(strcat("Abc Abc => ", regmatch("Abc", "Abc")))
+/test echo(strcat("class [A-Z] a => ", regmatch("[A-Z]", "a")))
+/test echo(strcat("accent é É => ", regmatch("é", "É")))
+/test echo(strcat("accent É é => ", regmatch("É", "é")))
+/test echo(strcat("sharp s => ", regmatch("straße", "STRASSE")))
+/test echo(strcat("W => ", regmatch("\\Wx", "-X")))
+--- steps
+
+=== PAT-12.trigger-upper-in-pattern
+rules: PAT-12
+--- script
+/def -mregexp -t"Foo" m = /echo m hit [%*]
+--- steps
+> /trigger Foo
+> /trigger foo
+> /trigger FOO
+> /trigger a Foo b
+
+=== PAT-12.trigger-lower-pattern
+rules: PAT-12
+--- script
+/def -mregexp -t"foo" m = /echo m hit [%*]
+--- steps
+> /trigger Foo
+> /trigger FOO

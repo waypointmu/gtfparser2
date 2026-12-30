@@ -1,0 +1,5 @@
+=== EXP-5.string-escapes
+show|a\nb " q \ z
+show|it's
+show|bq ` x
+status|1

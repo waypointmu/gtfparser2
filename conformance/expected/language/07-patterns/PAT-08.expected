@@ -1,0 +1,56 @@
+=== PAT-8.malformed-0
+show|% glob error: 'x' before '{' can never match
+show|r 0
+show|% DEF -t: glob error: 'x' before '{' can never match
+status|0
+=== PAT-8.malformed-1
+show|% glob error: 'x' after '}' can never match
+show|r 0
+show|% DEF -t: glob error: 'x' after '}' can never match
+status|0
+=== PAT-8.malformed-2
+show|% glob error: space inside '{...}' can never match
+show|r 0
+show|% DEF -t: glob error: space inside '{...}' can never match
+status|0
+=== PAT-8.malformed-3
+show|% glob error: unmatched '['
+show|r 0
+show|% DEF -t: glob error: unmatched '['
+status|0
+=== PAT-8.malformed-4
+show|% glob error: unmatched '{'
+show|r 0
+show|% DEF -t: glob error: unmatched '{'
+status|0
+=== PAT-8.malformed-5
+show|% glob error: nested '{'
+show|r 0
+show|% DEF -t: glob error: nested '{'
+status|0
+=== PAT-8.malformed-6
+show|% glob error: 'x' before '{' can never match
+show|r 0
+show|% DEF -t: glob error: 'x' before '{' can never match
+status|0
+=== PAT-8.malformed-7
+show|% glob error: unmatched '['
+show|r 0
+show|% DEF -t: glob error: unmatched '['
+status|0
+=== PAT-8.malformed-8
+show|% glob error: '{' after '}' can never match
+show|r 0
+show|% DEF -t: glob error: '{' after '}' can never match
+status|0
+=== PAT-8.allowed-neighbours
+show|a =/ {a} => 1
+show|x a =/ x {a} => 1
+show|xxa =/ *{a} => 0
+show|x a =/ ??{a} => 1
+show|a x =/ {a}* => 1
+show|a x =/ {a}?? => 1
+show|a  =/ {a}? => 1
+show|b a =/ [b] {a} => 1
+show|a b =/ {a}[ ]b => 1
+status|1

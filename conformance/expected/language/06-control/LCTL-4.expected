@@ -1,0 +1,4 @@
+=== LCTL-4.condition-syntax
+show|% t: expression syntax error: expected operand, found ')'.
+show|d
+status|1

@@ -1,0 +1,6 @@
+=== SUB-7.captures
+rules: SUB-7
+--- script
+/def -mregexp -t"^x(\\d+)" cap = /echo cap %P1 [%P0] [%PL] [%PR]
+--- steps
+> /trigger x42 rest

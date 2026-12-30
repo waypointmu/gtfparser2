@@ -1,0 +1,3 @@
+=== LEX-14.control-at-file-level
+show|%x $[1]
+status|1

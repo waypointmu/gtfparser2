@@ -1,0 +1,29 @@
+=== LMAC-9.bad-option
+rules: LMAC-9
+--- script
+--- steps
+> /def -z a = 1
+> /eval /echo [%?]
+> /list a
+
+=== LMAC-9.unclosed-quote
+rules: LMAC-9
+--- script
+--- steps
+> /def -t"unclosed a = 1
+> /eval /echo [%?]
+
+=== LMAC-9.bad-expression
+rules: LMAC-9
+--- script
+--- steps
+> /def -E"1+" a = 1
+> /eval /echo [%?]
+> /list a
+
+=== LMAC-9.no-world
+rules: LMAC-9
+--- script
+--- steps
+> /def -w"nosuch" a = 1
+> /eval /echo [%?]

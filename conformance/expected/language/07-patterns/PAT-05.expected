@@ -1,0 +1,11 @@
+=== PAT-5.alternatives
+show|yo there =/ {hi|yo} * => 1
+show|hi there =/ {hi|yo} * => 1
+show|yoyo there =/ {hi|yo} * => 0
+show|hey there =/ {hi|yo} * => 0
+show|YO there =/ {hi|yo} * => 1
+show|yo =/ {hi|yo} => 1
+show|bob says =/ {bob|a[ln]*} says => 1
+show|alice says =/ {bob|a[ln]*} says => 1
+show|x ab =/ x {a?|c} => 1
+status|1

@@ -1,0 +1,10 @@
+=== PAT-7.one-word
+rules: PAT-7
+--- script
+/test echo(strcat("one =/ {*} => ", "one" =/ "{*}"))
+/test echo(strcat("one two =/ {*} => ", "one two" =/ "{*}"))
+/test echo(strcat(" =/ {*} => ", "" =/ "{*}"))
+/test echo(strcat("one,two =/ {*} => ", "one,two" =/ "{*}"))
+/test echo(strcat("a one =/ a {*} => ", "a one" =/ "a {*}"))
+/test echo(strcat("a one two =/ a {*} => ", "a one two" =/ "a {*}"))
+--- steps

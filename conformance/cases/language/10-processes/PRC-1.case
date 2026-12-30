@@ -1,0 +1,35 @@
+=== PRC-1.three
+rules: PRC-1
+--- script
+/def t = /echo tick
+--- steps
+> /repeat -0.4 3 /t
+~ 2s
+
+=== PRC-1.first-delayed
+rules: PRC-1
+--- script
+/def t = /echo tick
+--- steps
+> /repeat -1 1 /t
+> /echo before
+~ 1.5s
+
+=== PRC-1.hms
+rules: PRC-1
+--- script
+/def t = /echo tick
+--- steps
+> /repeat -0:00:01 1 /t
+> /echo before
+~ 1.5s
+
+=== PRC-1.ptime
+rules: PRC-1
+--- script
+/def t = /echo tick
+--- steps
+> /set ptime=1
+> /repeat 1 /t
+> /echo before
+~ 1.5s

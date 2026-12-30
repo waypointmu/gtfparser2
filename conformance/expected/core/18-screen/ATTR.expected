@@ -1,0 +1,26 @@
+=== ATTR-partial
+show|you see {Cred}gold{} here, and {Cred}gold{} there
+status|1
+=== ATTR-groups
+show|x {Cgreen}foo{}-{u}bar{} y
+status|1
+=== ATTR-line
+show|{Ccyan}a whole line{}
+show|plain line
+status|1
+=== ATTR-both
+show|{B}left {}{B,Cred}mid{}{B} right{}
+status|1
+=== ATTR-echo
+show|{Cred}red{}
+show|x {Cgreen}green{} y
+status|1
+=== ATTR-substitute
+show|new text
+status|1
+=== ATTR-recall
+show|a {Cred}gem{} here
+show|================ Recall start ================
+show|a {Cred}gem{} here
+show|================= Recall end =================
+status|1

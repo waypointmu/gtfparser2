@@ -1,0 +1,6 @@
+=== LMAC-17.macro-replaces-builtin
+show|% <dir>/case.tf, line 1: DEF: "test" is a reserved word.
+show|% <dir>/case.tf, line 2: DEF: warning: macro "shift" conflicts with the builtin command.
+show|my-shift a
+show|orig
+status|1

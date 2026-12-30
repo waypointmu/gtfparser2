@@ -1,0 +1,31 @@
+=== HK-8.redef
+rules: HK-8
+--- script
+/def -hREDEF a = /echo hook [%*]
+/def x = 1
+/def x = 2
+--- steps
+> /def x = 3
+
+=== HK-8.conflict
+rules: HK-8
+--- script
+/def -hCONFLICT a = /echo hook [%*]
+--- steps
+> /def kill = 1
+
+=== HK-8.shadow
+rules: HK-8
+--- script
+/set q=1
+/def -hSHADOW a = /echo hook [%*]
+/def t = /let q=2
+--- steps
+> /t
+
+=== HK-8.loadfail
+rules: HK-8
+--- script
+/def -hLOADFAIL a = /echo hook [%1]
+--- steps
+> /load -q /nonexistent/x.tf

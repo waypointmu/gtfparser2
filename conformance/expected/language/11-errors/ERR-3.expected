@@ -1,0 +1,16 @@
+=== ERR-3.malformed-body-runs-nothing
+show|% t: macro syntax error: expected /endif, found end of body.
+show|d
+status|1
+=== ERR-3.runtime-error-abandons-macro
+show|a
+show|% t: nofunc: no such function
+show|d
+status|1
+=== ERR-3.test-error-abandons
+show|% t: nofunc: no such function
+status|
+=== ERR-3.failing-command-continues
+show|% UNDEF: Macro "nosuch" was not defined.
+show|[0]
+status|1

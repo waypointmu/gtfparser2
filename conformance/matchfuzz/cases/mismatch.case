@@ -1,0 +1,82 @@
+=== MF.captures-leak-to-glob-substr-bodies
+rules: PAT-23
+--- script
+/test regmatch("(q)q", "qq")
+/def -p2 -F -mregexp -t"x(y)" a = /test echo(strcat("a[", {P0}, "]"))
+/def -p1 -F -msubstr -t"x" b = /test echo(strcat("b[", {P0}, "]"))
+/def -p0 -F -mglob -t"*" c = /test echo(strcat("c[", {P0}, "]"))
+/trigger xy
+
+=== MF.empty-hook-pattern
+rules: HK-1 PAT-22
+--- script
+/def -F -msimple -h"BGTEXT " b = /test echo("b-simple")
+/def -F -mglob -h"BGTEXT " g = /test echo("g-glob")
+/trigger -hBGTEXT xy
+
+=== MF.hook-pattern-leading-space
+rules: HK-1
+--- script
+/def -msubstr -h"BGTEXT  b" b = /test echo("hit")
+/trigger -hBGTEXT ab
+
+=== MF.listvar-style-option
+rules: PAT-1
+--- script
+/set qqv=Hello
+/listvar -mglob qq*
+/listvar -msimple qqv
+/listvar -msubstr qq
+/listvar -mregexp ^qqv$$
+
+=== MF.listvar-value-pattern
+rules: PAT-1
+--- script
+/set qqv=Hello
+/listvar qqv Hello
+/listvar qq* H*
+
+=== MF.listvar-bad-regexp
+rules: PAT-3
+--- script
+/listvar -mregexp (
+
+=== MF.list-t-macros-without-trigger
+rules: PAT-22
+--- script
+/def q1 = x
+/def -t"abc" q2 = y
+/list -s -mglob -t"{*}" q*
+/list -s -mregexp -t"^$$" q*
+/list -s -t* q*
+
+=== MF.failed-compile-clears-captures
+rules: PAT-17
+--- script
+/test regmatch("(x)","x")
+/test echo(strcat(regmatch("(","x"), " [", {P0}, "]"))
+
+=== MF.regexp-verbs
+rules: PAT-10
+--- script
+/test echo(strcat("accept ", regmatch("(*ACCEPT)","x")))
+/test echo(strcat("utf8 ", regmatch("(*UTF8)x","x")))
+/test echo(strcat("skip ", regmatch("a(*SKIP)x","ax")))
+/test echo(strcat("atomic ", regmatch("(*atomic:x)","x")))
+
+=== MF.regexp-long-line
+rules: PAT-18
+--- script
+/test echo(strcat("word ", regmatch("\\w+:", strcat(strrep("a",5000)," x:"))))
+/test echo(strcat("end ", regmatch("a*$$", strcat(strrep("a",4000),"b"))))
+/test echo(strcat("alt ", regmatch("(a|b)+$$", strcat(strrep("a",3000)," b"))))
+
+=== MF.set-title-case
+rules: ENH-01
+--- script
+/test echo(strcat("set ", "ᾳ" =/ "[ᾼ]"))
+
+=== MF.matching-plus-one
+rules: PAT-1
+--- script
+/set matching=+1

@@ -1,0 +1,40 @@
+=== WATCH-dog
+show|% watchdog enabled, searching for 2 out of 5 lines
+show|same line
+show|same line
+show|same line
+show|other
+status|1
+=== WATCH-name
+show|% watchname enabled, searching for 3 out of 5 lines
+show|bob waves
+show|bob nods
+show|bob grins
+show|% Watchname: gagging "{bob}*"
+show|amy waves
+status|1
+=== WATCH-off
+show|% watchdog enabled, searching for 1 out of 5 lines
+show|% watchdog disabled.
+show|twice
+show|twice
+status|1
+=== WATCH-one
+show|% watchdog enabled, searching for 1 out of 5 lines
+show|a
+show|a
+status|1
+=== WATCH-window
+show|% watchdog enabled, searching for 1 out of 3 lines
+show|a
+show|b
+show|c
+show|d
+status|1
+=== WATCH-three
+show|% watchdog enabled, searching for 3 out of 8 lines
+show|a
+show|a
+show|a
+show|a
+status|1

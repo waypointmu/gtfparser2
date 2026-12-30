@@ -1,0 +1,23 @@
+=== ERR-6.expected-endif
+show|% t: macro syntax error: expected /endif, found end of body.
+status|1
+=== ERR-6.expected-then
+show|% t: unexpected /ENDIF in IF block
+show|% t: macro syntax error: expected /then, found end of body.
+status|1
+=== ERR-6.expected-do
+show|% t: unexpected /DONE in WHILE block
+show|% t: macro syntax error: expected /do, found end of body.
+status|1
+=== ERR-6.expected-done
+show|% t: macro syntax error: expected /done, found end of body.
+status|1
+=== ERR-6.unexpected-endif
+show|% t: unexpected /ENDIF in outer block
+status|1
+=== ERR-6.after-endif
+show|% t: macro syntax error: expected end of statement after /endif, found '/x'.  (Possibly missing '%;')
+status|1
+=== ERR-6.break-argument
+show|% t: /BREAK syntax error: expected positive integer, found 'x'.
+status|1

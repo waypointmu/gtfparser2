@@ -1,0 +1,6 @@
+=== EXP-15.conditional
+show|7 3 y 3
+status|1
+=== EXP-15.colon-reads-as-time
+show|% t: expression syntax error: expected ':' after '?...', found ')'.
+status|0

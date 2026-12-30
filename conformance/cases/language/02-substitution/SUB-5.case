@@ -1,0 +1,6 @@
+=== SUB-5.quotes-do-not-group
+rules: SUB-5
+--- script
+/def t = /echo [%1][%2][%3]
+--- steps
+> /t "a b" c

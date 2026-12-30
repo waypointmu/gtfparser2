@@ -1,0 +1,5 @@
+=== HK-5.hook-off
+show|% nosuch: no such command or macro
+show|% nosuch: no such command or macro
+show|hooked nosuch
+status|1

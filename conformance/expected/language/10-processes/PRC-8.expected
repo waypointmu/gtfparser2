@@ -1,0 +1,22 @@
+=== PRC-8.echo-output
+show|A: one
+show|A: two
+status|1
+=== PRC-8.shell
+show|got: l1
+show|got: l2
+status|0
+=== PRC-8.file
+show|line f1
+show|line f2
+status|1
+=== PRC-8.recall
+show|alpha
+show|beta
+show|r: alpha
+show|r: beta
+status|0
+=== PRC-8.to-world
+send|one
+send|two
+status|1

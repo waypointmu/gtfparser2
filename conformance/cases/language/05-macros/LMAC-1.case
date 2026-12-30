@@ -1,0 +1,13 @@
+=== LMAC-1.list-forms
+rules: LMAC-1
+--- script
+/def a =    /echo [x]     
+/def c=nospace
+/def b = 
+/def d2
+--- steps
+> /list a
+> /list c
+> /list b
+> /list d2
+> /a

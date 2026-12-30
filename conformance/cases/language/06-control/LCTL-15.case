@@ -1,0 +1,7 @@
+=== LCTL-15.result
+rules: LCTL-15
+--- script
+/def q = /result 2*3
+/def t = /q%;/echo cap=$(/q)%;/test echo(q()+1)
+--- steps
+> /t

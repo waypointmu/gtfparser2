@@ -1,0 +1,31 @@
+=== PAT-3.def-bad-regexp-paren
+show|% DEF -t: regexp error: character 3: missing closing parenthesis
+show|st=0
+status|0
+=== PAT-3.def-bad-regexp-class
+show|% DEF -t: regexp error: character 3: missing terminating ] for character class
+show|st=0
+status|0
+=== PAT-3.def-bad-regexp-star
+show|% DEF -t: regexp error: character 1: quantifier does not follow a repeatable item
+show|st=0
+status|0
+=== PAT-3.def-bad-glob-set
+show|% DEF -t: glob error: unmatched '['
+show|st=0
+status|0
+=== PAT-3.def-bad-glob-brace
+show|% DEF -t: glob error: 'x' before '{' can never match
+show|st=0
+status|0
+=== PAT-3.bad-m-value
+show|% DEF -m: Invalid -m value "bogus".  Valid values are: simple (0), glob (1), regexp (2), substr (3)
+status|0
+=== PAT-3.bad-pattern-in-operator
+show|% glob error: unmatched '['
+show|=/ 0
+show|% glob error: unmatched '{'
+show|!/ 0
+show|% regmatch: regexp error: character 3: missing closing parenthesis
+show|re 0
+status|1

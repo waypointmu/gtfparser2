@@ -1,0 +1,8 @@
+=== LMAC-18.recursion-limit
+rules: LMAC-18
+--- script
+/set max_recur=5
+/def r = /test echo({1})%;/r $[%1+1]
+--- steps
+> /r 1
+> /eval /echo after

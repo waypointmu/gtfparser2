@@ -1,0 +1,9 @@
+=== HK-2.multi-event
+show|a
+show|got a
+show|b
+show|got b
+status|1
+=== HK-2.unknown-event
+show|% <dir>/case.tf, line 1: DEF -h: invalid hook event "MYEVENT"
+status|0

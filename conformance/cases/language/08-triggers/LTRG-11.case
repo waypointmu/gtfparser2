@@ -1,0 +1,9 @@
+=== LTRG-11.trigger-no-world
+rules: LTRG-11
+--- script
+/addworld other 127.0.0.1 1
+/def -wother -t"go" a = /echo other
+/def -t"go" -F c = /echo any
+--- steps
+> /trigger go
+> /trigger -wother go

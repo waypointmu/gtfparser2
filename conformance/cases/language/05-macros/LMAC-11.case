@@ -1,0 +1,13 @@
+=== LMAC-11.invocation
+rules: LMAC-11
+--- script
+/def m = /echo [%0] [%*]
+--- steps
+> /M   hello   
+
+=== LMAC-11.no-such-command
+rules: LMAC-11
+--- script
+/def t = /nosuchthing a%;/echo [%?]
+--- steps
+> /t

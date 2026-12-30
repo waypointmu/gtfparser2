@@ -1,0 +1,12 @@
+=== SUB-22.eval-creates-statements
+rules: SUB-22
+--- script
+/def mk = /set v=a%%;/echo INJECTED
+/mk
+/def t = /eval /echo %v
+/def u = /eval /echo %%v
+/def w = /eval -s0 /echo %%v
+--- steps
+> /t
+> /u
+> /w

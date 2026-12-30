@@ -1,0 +1,63 @@
+=== WORLD-13.unworld
+rules: WORLD-13 WORLD-04
+--- script
+/addworld aa h 1
+/def -waa -t"q" x=y
+/def t = /unworld aa%;/echo r=%?%;/unworld nosuch%;/echo r=%?%;/list x
+--- steps
+> /t
+
+=== WORLD-14.rename
+rules: WORLD-14
+--- script
+/addworld aa h1 23
+/def t = /renameworld aa bb%;/echo r=%?%;/listworlds -s%;/renameworld nosuch cc%;/echo r=%?
+--- steps
+> /t
+
+=== CONN-04.dc
+rules: CONN-04 CONN-06 CONN-07
+--- script
+/def t = /dc nosuch%;/echo r=%?%;/dc%;/echo r=%?%;/listsockets%;/echo r=%?%;/liststreams%;/echo r=%?%;/test tfopen("q")%;/liststreams
+--- steps
+> /t
+
+=== CONN-05.fg
+rules: CONN-05 CONN-03
+--- script
+/def t = /fg nosuch%;/echo r=%?%;/connect nosuch%;/echo r=%?
+--- steps
+> /t
+=== WORLD-15.listworlds
+rules: WORLD-15
+--- script
+/def mk = /addworld -Ttiny bb h2 24%;/addworld aa ch pw h1 23 f.tf%;/addworld -x cc h0 22
+/def t = /listworlds -s%;/listworlds -c%;/listworlds -s a*%;/listworlds -s -Sport%;/listworlds -s -Shost%;/listworlds -s -S-%;/listworlds -s -Ttiny%;/listworlds -s nosuch%;/echo r=%?%;/listworlds -Sbogus
+--- steps
+> /mk
+> /t
+
+=== WORLD-16.saveworld
+rules: WORLD-16
+--- script
+/def mk = /addworld -Ttiny -x bb h2 24%;/addworld aa ch p"w h1 23 f.tf%;/addworld default u p
+/def t = /saveworld out.w%;/echo r=%?%;/quote -S -decho 'out.w
+--- steps
+> /mk
+> /t
+
+=== FN-world_info.fields
+rules: FN-world_info WORLD-06
+--- script
+/def mk = /addworld -Ttiny aa ch pw h1 23 f.tf%;/test echo(strcat(world_info("aa","name"), "|", world_info("aa","type"), "|", world_info("aa","character"), "|", world_info("aa","password"), "|", world_info("aa","host"), "|", world_info("aa","port"), "|", world_info("aa","mfile"), "|", world_info("aa","src"), "|", world_info("aa","proxy"), "|", world_info("aa","cipher")))
+/def t = /test echo(strcat("[", world_info("aa","bogus"), "][", world_info("port"), "][", world_info("nosuch", "port"), "]"))
+--- steps
+> /mk
+> /t
+
+=== WORLD-12.addworld-fn
+rules: FN-addworld WORLD-02 WORLD-03
+--- script
+/def t = /test echo(strcat(addworld("a b","tiny"), " ", addworld("x", "", "h"), " ", addworld("y", "tiny", "h", "1"), " ", addworld("y", "", "", "", "c", "p"), " ", world_info("y", "host"), " ", world_info("y","type")))
+--- steps
+> /t

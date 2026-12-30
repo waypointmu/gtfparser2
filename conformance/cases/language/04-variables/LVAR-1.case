@@ -1,0 +1,13 @@
+=== LVAR-1.case-sensitive
+rules: LVAR-1
+--- script
+/def t = /set Ab=1%;/echo [%Ab] [%ab]
+--- steps
+> /t
+
+=== LVAR-1.bad-name
+rules: LVAR-1
+--- script
+--- steps
+> /set 1bad=2
+> /eval /echo [%?]

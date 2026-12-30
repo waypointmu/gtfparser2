@@ -1,0 +1,78 @@
+=== MAC-37.edit
+rules: MAC-37
+--- script
+/def a=1
+/def t = /edit a=2%;/echo r=%?%;/echo ${a}%;/edit nosuch=1%;/echo r=%?
+--- steps
+> /t
+
+=== MAC-34.list-a
+rules: MAC-34
+--- script
+/def -i inv=1
+/def plain = /echo x
+/def -p3 -t"a'b" -c50 -n2 -F -q m = b
+/def -mregexp -t"x" r = y
+/def -msimple -t"x" s = y
+/def -aBCred col = y
+/def -t"x" -aB col2
+/def -hCONNECT|DISCONNECT h = z
+/def -h"SEND foo*" h2 = z
+/def -E"1==1" e1 = q
+/def -1 one = q
+/def -n1 -t"x" one2 = q
+/def -c0 -t"x" c0 = q
+/def -w- -T"tiny*" tt = q
+/def -I inv2 = 1
+/def -b"^Xq" k = y
+/def -- -dash = 1
+/def = body
+/def -t"x\\y" bs = q
+--- steps
+> /list
+
+=== MAC-34.list-sel
+rules: MAC-34 MAC-32
+--- script
+/def -t"abc" t1=x
+/def -p3 -t"abd" t2=y
+/def -hSEND s1=z
+/def p1=x
+--- steps
+> /list -t"a*"
+> /list -p3
+> /list -h
+> /list -h0
+> /list t*
+> /list - = x
+> /list nosuch
+
+=== MAC-35.short
+rules: MAC-35
+--- script
+/def -t"a" m = b
+/def -aBu -t"b" n = c
+/def -ag -t"c" o = d
+/def -aG g = d
+/def -b"^Xq" k = y
+/def -hSEND h = z
+/def p = z
+--- steps
+> /list -s
+> /list -s -S
+
+=== MAC-36.save
+rules: MAC-36
+--- script
+/def a=1
+/def -p3 -t"q" b = /echo q
+/def t = /save out.tf a%;/save -a out.tf b%;/quote -S -decho 'out.tf
+--- steps
+> /t
+=== MAC-30.undef-count
+rules: MAC-30
+--- script
+/def a=1
+/def t = /undef a b%;/echo r=%?
+--- steps
+> /t

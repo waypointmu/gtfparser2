@@ -1,0 +1,11 @@
+=== SUB-14.command-substitution
+show|<a b  c>
+show|<a b 2>
+status|1
+=== SUB-14.escaped-paren
+show|<(x ) )>
+status|1
+=== SUB-14.send-not-captured
+show|<yo>
+send|hi
+status|1

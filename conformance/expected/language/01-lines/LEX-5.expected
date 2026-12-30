@@ -1,0 +1,6 @@
+=== LEX-5.indented-semicolon
+show|before
+show|% <dir>/case.tf: line 1: Warning: possibly missing trailing \
+show|% <dir>/case.tf, line 2: LOAD: Invalid command. Aborting.
+show|% <dir>/case.tf: line 2: last command is incomplete because of trailing \
+status|1

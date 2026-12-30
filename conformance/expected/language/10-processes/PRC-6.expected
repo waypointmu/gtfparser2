@@ -1,0 +1,10 @@
+=== PRC-6.id-kill
+show|killed 1
+status|1
+=== PRC-6.kill-unknown
+show|% KILL: no process 99
+status|0
+=== PRC-6.kill-in-own-run
+show|run 1
+show|run 2
+status|1

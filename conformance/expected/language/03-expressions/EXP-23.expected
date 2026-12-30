@@ -1,0 +1,8 @@
+=== EXP-23.builtin-function-wins
+show|2
+show|99
+status|99
+=== EXP-23.macro-as-function
+show|8
+show|10
+status|1

@@ -1,0 +1,8 @@
+=== LTRG-3.stop-priority
+show|A
+show|D
+show|B
+status|3
+=== LTRG-3.one-of-two
+show|n=2
+status|1

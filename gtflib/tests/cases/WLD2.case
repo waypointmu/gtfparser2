@@ -1,0 +1,14 @@
+=== WLD-10.world
+rules: WLD-10 WLD-11
+connect: yes
+--- script
+--- steps
+> /world w
+> /world nosuch
+=== WLD-40.help
+rules: WLD-40
+--- script
+/dc
+--- steps
+> help
+> /send help

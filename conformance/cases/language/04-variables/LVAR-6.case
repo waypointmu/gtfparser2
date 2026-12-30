@@ -1,0 +1,7 @@
+=== LVAR-6.show
+rules: LVAR-6
+--- script
+/set sn=abc
+--- steps
+> /set sn
+> /set unsetname

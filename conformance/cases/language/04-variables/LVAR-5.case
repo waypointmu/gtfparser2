@@ -1,0 +1,7 @@
+=== LVAR-5.equals-after-space
+rules: LVAR-5
+--- script
+/set name = v
+/def t = /echo [%name]
+--- steps
+> /t

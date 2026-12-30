@@ -1,0 +1,12 @@
+=== LMAC-4.illegal-names
+rules: LMAC-4
+--- script
+--- steps
+> /def #x = /echo
+> /eval /echo [%?]
+> /def @x = /echo
+> /def !x = /echo
+> /def x y = /echo
+> /def if = /echo
+> /def Eval = /echo
+> /eval /echo [%?]

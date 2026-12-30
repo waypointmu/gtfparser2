@@ -1,0 +1,7 @@
+=== LEX-2.no-trailing-comment
+rules: LEX-2
+--- script
+; a comment
+# another
+/echo a ; b # c
+--- steps

@@ -1,0 +1,9 @@
+=== LTRG-10.world
+rules: LTRG-10
+--- script
+/addworld other 127.0.0.1 1
+/def -wother -t"hi" a = /echo other
+/def -ww -t"hi" -F b = /echo mine
+/def -t"hi" -F c = /echo any
+--- steps
+< hi

@@ -1,0 +1,4 @@
+=== LVAR-5.equals-after-space
+show|% <dir>/case.tf, line 1: LOAD: Warning: '=' following space is part of value.
+show|[= v]
+status|1

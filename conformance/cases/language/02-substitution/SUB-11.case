@@ -1,0 +1,10 @@
+=== SUB-11.literal-percent
+rules: SUB-11
+--- script
+/def t = /echo 100%
+/def u = /echo a % b
+/def w = /echo %. %(x)
+--- steps
+> /t
+> /u
+> /w

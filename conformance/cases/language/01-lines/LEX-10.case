@@ -1,0 +1,6 @@
+=== LEX-10.blank-after-backslash
+rules: LEX-10
+--- script
+/echo a \ 
+/echo b
+--- steps

@@ -1,0 +1,7 @@
+=== LMAC-1.list-forms
+show|% 751: /def a = /echo [x]     
+show|% 752: /def c = nospace
+show|% 753: /def b 
+show|% 754: /def d2 
+show|[x]
+status|1

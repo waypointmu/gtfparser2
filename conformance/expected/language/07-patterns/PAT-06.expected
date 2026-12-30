@@ -1,0 +1,15 @@
+=== PAT-6.word-boundary
+show|foo, x =/ {foo} * => 0
+show|foo x =/ {foo} * => 1
+show|x foo y =/ *{foo}* => 1
+show|xfoo y =/ *{foo}* => 0
+show|x fooy =/ *{foo}* => 0
+show|foo =/ *{foo}* => 1
+status|1
+=== PAT-6.boundary-after-any-char
+show|x.foo x?{foo} => 0
+show|x foo x?{foo} => 1
+show|x<tab>foo x?{foo} => 1
+show|x<tab>foo * {foo} => 0
+show|x<tab>foo *{foo} => 1
+status|1

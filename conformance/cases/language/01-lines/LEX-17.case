@@ -1,0 +1,6 @@
+=== LEX-17.separator-spacing
+rules: LEX-17
+--- script
+/def t = /echo a%;/echo b  %;   /echo c
+--- steps
+> /t

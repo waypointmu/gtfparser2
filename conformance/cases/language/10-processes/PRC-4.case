@@ -1,0 +1,16 @@
+=== PRC-4.subst-file
+rules: PRC-4
+--- script
+/repeat -S 3 /echo r %%?
+--- steps
+> /echo end
+
+=== PRC-4.subst-each-run
+rules: PRC-4
+--- script
+/set v=1
+/def go = /repeat -1 1 /echo v=%%v
+--- steps
+> /go
+> /set v=2
+~ 1.5s

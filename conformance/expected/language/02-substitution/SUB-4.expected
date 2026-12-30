@@ -1,0 +1,4 @@
+=== SUB-4.positionals
+show|[a   b  c] [3] [a] [b] [c] [t] [b  c] [c] [a   b] [b]
+show|[] [0] [] [] [] [t] [] [] [] []
+status|1

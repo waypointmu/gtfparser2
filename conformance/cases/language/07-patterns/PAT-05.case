@@ -1,0 +1,13 @@
+=== PAT-5.alternatives
+rules: PAT-5
+--- script
+/test echo(strcat("yo there =/ {hi|yo} * => ", "yo there" =/ "{hi|yo} *"))
+/test echo(strcat("hi there =/ {hi|yo} * => ", "hi there" =/ "{hi|yo} *"))
+/test echo(strcat("yoyo there =/ {hi|yo} * => ", "yoyo there" =/ "{hi|yo} *"))
+/test echo(strcat("hey there =/ {hi|yo} * => ", "hey there" =/ "{hi|yo} *"))
+/test echo(strcat("YO there =/ {hi|yo} * => ", "YO there" =/ "{hi|yo} *"))
+/test echo(strcat("yo =/ {hi|yo} => ", "yo" =/ "{hi|yo}"))
+/test echo(strcat("bob says =/ {bob|a[ln]*} says => ", "bob says" =/ "{bob|a[ln]*} says"))
+/test echo(strcat("alice says =/ {bob|a[ln]*} says => ", "alice says" =/ "{bob|a[ln]*} says"))
+/test echo(strcat("x ab =/ x {a?|c} => ", "x ab" =/ "x {a?|c}"))
+--- steps

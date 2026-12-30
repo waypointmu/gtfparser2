@@ -1,0 +1,20 @@
+=== SUB-24.unterminated-brace
+show|% t: unmatched { or illegal character '%'
+show|d
+status|1
+=== SUB-24.unterminated-expr
+show|% t: unmatched $[
+show|d
+status|1
+=== SUB-24.unterminated-command
+show|% t: unmatched (
+show|d
+status|1
+=== SUB-24.brace-minus
+show|% t: illegal character '-' in substitution
+show|d
+status|1
+=== SUB-24.percent-minus
+show|% t: illegal character '-' in substitution
+show|d
+status|1

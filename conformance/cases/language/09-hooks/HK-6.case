@@ -1,0 +1,13 @@
+=== HK-6.gag-message
+rules: HK-6
+--- script
+/def -ag -hNOMACRO a = /echo quiet %1
+--- steps
+> /nosuch
+
+=== HK-6.nongag-keeps-message
+rules: HK-6
+--- script
+/def -hNOMACRO a = /echo noted %1
+--- steps
+> /nosuch

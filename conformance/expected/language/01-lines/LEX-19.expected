@@ -1,0 +1,4 @@
+=== LEX-19.not-a-separator
+show|a%;b %; c
+show|p q r
+status|1

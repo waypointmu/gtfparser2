@@ -1,0 +1,19 @@
+=== LTRG-5.expr
+rules: LTRG-5
+--- script
+/set on=0
+/def -E"on" -t"hi" a = /echo ran
+--- steps
+< hi
+> /set on=1
+< hi
+
+=== LTRG-5.expr-only
+rules: LTRG-5
+--- script
+/set on=0
+/def -E"on" -t"hi *" a = /echo ran %1
+--- steps
+< hi one
+> /set on=1
+< hi two

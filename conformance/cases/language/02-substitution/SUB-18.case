@@ -1,0 +1,13 @@
+=== SUB-18.dollar-literal
+rules: SUB-18
+--- script
+/def t = /echo a$ b
+--- steps
+> /t
+
+=== SUB-18.dollar-digit
+rules: SUB-18
+--- script
+/def t = /echo [$5 a$]
+--- steps
+> /t

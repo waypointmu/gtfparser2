@@ -1,0 +1,7 @@
+=== SUB-2.quotes-mean-nothing
+rules: SUB-2
+--- script
+/set v=1
+/def t = /echo '%v' "%v"
+--- steps
+> /t

@@ -1,0 +1,4 @@
+=== LCTL-5.condition-from-source
+show|% t: Warning: "%v" substitution in expression is legal, but can be confusing.  Try using "{v}" instead.
+show|yes
+status|1

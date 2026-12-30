@@ -1,0 +1,8 @@
+=== LCTL-14.return
+rules: LCTL-14
+--- script
+/def r = /return 5%;/echo no
+/def z = /return%;/echo no
+/def t = /r%;/echo [%?]%;/test echo(r())%;/z%;/echo [%?]
+--- steps
+> /t

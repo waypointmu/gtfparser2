@@ -1,0 +1,9 @@
+=== LCTL-1.keyword-case
+show|upper
+show|mixed
+show|no
+status|1
+=== LCTL-1.then-after-parenthesized-condition
+show|% t: unexpected /THEN in IF body
+show|% t: unexpected /THEN in IF body
+status|1

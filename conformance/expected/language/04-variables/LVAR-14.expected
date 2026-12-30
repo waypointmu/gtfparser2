@@ -1,0 +1,9 @@
+=== LVAR-14.enum-special
+show|% Invalid borg value "2".  Valid values are: off (0), on (1)
+show|% borg=on
+status|1
+=== LVAR-14.duration-and-int-special
+show|% ptime=5.0
+show|% max_recur must be an integer greater than or equal to 0
+show|% max_recur=100
+status|1

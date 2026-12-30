@@ -1,0 +1,7 @@
+=== LVAR-3.dynamic-scope
+rules: LVAR-3
+--- script
+/def outer = /let v=outerlocal%;/inner
+/def inner = /echo %v
+--- steps
+> /outer

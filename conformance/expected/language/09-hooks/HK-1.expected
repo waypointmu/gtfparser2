@@ -1,0 +1,5 @@
+=== HK-1.args
+show|w1 b
+show|[w1 b][w1][b][2]
+show|x1
+status|1

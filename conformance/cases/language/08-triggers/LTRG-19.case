@@ -1,0 +1,9 @@
+=== LTRG-19.exceeded
+rules: LTRG-19
+--- script
+/set max_trig=5
+/def -t"go" a = /set k=$[k+1]
+/def many = /let i=0%;/while (i<20) /trigger go%;/test ++i%;/done
+--- steps
+> /many
+> /eval /echo borg=%borg

@@ -1,0 +1,30 @@
+=== STA-01.layout
+rules: STA-01
+--- script
+/def t = /echo $[status_fields()]
+--- steps
+> /t
+=== STA-02.variables
+rules: STA-02
+--- script
+/def t = /echo %std_clock_format %clock_format%; /echo %status_field_defaults%; /test echo(status_int_world =~ status_std_int_world)%; /test echo(status_int_clock =~ status_std_int_clock)%; /test echo(status_var_insert =~ status_std_var_insert)
+--- steps
+> /t
+=== STA-03.world
+rules: STA-03
+--- script
+/def t = /eval /def x = /result %%{status_int_world}%; /echo [$[x()]]
+--- steps
+> /t
+=== STA-07.save-restore
+rules: STA-07 STA-06
+--- script
+/def t = /status_save one%; /status_rm @clock%; /echo $[status_fields()]%; /status_restore one%; /echo $[status_fields()]%; /status_restore nope%; /echo %?%; /status_rm @log%; /status_defaults%; /echo $[status_fields()]
+--- steps
+> /t
+=== STA-08.clock
+rules: STA-08
+--- script
+/def t = /clock off%; /echo $[status_fields()]%; /clock%; /echo $[status_fields()]%; /clock %%H:%%M:%%S%; /echo $[status_fields()]%; /echo %clock_format%; /clock 0%; /echo $[status_fields()]%; /clock yes%; /echo $[status_fields()]%; /clock no%; /clock on%; /echo $[status_fields()]
+--- steps
+> /t

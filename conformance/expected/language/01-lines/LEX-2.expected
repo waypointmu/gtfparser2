@@ -1,0 +1,3 @@
+=== LEX-2.no-trailing-comment
+show|a ; b # c
+status|1

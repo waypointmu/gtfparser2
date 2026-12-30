@@ -1,0 +1,9 @@
+=== LMAC-18.recursion-limit
+show|% r: Warning: "%1" substitution in expression is legal, but can be confusing.  Try using "{1}" instead.
+show|1
+show|2
+show|3
+show|4
+show|% r: recursion count exceeded %max_recur (5)
+show|after
+status|1

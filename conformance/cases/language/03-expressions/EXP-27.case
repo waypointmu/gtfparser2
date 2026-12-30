@@ -1,0 +1,9 @@
+=== EXP-27.sigfigs
+rules: EXP-27
+--- script
+/set sigfigs=3
+/test echo(1234567.0*1)
+/test echo(1.0/3)
+/test echo(1234567)
+/test echo(1234567.123)
+--- steps

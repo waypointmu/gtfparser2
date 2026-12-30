@@ -1,0 +1,9 @@
+=== SUB-18.dollar-literal
+show|% macro not defined: 
+show|a b
+status|1
+=== SUB-18.dollar-digit
+show|% macro not defined: 5
+show|% macro not defined: ]
+show|[ a
+status|1

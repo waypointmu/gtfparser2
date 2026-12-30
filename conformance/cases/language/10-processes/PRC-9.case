@@ -1,0 +1,6 @@
+=== PRC-9.keeps-quotes
+rules: PRC-9
+--- script
+
+--- steps
+> /quote -S /echo `/echo "q"

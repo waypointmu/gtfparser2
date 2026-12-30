@@ -1,0 +1,7 @@
+=== LEX-9.percent-backslash
+rules: LEX-9
+--- script
+/def t = /echo a%\
+/echo next
+--- steps
+> /t

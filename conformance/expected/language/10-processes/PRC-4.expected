@@ -1,0 +1,9 @@
+=== PRC-4.subst-file
+show|r %?
+show|r %?
+show|r %?
+show|end
+status|1
+=== PRC-4.subst-each-run
+show|v=2
+status|1

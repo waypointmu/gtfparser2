@@ -1,0 +1,8 @@
+=== EXP-4.durations
+rules: EXP-4
+--- script
+/test echo(1:30)
+/test echo(0:10 - 0:00:30)
+/test echo(0:01:01.5)
+/test echo(-0:02)
+--- steps

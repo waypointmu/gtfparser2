@@ -1,0 +1,7 @@
+=== LVAR-1.case-sensitive
+show|[1] []
+status|1
+=== LVAR-1.bad-name
+show|% SET: illegal variable name: 1bad
+show|[0]
+status|1

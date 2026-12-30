@@ -1,0 +1,15 @@
+=== LEX-18.empty-statement
+rules: LEX-18
+connect: yes
+--- script
+/def t = hello%;  %;bye
+--- steps
+> /t
+
+=== LEX-18.trailing-separator
+rules: LEX-18
+connect: yes
+--- script
+/def t = hello%;
+--- steps
+> /t

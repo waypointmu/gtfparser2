@@ -1,0 +1,17 @@
+=== LMAC-12.status
+rules: LMAC-12
+--- script
+/def r5 = /return 5
+/def lst7 = /test 0%;/test 7
+/def t = /r5%;/echo [%?]%;/lst7%;/echo [%?]
+--- steps
+> /t
+
+=== LMAC-12.empty-body
+rules: LMAC-12
+connect: yes
+--- script
+/def em =
+/def t = /em%;/echo [%?]
+--- steps
+> /t

@@ -1,0 +1,7 @@
+=== PRC-12.no-locals
+rules: PRC-12
+--- script
+/def go = /let loc=secret%;/repeat -1 1 /echo [%%loc][%%1]
+--- steps
+> /go arg
+~ 1.5s

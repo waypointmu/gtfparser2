@@ -1,0 +1,114 @@
+=== AV-decode-var
+show|{B}hi{} there
+show|@{B}hi@{n} there
+show|8
+show|{B}hi{} there
+show|{{B}hi{} there}
+status|1
+=== AV-ops
+show|@{Cred}bc@{n}D
+show|z@{Cred}abc@{n}DEFz
+show|@{Cred}ABC@{n}DEF
+show|@{Cred}abc@{n}def
+show|@{Cred}abc@{n}DEF@{Cred}abc@{n}DEF
+show|  @{Cred}abc@{n}DEF|
+show|@{Cred}a@{n}QQ@{Cred}c@{n}DEF
+status|1
+=== AV-compare
+show|0 4 -4 0 1 -1
+status|1
+=== AV-params
+show|@{Cred}ab cd@{n} ef
+show|@{Cred}ab@{n}
+show|{Cred}cd{} ef
+status|1
+=== AV-trigger-line
+show|you see {Cred}gold{} here
+show|you see @{Cred}gold@{n} here
+show|@{Cred}gold@{n}
+show|{Cred}gold{}|you see
+show|you see {Cred}gold{} here
+status|1
+=== AV-trigger-lineattr
+show|{Ccyan}a whole line{}
+show|@{Ccyan}a whole line@{n}
+show|{Ccyan}a whole line{}
+status|1
+=== AV-capture
+show|@{Cred}red@{n}
+show|a@{B}b@{n}c
+show|a{B}b{}c
+status|1
+=== AV-echo-attr
+show|{B,Cred}ab{}{B}cd{}
+show|{u,Cred}ab{}{u}cd{}
+show|{Cred}ab{}cd{B}y{}
+status|1
+=== AV-decode-args
+show|@{B}ab@{u}c@{n}
+show|a@{B}b
+show|@{x}
+show|@{Cbgblue}q@{rCred}we@{n}
+status|1
+=== AV-ansi
+show|{Cred}R{}n
+show|@{Cred}R@{n}n
+show|2
+show|10
+show|Rn
+status|1
+=== AV-sent
+send|abcd
+status|1
+=== AV-expr-cat
+show|<@{u}ab@{n}>
+show|@{u}ab@{n}
+show|{u}ab{}
+show|@{u}ab@{n}
+status|1
+=== AV-encoding
+show|@{u}a@{nr}b@{n}c@{B}e@{n}f
+show|@{urB}a@{nCred,Cbgblue}b@{Cbggreen}c@{n}
+show|@{Cred}ab@{n}c@{Cred}d@{Cblue}e@{B}f@{u}g@{n}
+show|@{Crgb500}a@{Cbgrgb012}b@{Cgray7}c@{Cbrightred}d@{BCgreen}e@{n}
+show|@{Cred}ab@{n}
+status|1
+=== AV-cmpattr
+show|1
+show|2
+show|384
+show|-3
+show|-1
+show|1
+show|98
+status|1
+=== AV-pipes
+show|one @{B}two@{n}
+show|one {B}two{}
+status|1
+=== AV-more
+show|@{Cred}ab@{n} cd
+show|{Cred}ab{} cd
+show|@{Cred}ab@{n} cd
+show|a @{Cred}ab@{n} cd b
+show|@{Cred}ab@{n} cd@{Cred}ab@{n} cd
+show|@{Cred}b@{n} c
+show|d
+status|1
+=== AV-substitute-value
+show|old
+show|n{B}ew{}
+show|two @{u}x
+show|{B,u,Cred}pre {}{B}three{}
+status|1
+=== AV-recall-value
+show|{Cred}ab{}cd
+show|================ Recall start ================
+show|{Cred}ab{}cd
+show|================= Recall end =================
+status|1
+=== AV-eval
+show|{Cred}ab{}cd
+show|@{Cred}ab@{n}cd
+show|{Cred}ab{}cd
+status|1

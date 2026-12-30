@@ -1,0 +1,13 @@
+=== ERR-7.pipe-to-server
+show|% t: Piping input to a server command is not allowed.
+status|1
+=== ERR-7.pipe-from-server
+show|% t: Piping output of a server command is not allowed.
+status|1
+=== ERR-7.pipe-from-special
+show|% t: Piping output of a special command is not allowed.
+show|% t: macro syntax error: expected end of statement, found '%'.
+status|1
+=== ERR-7.pipe-unfinished
+show|% t: '%|' must be followed by another command.
+status|1

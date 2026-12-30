@@ -1,0 +1,11 @@
+=== LMAC-14.at-builtin
+show|at ok
+show|% u: zzz: not a builtin command
+status|1
+=== LMAC-14.bang-negates
+show|[0]
+status|1
+=== LMAC-14.bang-builtin
+show|% t: test: no such command or macro
+show|[0]
+status|1

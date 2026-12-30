@@ -1,0 +1,278 @@
+[
+ {
+  "case": "BAS-22.not-empty",
+  "engine": "*",
+  "reason": "BAS-22 fix: /not with nothing returns 1 and prints nothing",
+  "shown": [
+   "1"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "COL-01.basic",
+  "engine": "*",
+  "reason": "spec 32: the variables hold ESC; tf holds the two characters ^[",
+  "shown": [
+   "27[30m",
+   "27[31m",
+   "27[37m",
+   "27[40m",
+   "27[47m",
+   "27[90m",
+   "27[91m",
+   "27[97m",
+   "27[100m",
+   "27[107m",
+   "27[39;49;0m"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "COL-04.gray",
+  "engine": "*",
+  "reason": "spec 32: the variables hold ESC; tf holds the two characters ^[",
+  "shown": [
+   "27[38;5;232m",
+   "27[38;5;255m",
+   "27[48;5;237m"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "COL-05.cube",
+  "engine": "*",
+  "reason": "COL-05 fix Q-14: the whole colour cube exists",
+  "shown": [
+   "27[38;5;67m",
+   "27[48;5;231m",
+   "27[38;5;16m"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "DEF-11.undeft",
+  "engine": "*",
+  "reason": "spec DEF-11: /undeft removes plain and attributed triggers; tf removes only the attributed one",
+  "shown": [
+   "done"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "DEF-34.listpartial",
+  "engine": "*",
+  "reason": "DEF-34: tf fails with a LIST -P error; partial hilites are listed",
+  "shown": [
+   "- /def -Fp0 -P0h -t'zz'"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TIN.math",
+  "engine": "*",
+  "reason": "loading is silent; tf prints a redefinition notice for /split",
+  "shown": [
+   "14 [14]",
+   "5"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TIN.verbatim-ignore",
+  "engine": "*",
+  "reason": "loading is silent; tf prints a redefinition notice for /split",
+  "shown": [
+   "off",
+   "on",
+   "off",
+   "on",
+   "off",
+   "% borg=off",
+   "off",
+   "% borg=on",
+   "on",
+   "% borg=off",
+   "off"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TIN.variables",
+  "engine": "*",
+  "reason": "loading is silent; tf prints a redefinition notice for /split",
+  "shown": [
+   "[hello world]",
+   "[]",
+   "hello  there",
+   "% usage: /write <filename>",
+   "zz"
+  ],
+  "sent": [],
+  "status": "0"
+ },
+ {
+  "case": "TIN.misc",
+  "engine": "*",
+  "reason": "loading is silent; tf prints a redefinition notice for /split",
+  "shown": [
+   "boss: Not implemented.",
+   "char: Not implemented.",
+   "message: Not implemented; use hooks with gags.",
+   "presub: Use the -F flag in triggers that call /substitute."
+  ],
+  "sent": [
+   "say x"
+  ],
+  "status": "1"
+ },
+ {
+  "case": "TXT-27.randline",
+  "engine": "*",
+  "reason": "TXT-27 fix Q-16: one of the input lines",
+  "shown": [
+   "[same]"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "WLD-12.purgeworld",
+  "engine": "*",
+  "reason": "WLD-13 fix Q-6: every pattern is removed",
+  "shown": [
+   "t1 t2 w",
+   "w"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TOL-30.watch",
+  "engine": "*",
+  "reason": "tf's own library prints a substitution warning on the first /watch",
+  "shown": [
+   "% You are watching for:",
+   "% You are already watching for that person!",
+   "% You are watching for: zed|bob|",
+   "% You already weren't watching for that person!",
+   "% You are watching for: zed|",
+   "% Use /unwatch <name> or /unwatch -a for all.",
+   "% You are watching for: |"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "DEF-30.listdef",
+  "engine": "*",
+  "reason": "DEF-35 fix Q-9: /listhilite applies its pattern (tf also fails with a LIST -P error)",
+  "shown": [
+   "- /def -p1 -aB -mglob -t'zz1' h1",
+   "- /def -p1 -aB -mglob -t'zz1' h1"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TOL-21.qworld",
+  "engine": "*",
+  "reason": "TOL-21: column widths of the world listing follow the screen",
+  "shown": [],
+  "sent": [
+   ":| NAME TYPE HOST      PORT",
+   ":| w         127.0.0.1 <port>"
+  ],
+  "status": "1"
+ },
+ {
+  "case": "WLD-40.help",
+  "engine": "*",
+  "reason": "WLD-40: our own wording of the hint",
+  "shown": [
+   "% <dir>/case.tf, line 1: DC: no current socket",
+   "% You are not connected to a world.",
+   "% Use \"/help\" to get help.",
+   "% Not connected.",
+   "% send: Not connected."
+  ],
+  "sent": [],
+  "status": "0"
+ },
+ {
+  "case": "TXT-40.at",
+  "engine": "*",
+  "reason": "TXT-41: a past date is refused with its message; tf fails inside /repeat instead",
+  "shown": [
+   "% /at: date and time must be in the future.",
+   "0",
+   "% Usage: /at [-v] [[yyyy-]mm-dd] hh:mm[:ss[.uuuuuu]] command",
+   "0",
+   "% Usage: /at [-v] [[yyyy-]mm-dd] hh:mm[:ss[.uuuuuu]] command",
+   "1"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "MOV-03.revert",
+  "engine": "*",
+  "reason": "MOV-03: reverting on an empty path leaves it empty; tf leaves one blank in it",
+  "shown": [
+   "% Will start mapping here.",
+   "[n]",
+   "% Don't know how to revert from \"\".",
+   "[]",
+   "% Don't know how to revert from \"xx\".",
+   "[ xx]"
+  ],
+  "sent": [
+   "n",
+   "sw",
+   "ne",
+   "s"
+  ],
+  "status": "1"
+ },
+ {
+  "case": "DEF-51.savehilite",
+  "engine": "*",
+  "reason": "DEF-51 fix Q-10: partial hilites are written; tf's library stops with a LIST -P error",
+  "shown": [
+   "% Writing macros to hi",
+   "% SAVE -P: \"-P\" requires \"-mregexp -t<pattern>\"",
+   "hi: /def -p1 -aB -mglob -t'c' p3"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "DEF-51.savehilite",
+  "engine": "*",
+  "reason": "DEF-51 fix Q-10: partial hilites are written; tf's library stops with a LIST -P error",
+  "shown": [
+   "% Writing macros to hi",
+   "hi: /def -p1 -aB -mglob -t'c' p3",
+   "hi: /def -Fp0 -P0h -t'zz'"
+  ],
+  "sent": [],
+  "status": "1"
+ },
+ {
+  "case": "TOL-43.alias-old",
+  "engine": "*",
+  "reason": "alias.tf is loaded at start-up, so a later /require prints no note; the old style still applies",
+  "shown": [],
+  "sent": [
+   "hi there"
+  ],
+  "status": "1"
+ }
+]

@@ -1,0 +1,6 @@
+=== LCTL-16.return-in-eval
+rules: LCTL-16
+--- script
+/def t = /eval /return 3%;/echo after [%?]
+--- steps
+> /t

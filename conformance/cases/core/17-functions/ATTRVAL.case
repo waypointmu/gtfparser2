@@ -1,0 +1,161 @@
+# Display attributes carried by values (D-08).
+
+=== AV-decode-var
+rules: FN-decode_attr FN-encode_attr
+attrs: yes
+--- script
+/def go = /let x=$[decode_attr("@{B}hi@{n} there")]%; /echo -- %x%; /test echo(encode_attr(x))%; /test echo(strlen(x))%; /test echo(x)%; /set y=%x%; /echo -- {%y}
+--- steps
+> /go
+
+=== AV-ops
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$[decode_attr("@{Cred}abc@{n}DEF")]%; /test echo(encode_attr(substr(x,1,3)))%; /test echo(encode_attr(strcat("z",x,"z")))%; /test echo(encode_attr(toupper(x)))%; /test echo(encode_attr(tolower(x)))%; /test echo(encode_attr(strrep(x,2)))%; /test echo(encode_attr(pad(x,8,"|",0)))%; /test echo(encode_attr(replace("b","QQ",x)))
+--- steps
+> /go
+
+=== AV-compare
+rules: FN-strcmpattr
+--- script
+/def go = /let x=$[decode_attr("@{B}a")]%; /test echo(strcat(strcmp(x,"a")," ",strcmpattr(x,"a")," ",strcmpattr("a",x)," ",strcmpattr(x,x)," ",x =~ "a", " ", strcmpattr("a","b")))
+--- steps
+> /go
+
+=== AV-params
+rules: D-08
+attrs: yes
+--- script
+/def show = /test echo(encode_attr({*}))%; /test echo(encode_attr({1}))%; /echo -- %{-1}
+/def go = /show $[decode_attr("@{Cred}ab cd@{n} ef")]
+--- steps
+> /go
+
+=== AV-trigger-line
+rules: D-08
+attrs: yes
+--- script
+/def -P1Cred -t"(gold) ([a-z]+)" p1 = /echo -- %*%; /test echo(encode_attr({*}))%; /test echo(encode_attr({P1}))%; /echo -- %{P1}|%{PL}
+--- steps
+< you see gold here
+
+=== AV-trigger-lineattr
+rules: D-08
+attrs: yes
+--- script
+/def -aCcyan -msubstr -t"whole" p1 = /echo -- %*%; /test echo(encode_attr({*}))
+--- steps
+< a whole line
+
+=== AV-capture
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$(/echo -aCred red)%; /test echo(encode_attr(x))%; /let y=$(/echo -p a@{B}b@{n}c)%; /test echo(encode_attr(y))%; /echo -- %y
+--- steps
+> /go
+
+=== AV-echo-attr
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$[decode_attr("@{Cred}ab@{n}cd")]%; /echo -aB -- %x%; /test echo(x, "u")%; /echo -p %x@{B}y
+--- steps
+> /go
+
+=== AV-decode-args
+rules: FN-decode_attr
+attrs: yes
+--- script
+/def go = /test echo(encode_attr(decode_attr("ab@{u}c","B")))%; /test echo(decode_attr("a@{B}b","",0))%; /test echo(decode_attr("@@{x}"))%; /test echo(encode_attr(decode_attr("@{Cbgblue}q@{Cred,r}w@{x}e")))
+--- steps
+> /go
+
+=== AV-ansi
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$[decode_ansi(strcat(char(27),"[31mR",char(27),"[0mn"))]%; /test echo(x)%; /test echo(encode_attr(x))%; /test echo(strlen(x))%; /let y=$[encode_ansi(x)]%; /test echo(strlen(y))%; /test echo(encode_attr(strip_attr(x)))
+--- steps
+> /go
+
+=== AV-sent
+rules: D-08
+connect: yes
+--- script
+/def go = /let x=$[decode_attr("@{Cred}ab@{n}cd")]%; /send %x
+--- steps
+> /go
+
+=== AV-expr-cat
+rules: D-08
+attrs: yes
+--- script
+/def go = /set x=$[decode_attr("@{u}ab")]%; /set z=<%x>%; /test echo(encode_attr(z))%; /test z := x%; /test echo(encode_attr(z))%; /eval /echo -- %x%; /test echo(encode_attr(strcat(z)))
+--- steps
+> /go
+
+=== AV-encoding
+rules: FN-encode_attr
+--- script
+/def t = /test echo(encode_attr(decode_attr({*})))
+/def go = /t @{u}a@{n}@{r}b@{n}c@{B}e@{n}f%; /t @{urB}a@{n}@{Cred,Cbgblue}b@{Cbggreen}c%; /t @{Cred}a@{x}b@{n}c@{Cred}d@{Cblue}e@{B}f@{u}g%; /t @{Crgb500}a@{Cbgrgb012}b@{Cgray7}c@{Cbrightred}d@{B,Cgreen}e%; /t @{Cred}a@{Cred}b
+--- steps
+> /go
+
+=== AV-cmpattr
+rules: FN-strcmpattr
+--- script
+/def t = /test echo(strcat(strcmpattr(decode_attr({1}),decode_attr({2}))))
+/def go = /t @{u}a a%; /t @{r}a a%; /t @{Cred}a a%; /t @{u}a @{B}a%; /t a @{B}b%; /t @{B}b a%; /t ab @{B}a
+--- steps
+> /go
+
+=== AV-pipes
+rules: D-08
+attrs: yes
+--- script
+/def rd = /while (tfread(x) >= 0) /test echo(encode_attr(x))%; /echo -- %x%; /done
+/def go = /echo -p one @{B}two@{n} %| /rd
+--- steps
+> /go
+
+=== AV-more
+rules: D-08
+attrs: yes
+--- script
+/def ret = /result {*}
+/def ret2 = /return {*}
+/def go = /let x=$[decode_attr("@{Cred}ab@{n} cd")]%; /test echo(encode_attr(ret(x)))%; /test ret(x)%; /ret %x%; /test echo(encode_attr(ret2(x)))%; /let y=a $[x] b%; /test echo(encode_attr(y))%; /test echo(encode_attr(strcat(x,x)))%; /if (regmatch("b c", x)) /test echo(encode_attr({P0}))%; /test echo(encode_attr({PR}))%; /endif
+--- steps
+> /go
+
+=== AV-substitute-value
+rules: D-08
+attrs: yes
+--- script
+/def -t"old" p1 = /test substitute(decode_attr("n@{B}ew"))%; /echo -- %*
+/def -t"two" p2 = /substitute -- %* @{u}x
+/def -t"three" p3 = /test substitute(strcat(decode_attr("@{u}pre ","Cred"), {*}), "B")
+--- steps
+< old
+< two
+< three
+
+=== AV-recall-value
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$[decode_attr("@{Cred}ab@{n}cd")]%; /echo -- %x
+--- steps
+> /go
+> /recall /1
+
+=== AV-eval
+rules: D-08
+attrs: yes
+--- script
+/def go = /let x=$[decode_attr("@{Cred}ab@{n}cd")]%; /eval /echo -- %x%; /eval /let y=%%x%%; /test echo(encode_attr(y))%; /set z=%x%; /quote -S /echo `"/echo %x
+--- steps
+> /go

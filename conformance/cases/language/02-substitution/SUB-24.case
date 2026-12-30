@@ -1,0 +1,39 @@
+=== SUB-24.unterminated-brace
+rules: SUB-24
+--- script
+/def t = /echo a%;/echo %{x%;/echo c
+/def u = /t%;/echo d
+--- steps
+> /u
+
+=== SUB-24.unterminated-expr
+rules: SUB-24
+--- script
+/def t = /echo a%;/echo $[1+2
+/def u = /t%;/echo d
+--- steps
+> /u
+
+=== SUB-24.unterminated-command
+rules: SUB-24
+--- script
+/def t = /echo a%;/echo $(/echo%;/echo c
+/def u = /t%;/echo d
+--- steps
+> /u
+
+=== SUB-24.brace-minus
+rules: SUB-24
+--- script
+/def t = /echo a%;/echo %{-x}
+/def u = /t%;/echo d
+--- steps
+> /u
+
+=== SUB-24.percent-minus
+rules: SUB-24
+--- script
+/def t = /echo a%;/echo %-x
+/def u = /t%;/echo d
+--- steps
+> /u

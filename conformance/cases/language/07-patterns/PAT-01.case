@@ -1,0 +1,77 @@
+=== PAT-1.matching-default-at-definition
+rules: PAT-1
+--- script
+/set matching=simple
+/def -t"a*" x = /echo lit
+/set matching=glob
+--- steps
+> /trigger a*
+> /trigger abc
+
+=== PAT-1.matching-glob-is-default
+rules: PAT-1
+--- script
+/def -t"a*" x = /echo globbed %*
+--- steps
+> /trigger a*
+> /trigger abc
+> /trigger xbc
+
+=== PAT-1.matching-regexp-at-definition
+rules: PAT-1
+--- script
+/set matching=regexp
+/def -t"a.c" x = /echo re %*
+/set matching=glob
+--- steps
+> /trigger xxabcxx
+> /trigger ac
+
+=== PAT-1.m-number-0
+rules: PAT-1
+--- script
+/def -m0 -t"a.*" x = /echo m0 %*
+--- steps
+> /trigger a.*
+> /trigger abc
+> /trigger xa.*x
+> /trigger axyz
+
+=== PAT-1.m-number-1
+rules: PAT-1
+--- script
+/def -m1 -t"a.*" x = /echo m1 %*
+--- steps
+> /trigger a.*
+> /trigger abc
+> /trigger xa.*x
+> /trigger axyz
+
+=== PAT-1.m-number-2
+rules: PAT-1
+--- script
+/def -m2 -t"a.*" x = /echo m2 %*
+--- steps
+> /trigger a.*
+> /trigger abc
+> /trigger xa.*x
+> /trigger axyz
+
+=== PAT-1.m-number-3
+rules: PAT-1
+--- script
+/def -m3 -t"a.*" x = /echo m3 %*
+--- steps
+> /trigger a.*
+> /trigger abc
+> /trigger xa.*x
+> /trigger axyz
+
+=== PAT-1.trigger-nonmatch-status
+rules: PAT-1
+--- script
+/def -msimple -t"abc" x = /echo s
+--- steps
+> /trigger abcd
+> /eval /echo st=%?
+> /trigger abc

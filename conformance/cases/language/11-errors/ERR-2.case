@@ -1,0 +1,16 @@
+=== ERR-2.file-and-line
+rules: ERR-2
+--- script
+/nosuch
+/def t = /zzz
+/t
+/test nofunc()
+/set 1bad=1
+--- steps
+
+=== ERR-2.continued-lines
+rules: ERR-2
+--- script
+/test \
+  nofunc()
+--- steps

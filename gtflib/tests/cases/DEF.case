@@ -1,0 +1,183 @@
+=== DEF-01.trig
+rules: DEF-01
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /trig foo bar = /echo hit%; /trig "q'b\\s" = x%; /trigp 3 pp = y%; /trigc 100 cc = z%; /trig nobody%; /list -msimple -t"foo bar" %| /nn
+/def v = /list -t{pp|cc|nobody} %| /nn
+--- steps
+> /t
+< foo bar
+< nobody
+> /v
+=== DEF-02.bad-number
+rules: DEF-02
+--- script
+--- steps
+> /trigp "" x = y
+> /trigc z x = y
+=== DEF-03.partial
+rules: DEF-03
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /partial some text%; /list -t"some text" %| /nn
+--- steps
+> /t
+=== DEF-04.act
+rules: DEF-04 LIB-01
+--- script
+/def t = /act zz = /echo acted%; /def trig = /echo mine %%*%; /act a = b
+--- steps
+> /t
+< zz
+=== DEF-10.untrig
+rules: DEF-10
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /def -t"gl*b" g1%; /def -t"gl?b" g2%; /def -ag -t"gl*b" g3%; /untrig -ag gl*b%; /echo %?%; /list g* %| /nn%; /untrig gl?b%; /echo %?%; /list g* %| /nn%; /untrig nothing here
+--- steps
+> /t
+=== DEF-11.undeft
+rules: DEF-11
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /def -t"und" u1%; /def -ag -t"und" u2%; /undeft und%; /list u* %| /nn%; /echo done
+--- steps
+> /t
+=== DEF-12.nogag
+rules: DEF-12 DEF-13
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /def -t"g" p1%; /def -ag -t"g" p2%; /def -aB -t"g" p3%; /nogag g%; /list p* %| /nn%; /nohilite g%; /list p* %| /nn%; /nogag g%; /nohilite g
+/def u = /nogag%; /echo [%gag]%; /nohilite%; /echo [%hilite]
+--- steps
+> /t
+> /u
+=== DEF-14.unhook
+rules: DEF-14
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /def -h"SEND foo *" h1%; /def -h"SEND" h2%; /unhook SEND foo *%; /echo %?%; /list h* %| /nn%; /unhook SEND nothing
+--- steps
+> /t
+=== DEF-20.ismacro
+rules: DEF-20
+--- script
+/def mm = x
+/def -i -t"foo*" nn = y
+/def t = /ismacro m?%; /test echo(%? > 0)%; /ismacro zzz%; /echo %?%; /ismacro%; /echo %?%; /ismacro -t"foo*"%; /test echo(%? > 0)
+--- steps
+> /t
+=== DEF-21.isvar
+rules: DEF-21
+--- script
+/def t = /set vv=1%; /set ee=1%; /export ee%; /isvar vv%; /echo %?%; /isvar v*%; /echo %?%; /isvar ee%; /echo %?%; /isvar nosuchvar%; /echo %?
+--- steps
+> /t
+=== DEF-31.listtrig
+rules: DEF-31 DEF-32 DEF-33 DEF-36
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def -t"a*b" l1
+/def -ag -t"g1" l2
+/def -aB -t"a*b" l3
+/def -aB -t"axxb" l4
+/def -b"^Xz" l5
+/def -h"SEND a*" l6
+/def -t"zz" -P0h l7
+/def plain = x
+/def c0 = /listtrig %| /nn
+/def c1 = /listgag %| /nn
+/def c2 = /listfullhilite a*b %| /nn
+/def c3 = /listbind ^Xz %| /nn
+/def c4 = /listhook SEND a* %| /nn
+/def c5 = /listtrig z* %| /nn
+--- steps
+> /c0
+> /c1
+> /c2
+> /c3
+> /c4
+> /c5
+=== DEF-34.listpartial
+rules: DEF-34
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def t = /partial zz%; /listpartial %| /nn
+--- steps
+> /t
+=== DEF-41.purge
+rules: DEF-41 DEF-42 DEF-40 DEF-43
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -t"d" = unnamed%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+/def t = /s%; /purgegag%; /list p* %| /nn%; /echo ==%; /purgehilite%; /list p* %| /nn%; /echo ==%; /purgetrig%; /list p* %| /nn
+/def u = /s%; /purgedeft%; /list %| /nn%; /echo ==%; /purgebind%; /list %| /nn%; /echo ==%; /purgehook%; /list %| /nn
+/def v = /s%; /purgedef p*%; /list %| /nn
+--- steps
+> /t
+> /u
+> /v
+=== DEF-50.save
+rules: DEF-50 DEF-52
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+/def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+/def t = /s%; /savegag g%; /savetrig t%; /savebind b%; /savehook h%; /quote -S /echo g: 'g%; /quote -S /echo t: 't%; /quote -S /echo b: 'b%; /quote -S /echo h: 'h
+/def u = /purge p*%; /loadgag g%; /loadtrig t%; /list p* %| /nn%; /loaddef nosuch%; /echo %?
+--- steps
+> /t
+> /u
+=== DEF-51.savehilite
+rules: DEF-51
+--- script
+/def t = /def -t"a" p1%; /def -aB -t"c" p3%; /partial zz%; /savehilite hi%; /quote -S /echo hi: 'hi
+--- steps
+> /t
+=== DEF-70.settings
+rules: DEF-70 DEF-71
+--- script
+/def t = /lp on%; /echo %lp%; /lp off%; /echo %lp%; /reply on%; /echo %borg%; /isize 5%; /echo %isize%; /gpri 3%; /echo %gpri%; /nowrap%; /echo %wrap%; /wrapspace 4%; /echo %wrapspace%; /nologin%; /echo %login%; /noquiet%; /echo %quiet
+/def u = /lp%; /echo %?
+--- steps
+> /t
+> /u
+=== DEF-73.more
+rules: DEF-73
+--- script
+/def t = /more on%; /echo %more%; /more off%; /echo %more
+--- steps
+> /t
+=== DEF-60.whisper
+rules: DEF-60 DEF-61 DEF-63
+--- script
+/def -p1 -t"*" rest = /echo fell: %*
+/def t = /hilite_whisper%; /hilite_whisper
+--- steps
+> /t
+< Bob whispers, "hi" to Al.
+< Bob whispers "hi" 
+< Bob whispers, "hi"  to Al.
+< Bob whispers "hi to all" to Al
+< Bob Smith whispers, "hi" 
+< Bob whispers, "hi" at Al.
+> /nohilite_whisper
+< Bob whispers, "hi" to Al.
+=== DEF-62.page
+rules: DEF-62 DEF-63
+--- script
+/def -p1 -t"*" rest = /echo fell: %*
+/def t = /hilite_page%; /hilite_page
+--- steps
+> /t
+< Ann pages, "yo"
+< ann PAGES: hi
+< Ann pages you.
+< You sense that Ann is looking for you in the Hall
+< The message was: hello
+< In a page-pose to you, Ann waves.
+< Ann pages from the Park, "x"
+< Ann pages from the Park: x
+< Two Words pages: hi
+< xx The message was: hello
+> /nohilite_page
+< Ann pages, "yo"

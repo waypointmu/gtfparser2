@@ -1,0 +1,5 @@
+=== LEX-11.indented-command-warns
+show|a
+show|% <dir>/case.tf: line 1: Warning: possibly missing trailing \
+show|b
+status|1

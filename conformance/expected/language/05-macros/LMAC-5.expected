@@ -1,0 +1,8 @@
+=== LMAC-5.redefine
+show|% <dir>/case.tf, line 2: DEF: Redefined macro a
+show|two
+status|1
+=== LMAC-5.redef-off
+show|% <dir>/case.tf, line 3: DEF: macro a already exists
+show|one
+status|1

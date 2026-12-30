@@ -1,0 +1,11 @@
+=== LIB-02.invisible
+show|/def t = /list for%; /list first%; /list car
+show|/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /test echo({PR})%; /else /test echo(l)%; /endif%; /done
+show|/def u = /list %| /nn
+status|1
+=== LIB-03.words
+show|3
+status|3
+=== LIB-04.options
+show|-x
+status|1

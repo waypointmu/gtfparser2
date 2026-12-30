@@ -1,0 +1,40 @@
+=== PAT-13.compile-error-0
+show|% regmatch: regexp error: character 3: missing closing parenthesis
+show|r 0
+status|1
+=== PAT-13.compile-error-1
+show|% regmatch: regexp error: character 3: unmatched closing parenthesis
+show|r 0
+status|1
+=== PAT-13.compile-error-2
+show|% regmatch: regexp error: character 3: missing terminating ] for character class
+show|r 0
+status|1
+=== PAT-13.compile-error-3
+show|% regmatch: regexp error: character 1: quantifier does not follow a repeatable item
+show|r 0
+status|1
+=== PAT-13.compile-error-4
+show|% regmatch: Warning: regexp contains '{', which has a new meaning in version 5.0.  (This warning can be disabled with '/set warn_curly_re=off'.)
+show|% regmatch: regexp error: character 5: numbers out of order in {} quantifier
+show|r 0
+status|1
+=== PAT-13.compile-error-5
+show|% regmatch: regexp error: character 12: two named subpatterns have the same name (PCRE2_DUPNAMES not set)
+show|r 0
+status|1
+=== PAT-13.compile-error-6
+show|% regmatch: regexp error: character 2: \ at end of pattern
+show|r 0
+status|1
+=== PAT-13.compile-error-7
+show|% regmatch: regexp error: character 1: \ at end of pattern
+show|r 0
+status|1
+=== PAT-13.curly-warning
+show|% regmatch: Warning: regexp contains '{', which has a new meaning in version 5.0.  (This warning can be disabled with '/set warn_curly_re=off'.)
+show|r 1
+show|% regmatch: Warning: regexp contains '{', which has a new meaning in version 5.0.  (This warning can be disabled with '/set warn_curly_re=off'.)
+show|r 1
+show|r 1
+status|1

@@ -1,0 +1,4 @@
+=== SUB-9.defaults
+show|[none] [a b] [none] [2]
+show|[x y] [x] [x] [2]
+status|1

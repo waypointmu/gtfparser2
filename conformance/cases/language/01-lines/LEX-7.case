@@ -1,0 +1,7 @@
+=== LEX-7.comment-inside-continuation
+rules: LEX-7
+--- script
+/echo a \
+; in middle
+b
+--- steps

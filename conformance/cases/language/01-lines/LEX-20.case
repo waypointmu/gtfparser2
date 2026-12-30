@@ -1,0 +1,6 @@
+=== LEX-20.separator-in-quotes
+rules: LEX-20
+--- script
+/def t = /echo $[strcat("a%;b")]%;/echo after
+--- steps
+> /t

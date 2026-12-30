@@ -1,0 +1,6 @@
+=== SUB-10.unbraced-default
+rules: SUB-10
+--- script
+/def t = /echo [%nov-dflt rest]
+--- steps
+> /t

@@ -1,0 +1,9 @@
+=== LEX-16.case-insensitive-names
+rules: LEX-16
+--- script
+/ECHO Upper
+/def MyMac = /echo mm
+--- steps
+> /mymac
+> /MYMAC
+> /Echo mixed

@@ -1,0 +1,10 @@
+=== TOL-30.watch
+show|% watch: Warning: "%(" substitution in expression is legal, but can be confusing.  Try using "{(}" instead.
+show|% You are watching for:
+show|% You are already watching for that person!
+show|% You are watching for: zed|bob|
+show|% You already weren't watching for that person!
+show|% You are watching for: zed|
+show|% Use /unwatch <name> or /unwatch -a for all.
+show|% You are watching for: |
+status|1

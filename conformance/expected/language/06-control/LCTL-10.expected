@@ -1,0 +1,7 @@
+=== LCTL-10.while
+show|i=0
+show|i=1
+show|i=2
+show|i=0
+show|i=1
+status|0

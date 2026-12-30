@@ -1,0 +1,6 @@
+=== LCTL-11.file-level-while
+rules: LCTL-11
+--- script
+/set n=0
+/while (n<2) /test ++n%; /echo n%n%; /done
+--- steps

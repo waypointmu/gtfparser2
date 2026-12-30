@@ -1,0 +1,8 @@
+=== EXP-17.division-by-zero
+show|% <dir>/case.tf, line 1: division by zero
+show|after
+status|1
+=== EXP-17.overflow
+show|% <dir>/case.tf, line 1: * operator: arithmetic overflow
+show|after
+status|1

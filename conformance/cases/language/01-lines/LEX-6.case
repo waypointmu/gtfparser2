@@ -1,0 +1,14 @@
+=== LEX-6.join
+rules: LEX-6
+--- script
+/echo one \
+     two\
+three
+/ec\
+ho joined
+/echo [a\
+b]
+/def t = /echo x %; \
+    /echo y
+--- steps
+> /t

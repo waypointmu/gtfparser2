@@ -1,0 +1,6 @@
+=== HK-7.nomacro
+rules: HK-7
+--- script
+/def -hNOMACRO a = /echo [%*][%#]
+--- steps
+> /nosuch one two

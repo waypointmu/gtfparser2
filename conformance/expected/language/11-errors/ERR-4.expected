@@ -1,0 +1,4 @@
+=== ERR-4.syntax-error-in-bracket
+show|% t: expression syntax error: expected operand, found ']'.
+show|d
+status|1

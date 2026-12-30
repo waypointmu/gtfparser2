@@ -1,0 +1,68 @@
+=== ERR-5.operand-at-end
+rules: ERR-5
+--- script
+/def t = /test 1 +
+--- steps
+> /t
+
+=== ERR-5.missing-paren
+rules: ERR-5
+--- script
+/def t = /test (1
+--- steps
+> /t
+
+=== ERR-5.missing-colon
+rules: ERR-5
+--- script
+--- steps
+> /test 1 ? 2
+
+=== ERR-5.two-operands
+rules: ERR-5
+--- script
+/def t = /test 1 2
+--- steps
+> /t
+
+=== ERR-5.power
+rules: ERR-5
+--- script
+/def t = /test 2 ** 3
+--- steps
+> /t
+
+=== ERR-5.modulo
+rules: ERR-5
+--- script
+/def t = /test 5 % 2
+--- steps
+> /t
+
+=== ERR-5.illegal-object
+rules: ERR-5
+--- script
+/def t = /test 3 := 4
+--- steps
+> /t
+
+=== ERR-5.unmatched-string
+rules: ERR-5
+--- script
+/def t = /test "abc
+--- steps
+> /t
+
+=== ERR-5.no-such-function
+rules: ERR-5
+--- script
+/def t = /test nofunc()
+--- steps
+> /t
+
+=== ERR-5.argument-count
+rules: ERR-5
+--- script
+/def t = /echo x%;/echo $[strlen("a","b")]
+--- steps
+> /t

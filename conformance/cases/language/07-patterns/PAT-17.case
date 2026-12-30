@@ -1,0 +1,13 @@
+=== PAT-17.after-failed-regmatch
+rules: PAT-17
+--- script
+/def t = /test regmatch("(b)","abc")%; /test regmatch("(z)","abc")%; /echo [%P1][%P0]%; /test echo(strcat("[", {P1}, "]"))
+--- steps
+> /t
+
+=== PAT-17.after-failed-regmatch-in-trigger
+rules: PAT-17
+--- script
+/def -mregexp -t"(b)" x = /test regmatch("(z)","abc")%; /echo [%P1]
+--- steps
+> /trigger abc

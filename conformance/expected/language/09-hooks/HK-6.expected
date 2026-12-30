@@ -1,0 +1,7 @@
+=== HK-6.gag-message
+show|quiet nosuch
+status|1
+=== HK-6.nongag-keeps-message
+show|% nosuch: no such command or macro
+show|noted nosuch
+status|1

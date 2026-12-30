@@ -1,0 +1,123 @@
+=== BAS-01.loaded-by-default
+show|a
+show|[x ]
+status|1
+=== BAS-02.version
+show|1
+status|1
+=== BAS-03.constants
+show|2147483647
+show|3.14159265358979
+show|2.71828182845905
+status|1
+=== BAS-04.prefix
+show|[~/tiny.][]
+show|~/tiny.macros ~/tiny.hilite ~/tiny.gag
+show|~/tiny.trig ~/tiny.bind ~/tiny.hook ~/tiny.world tiny.log
+show|~/tiny.macros
+show|% DEF: Redefined macro MACROFILE
+show|mine
+status|1
+=== BAS-06.value-macro-sends
+send|tiny.log
+status|1
+=== BAS-10.require-once
+show|hi
+show|hi
+status|1
+=== BAS-20.true-false
+show|0
+show|1
+show|1
+status|1
+=== BAS-21.not
+show|0
+show|inner
+show|0
+show|0
+show|1
+status|1
+=== BAS-22.not-empty
+show|% Not connected.
+show|1
+status|1
+=== BAS-23.expr
+show|7
+show|[3]
+show|ab
+show|42
+status|42
+=== BAS-23.expr-error
+show|% expr: expression syntax error: expected operand, found end of body.
+show|0
+show|% expr: expression syntax error: expected operand, found end of body.
+show|0
+status|0
+=== BAS-24.toggle
+show|1 1
+show|0 0
+show|1
+show|1
+status|1
+=== BAS-30.for
+show|i=1
+show|i=2
+show|i=3
+show|1
+show|2
+show|3
+show|4
+show|a2
+show|b2
+show|a3
+show|b3
+show|k=1
+show|k=2
+show|k=3
+status|4
+=== BAS-31.body-changes-var
+show|j=2
+status|3
+=== BAS-32.var-local
+show|[]
+status|1
+=== BAS-33.nested
+show|a=0 b=
+show|a=0 b=
+show|a=1 b=
+show|a=1 b=
+status|2
+=== BAS-34.status
+show|x
+show|x
+show|x
+show|4
+show|3
+show|1
+show|3
+status|1
+=== BAS-40.first-rest-last
+show|[a][b     c][c][b" c]
+show|[][][][][a]
+show|x
+show|y
+status|y
+=== BAS-41.nth
+show|[b][b][][][][a]
+show|c
+status|c
+=== BAS-42.split
+show|[key][value]
+show|[novalue][]
+show|[][x]
+show|[a][b = c]
+status|1
+=== BAS-43.escape
+show|[a\*b\*c][a\\\*b][\a\a\b\b][][say \"hi\" it\'s]
+show|x \*
+status|x \*
+=== BAS-44.replace
+show|[bXnXnX   split]
+show|[bba][]
+show|f00  b00
+status|f00  b00

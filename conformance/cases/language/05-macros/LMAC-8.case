@@ -1,0 +1,7 @@
+=== LMAC-8.unnamed-accumulate
+rules: LMAC-8
+--- script
+/def -t"zq" = /echo u1
+/def -t"zq" = /echo u1
+--- steps
+> /trigger zq

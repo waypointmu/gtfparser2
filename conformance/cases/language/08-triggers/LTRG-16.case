@@ -1,0 +1,6 @@
+=== LTRG-16.own-params
+rules: LTRG-16
+--- script
+/def -t"an * line" a = /test substitute("totally different words")%;/echo %* / %2 / %1
+--- steps
+< an old line

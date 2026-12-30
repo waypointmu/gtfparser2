@@ -1,0 +1,7 @@
+=== ERR-4.syntax-error-in-bracket
+rules: ERR-4
+--- script
+/def t = /echo a%;/echo $[1+]%;/echo c
+/def u = /t%;/echo d
+--- steps
+> /u

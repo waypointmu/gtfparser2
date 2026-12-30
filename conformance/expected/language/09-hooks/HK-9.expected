@@ -1,0 +1,18 @@
+=== HK-9.send-intercept
+show|hooked [hello a b]
+status|1
+=== HK-9.send-quiet
+show|hooked [hello]
+send|hello
+status|1
+=== HK-9.send-gag
+send|hello
+status|1
+=== HK-9.send-pattern
+show|hooked [kill orc]
+send|look
+status|1
+=== HK-9.send-typed
+show|hooked [kill orc]
+send|look
+status|1

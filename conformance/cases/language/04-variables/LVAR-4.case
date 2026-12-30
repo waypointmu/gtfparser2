@@ -1,0 +1,18 @@
+=== LVAR-4.set-forms
+rules: LVAR-4
+--- script
+/set a= lead and trail  
+/set b  hello  world  
+/def t = /echo [%a]%;/echo [%b]
+--- steps
+> /t
+
+=== LVAR-4.set-writes-global
+rules: LVAR-4
+--- script
+/set v=g
+/def o2 = /let v=loc%;/chg%;/echo %v
+/def chg = /set v=new%;/echo %v
+--- steps
+> /o2
+> /eval /echo %v

@@ -1,0 +1,6 @@
+=== EXP-14.and-or-values
+show|y x z 5
+status|1
+=== EXP-14.short-circuit
+show|[] []
+status|1

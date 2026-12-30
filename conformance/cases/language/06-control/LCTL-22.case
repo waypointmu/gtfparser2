@@ -1,0 +1,8 @@
+=== LCTL-22.max-instr
+rules: LCTL-22
+--- script
+/def t = /let one=1%;/while (one) /test 1%;/done%;/echo not-reached
+--- steps
+> /set max_instr=500
+> /t
+> /eval /echo alive

@@ -1,0 +1,10 @@
+=== LOAD-07.require
+show|in
+show|in
+show|% LOAD: nosuch: No such file or directory
+show|r=0
+status|1
+=== SYS-07.lcd
+show|% LCD: nosuchdir: No such file or directory
+show|r=0
+status|1

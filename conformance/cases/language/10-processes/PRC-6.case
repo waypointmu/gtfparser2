@@ -1,0 +1,26 @@
+=== PRC-6.id-kill
+rules: PRC-6
+--- script
+/def go = /repeat -1 i /echo x%; /set rid=%?
+/def stop = /kill %rid%; /echo killed %?
+--- steps
+> /go
+> /stop
+~ 1.5s
+
+=== PRC-6.kill-unknown
+rules: PRC-6
+--- script
+
+--- steps
+> /kill 99
+
+=== PRC-6.kill-in-own-run
+rules: PRC-6
+--- script
+/set n=0
+/def t = /echo run $[++n]%; /if (n >= 2) /kill %rid%; /endif
+/def go = /repeat -0.3 i /t%; /set rid=%?
+--- steps
+> /go
+~ 1.5s

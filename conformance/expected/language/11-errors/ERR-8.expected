@@ -1,0 +1,7 @@
+=== ERR-8.unmatched-paren
+show|% t: unmatched (
+status|1
+=== ERR-8.return-in-capture
+show|% t: /RETURN may be called only directly from a macro, not in $() command substitution.
+show|% t: unmatched (
+status|1

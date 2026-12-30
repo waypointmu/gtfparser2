@@ -1,0 +1,25 @@
+=== SUB-21.substituted-slash-is-sent
+rules: SUB-21
+connect: yes
+--- script
+/set c=/echo INJ3
+/def t = %c
+--- steps
+> /t
+
+=== SUB-21.command-name-from-variable
+rules: SUB-21
+--- script
+/set cmd=echo
+/def t = /%cmd dyn
+--- steps
+> /t
+
+=== SUB-21.keyword-from-variable
+rules: SUB-21
+--- script
+/set kk=x
+/def t = /%{kk-if} (0) /echo x
+/set kk=
+--- steps
+> /t

@@ -1,0 +1,14 @@
+=== SUB-16.macro-body
+rules: SUB-16
+--- script
+/def m = some %1 body $[1]
+/def t = /echo [${m}]
+--- steps
+> /t
+
+=== SUB-16.missing-macro
+rules: SUB-16
+--- script
+/def t = /echo [${nosuch}]%;/echo after
+--- steps
+> /t

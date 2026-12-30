@@ -1,0 +1,7 @@
+=== LCTL-3.structure-checked-first
+rules: LCTL-3
+--- script
+/def t = /echo a%;/if (1) /echo b
+/def u = /t%;/echo d
+--- steps
+> /u

@@ -1,0 +1,94 @@
+=== MOV-01.mark
+show|% Will start mapping here.
+show|[ n sw ne]
+show|% Path:  n sw ne
+show|[ n sw ne d]
+show|[n sw ne]
+show|% Mapping disabled.
+show|[]
+send|n
+send|look
+send|sw
+send|north
+send|ne
+send|u
+status|1
+=== MOV-03.revert
+show|% Will start mapping here.
+show|[n]
+show|% Don't know how to revert from "".
+show|[ ]
+show|% Don't know how to revert from "xx".
+show|[ xx]
+send|n
+send|sw
+send|ne
+send|s
+status|1
+=== MOV-04.savepath
+show|% Will start mapping here.
+show|% Mapping disabled.
+show|zz
+show|zz
+show|zz
+send|n
+send|e
+send|n
+send|e
+send|n
+send|n
+send|e
+send|look
+send|2
+send|x
+status|0
+=== MOV-10.speedwalk
+show|% Speedwalk enabled.
+show|% Speedwalk disabled.
+send|n
+send|e
+send|s
+send|s
+send|s
+send|e
+send|s
+send|n 3e
+send|hello
+send|u
+send|u
+send|d
+send|d
+send|d
+send|d
+send|d
+send|d
+send|d
+send|d
+send|d
+send|d
+send|2w
+status|1
+=== MOV-12.speedwalk-map
+show|% Will start mapping here.
+show|% Speedwalk enabled.
+show|[ w w]
+send|w
+send|w
+status|1
+=== MOV-20.tick
+show|75 0
+show|% Tick counter is not running.
+show|0
+show|100
+show|% Tick counter is not running.
+status|1
+=== MOV-22.tick-fires
+show|% Next tick in 10 seconds.
+show|% TICK
+show|% Next tick in 10 seconds.
+status|0
+=== MOV-22.tick-action
+show|% <dir>/case.tf, line 2: DEF: Redefined macro tick_action
+show|% Next tick in 10 seconds.
+show|mine
+status|0

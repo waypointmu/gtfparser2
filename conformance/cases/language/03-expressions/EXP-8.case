@@ -1,0 +1,8 @@
+=== EXP-8.truth
+rules: EXP-8
+--- script
+/test echo(!"abc")
+/test echo(!"1abc")
+/test echo(!0.0)
+/test echo(!"")
+--- steps

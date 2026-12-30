@@ -1,0 +1,38 @@
+=== DEF-30.listdef
+rules: DEF-30 DEF-35
+--- script
+/def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /endif%; /done
+/def -aB -t"zz1" h1
+/def -aB -t"yy" h2
+/def c = /listdef h1 %| /nn
+/def d = /listhilite z* %| /nn
+--- steps
+> /c
+> /d
+=== ACT-13.none
+rules: ACT-13
+--- script
+--- steps
+> /to_active_or_prev_world
+> /echo %?
+=== LIB-05.status
+rules: LIB-05
+--- script
+/def t = /echo $(/first a b)%; /first c d%; /echo %?
+--- steps
+> /t
+=== TOL-04.getline
+rules: TOL-04
+--- script
+/require tools.tf
+--- steps
+> /echo one
+> /getline 1
+=== TOL-21.qworld
+rules: TOL-21
+connect: yes
+--- script
+/require quoter.tf
+/def t = /quote -S /_echo `/qworld nosuch
+--- steps
+> /qworld w

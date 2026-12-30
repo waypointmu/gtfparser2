@@ -1,0 +1,9 @@
+=== SUB-21.substituted-slash-is-sent
+send|/echo INJ3
+status|1
+=== SUB-21.command-name-from-variable
+show|dyn
+status|1
+=== SUB-21.keyword-from-variable
+show|% t: if: no such command or macro
+status|1

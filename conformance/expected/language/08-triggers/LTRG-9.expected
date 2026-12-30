@@ -1,0 +1,10 @@
+=== LTRG-9.output-before-line
+show|body hi
+show|hi there
+show|other
+status|1
+=== LTRG-9.trigger-sends
+show|hi Bob
+send|wave hi
+send|nod hi
+status|1

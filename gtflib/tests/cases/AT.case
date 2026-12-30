@@ -1,0 +1,6 @@
+=== TXT-40.at
+rules: TXT-40 TXT-41 TXT-42 TXT-43
+--- script
+/def t = /at 2000-01-01 1:00 /:%; /echo %?%; /at x /:%; /echo %?%; /at 25 /:%; /at 0:00 /echo x%; /test echo(%? > 0)
+--- steps
+> /t

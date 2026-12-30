@@ -1,0 +1,6 @@
+=== EXP-1.whatis-literals
+show|int decimal decimal atime float string
+status|1
+=== EXP-1.whatis-variables
+show|id:int id:string 4 int id:enum id:
+status|1

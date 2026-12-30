@@ -1,0 +1,8 @@
+=== TXT-40.at
+show|% REPEAT: invalid option syntax: --8
+show|0
+show|% Usage: /at [-v] [[yyyy-]mm-dd] hh:mm[:ss[.uuuuuu]] command
+show|0
+show|% Usage: /at [-v] [[yyyy-]mm-dd] hh:mm[:ss[.uuuuuu]] command
+show|1
+status|1

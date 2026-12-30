@@ -1,0 +1,9 @@
+=== LMAC-3.quoted-expression-option
+show|% 751: /def q = /echo q
+status|751
+=== LMAC-3.literal-priority-listed
+show|% 751: /def q = /echo q
+status|751
+=== LMAC-3.grouped-flags
+show|g
+status|1

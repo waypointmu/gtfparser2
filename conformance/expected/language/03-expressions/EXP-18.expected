@@ -1,0 +1,7 @@
+=== EXP-18.assignment-operators
+show|5 7 6 18 4 5 4
+show|3
+status|1
+=== EXP-18.illegal-object
+show|% t: illegal object of assignment
+status|

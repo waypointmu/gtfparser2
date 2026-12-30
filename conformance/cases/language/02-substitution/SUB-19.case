@@ -1,0 +1,7 @@
+=== SUB-19.backslash
+rules: SUB-19
+--- script
+/set v=V
+/def t = /echo a\%v \$[1] \\ \65 \x41 \n \101
+--- steps
+> /t

@@ -1,0 +1,17 @@
+=== TOL-30.watch
+rules: TOL-30 TOL-31 TOL-32
+connect: yes
+--- script
+/require watch.tf
+--- steps
+> /watch
+> /watch Bob
+> /watch Bob
+> /watch zed
+> /watch
+> /unwatch nob
+> /unwatch bob
+> /watch
+> /unwatch
+> /unwatch -a
+> /watch

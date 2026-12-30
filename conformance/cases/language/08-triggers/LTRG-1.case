@@ -1,0 +1,27 @@
+=== LTRG-1.args
+rules: LTRG-1
+--- script
+/def -t"* tells you *" a = /echo [%1][%2][%3][%*][%#][%0][%-2]
+--- steps
+> /trigger Bob tells you hi  there
+
+=== LTRG-1.unnamed
+rules: LTRG-1
+--- script
+/def -t"hello *" = /echo %0
+--- steps
+> /trigger hello x
+
+=== LTRG-1.captures
+rules: LTRG-1
+--- script
+/def -mregexp -t"(\w+) gives (\d+)" a = /echo [%P0][%P1][%P2][%PL][%PR][%1][%*]
+--- steps
+> /trigger so Bob gives 15 coins
+
+=== LTRG-1.game-args
+rules: LTRG-1
+--- script
+/def -t"* waves" a = /echo [%1][%*][%#]
+--- steps
+< Bob   waves

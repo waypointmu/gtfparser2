@@ -1,0 +1,24 @@
+=== LMAC-14.at-builtin
+rules: LMAC-14
+--- script
+/def t = /@test echo("at ok")
+/def zzz = /echo z
+/def u = /@zzz%;/echo [%?]
+--- steps
+> /t
+> /u
+
+=== LMAC-14.bang-negates
+rules: LMAC-14
+--- script
+/def r = /return 5
+/def t = /!r%;/echo [%?]
+--- steps
+> /t
+
+=== LMAC-14.bang-builtin
+rules: LMAC-14
+--- script
+/def t = /!test 0%;/echo [%?]
+--- steps
+> /t

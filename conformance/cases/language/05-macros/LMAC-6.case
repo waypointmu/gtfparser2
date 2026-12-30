@@ -1,0 +1,7 @@
+=== LMAC-6.identical-silent
+rules: LMAC-6
+--- script
+/def a = x
+/def a = x
+--- steps
+> /list a

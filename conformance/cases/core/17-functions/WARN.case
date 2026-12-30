@@ -1,0 +1,27 @@
+# Warnings and refusals.
+
+=== MAC-24-prefix
+rules: MAC-24
+--- script
+/def -b"zq" a = /test 1
+/def -b"zqb" ab = /test 1
+/def -b"zwz" qz = /test 1
+/def -b"zw" q = /test 1
+/def -b"zq" a2 = /test 1
+/def -b"zq^B" both = /test 1
+/def -b"zq" a2 = /test 1
+--- steps
+> /test 1
+
+=== MAC-27-pedantic
+rules: MAC-27
+--- script
+/def = /test 1
+--- steps
+> /set pedantic=on
+> /def -t"x2" = /test 1
+> /def -h"SEND x" = /test 1
+> /def -t"x3" named = /test 1
+> /set prompt_sec=1
+> /set status_height=50
+> /test echo(status_height)

@@ -1,0 +1,13 @@
+=== EXP-26.number-formats
+show|0.666666666666667
+show|1e+20
+show|1e-07
+show|1000.
+show|1234567.
+show|-2
+show|4.
+show|1.
+show|0.3
+show|7.000001
+show|1.5 100.0
+status|1

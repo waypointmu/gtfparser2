@@ -1,0 +1,15 @@
+=== LMAC-16.plain-statement-sent
+rules: LMAC-16
+connect: yes
+--- script
+/set w=there
+/def t = hello %w $[1+1]%;/echo [%?]
+--- steps
+> /t
+
+=== LMAC-16.not-connected
+rules: LMAC-16
+--- script
+/def t = hello%;/echo [%?]
+--- steps
+> /t

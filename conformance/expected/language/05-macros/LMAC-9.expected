@@ -1,0 +1,17 @@
+=== LMAC-9.bad-option
+show|% DEF -z: invalid option
+show|% DEF: options: -p<integer> -c<integer> -b<string> -B<string> -E<string> -t<string> -w<string> -h<string> -A<string> -a<string> -f<string> -P<string> -T<string> -FiI -n<integer> -1 -m<string> -q
+show|[0]
+status|0
+=== LMAC-9.unclosed-quote
+show|% DEF -t: unmatched "
+show|[0]
+status|1
+=== LMAC-9.bad-expression
+show|% DEF -E: expression syntax error: expected operand, found end of body.
+show|[0]
+status|0
+=== LMAC-9.no-world
+show|% DEF -w: No world nosuch
+show|[0]
+status|1

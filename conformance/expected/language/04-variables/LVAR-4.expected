@@ -1,0 +1,10 @@
+=== LVAR-4.set-forms
+show|[ lead and trail  ]
+show|[hello  world  ]
+status|1
+=== LVAR-4.set-writes-global
+show|% o2: Warning:  Local variable "v" overshadows global variable of same name.
+show|loc
+show|loc
+show|new
+status|1

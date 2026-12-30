@@ -1,0 +1,3 @@
+=== SUB-5.quotes-do-not-group
+show|["a][b"][c]
+status|1

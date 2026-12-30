@@ -1,0 +1,16 @@
+=== EXP-22.percent-in-expression
+rules: EXP-22
+--- script
+/def mk = /set v=1+2
+/mk
+/def t = /test echo(%{v})
+/def u = /test echo(strcat(%v))
+--- steps
+> /t
+
+=== EXP-22.brackets-in-expression
+rules: EXP-22
+--- script
+/def t = /test echo($[1+2])
+--- steps
+> /t

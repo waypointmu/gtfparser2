@@ -1,0 +1,13 @@
+=== SUB-15.own-local-scope
+rules: SUB-15
+--- script
+/def t = /let q=out%;/echo $(/let q=in%;/echo %q) %q
+--- steps
+> /t
+
+=== SUB-15.shift-inside
+rules: SUB-15
+--- script
+/def t = /echo $(/shift%;/echo %*) / %*
+--- steps
+> /t a b c

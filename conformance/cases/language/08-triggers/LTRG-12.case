@@ -1,0 +1,8 @@
+=== LTRG-12.gag
+rules: LTRG-12
+--- script
+/def -ag -t"secret *" g
+/def -t"secret *" -F b = /echo seen %2
+--- steps
+< secret plan
+< open plan

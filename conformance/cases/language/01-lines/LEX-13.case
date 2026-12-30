@@ -1,0 +1,21 @@
+=== LEX-13.file-level-not-substituted
+rules: LEX-13
+--- script
+/echo a%;/echo b
+/set v=1
+/echo %v $[1+1]
+--- steps
+
+=== LEX-13.def-stores-verbatim
+rules: LEX-13
+--- script
+/def t = /echo $[1+1]
+--- steps
+> /list t
+
+=== LEX-13.typed-not-substituted
+rules: LEX-13
+--- script
+/set v=1
+--- steps
+> /echo %v $[1+1] a%;/echo b

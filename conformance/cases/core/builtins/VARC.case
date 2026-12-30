@@ -1,0 +1,68 @@
+=== VARC-08.listvar
+rules: VARC-08
+--- script
+/set zz2=b c
+/set zz1=1
+/def t = /test echo(strcat("r=", listvar("zz*")))
+--- steps
+> /listvar zz*
+> /listvar -s zz*
+> /listvar -s nosuch*
+> /t
+
+=== SYS-05.localecho
+rules: SYS-05
+--- script
+/def t = /echo $[localecho()]
+--- steps
+> /t
+
+=== SYS-04.beep
+rules: SYS-04
+--- script
+/def t = /beep -1%;/echo r=%?%;/beep off%;/beep%;/echo r=%?
+--- steps
+> /t
+
+=== SYS-08.watchdog
+rules: SYS-08
+--- script
+/def t = /watchdog%;/watchname%;/watchdog 1 5%;/watchdog off%;/watchdog%;/watchdog x
+--- steps
+> /t
+
+=== SYS-02.features
+rules: SYS-02
+--- script
+/def t = /features float%;/echo r=%?%;/features nosuch%;/echo r=%?
+--- steps
+> /t
+
+=== RES-01.restrict
+rules: RES-01
+--- script
+/def t = /restrict%;/echo r=%?%;/restrict file%;/echo r=%?%;/restrict none%;/restrict bogus%;/sh echo hi%;/echo r=%?%;/load x%;/echo r=%?%;/restrict
+--- steps
+> /t
+
+=== CTL-06.quit-fn
+rules: LOAD-07
+--- script
+/loaded T1
+/echo in
+--- steps
+
+=== VARC-05.export
+rules: VARC-05
+--- script
+/set zz=val
+/def t = /export zz%;/echo r=%?%;/export nosuch%;/echo r=%?
+--- steps
+> /t
+
+=== SYS-06.sys
+rules: SYS-06
+--- script
+/def t = /sys echo one; echo two%;/echo r=%?%;/sys exit 3%;/echo r=%?%;/sys%;/echo r=%?
+--- steps
+> /t

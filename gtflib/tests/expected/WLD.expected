@@ -1,0 +1,9 @@
+=== WLD-01.addworld
+show|% addworld: Redefined world a3
+show|h3 ch lp
+show|tiny lp lpp diku telnet
+status|1
+=== WLD-12.purgeworld
+show|t1 t2 w
+show|t1 t2 w
+status|1

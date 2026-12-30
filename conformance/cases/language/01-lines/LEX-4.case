@@ -1,0 +1,7 @@
+=== LEX-4.invalid-command-aborts
+rules: LEX-4
+--- script
+/echo before
+hello
+/echo after
+--- steps

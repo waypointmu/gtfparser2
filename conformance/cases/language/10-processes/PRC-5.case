@@ -1,0 +1,13 @@
+=== PRC-5.count-zero
+rules: PRC-5
+--- script
+
+--- steps
+> /repeat 0 /echo x
+
+=== PRC-5.count-bad
+rules: PRC-5
+--- script
+
+--- steps
+> /repeat x /echo y

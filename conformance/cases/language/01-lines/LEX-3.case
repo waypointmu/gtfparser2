@@ -1,0 +1,7 @@
+=== LEX-3.blanks-and-indent
+rules: LEX-3
+--- script
+
+    /echo indented
+	/echo tabbed
+--- steps

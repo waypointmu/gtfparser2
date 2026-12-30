@@ -1,0 +1,38 @@
+=== PRC-8.echo-output
+rules: PRC-8
+--- script
+
+--- steps
+> /quote -S /echo A: `/echo one%; /echo two
+
+=== PRC-8.shell
+rules: PRC-8
+--- script
+
+--- steps
+> /quote -S /echo got: !printf 'l1\nl2\n'
+
+=== PRC-8.file
+rules: PRC-8
+--- script
+
+--- steps
+> /test fh := tfopen("data.txt", "w")
+> /test tfwrite(fh, "f1"), tfwrite(fh, "f2"), tfclose(fh)
+> /quote -S /echo line 'data.txt
+
+=== PRC-8.recall
+rules: PRC-8
+--- script
+--- steps
+> /echo alpha
+> /echo beta
+> /quote -S /echo r: #2
+
+=== PRC-8.to-world
+rules: PRC-8
+connect: yes
+--- script
+
+--- steps
+> /quote -S `/echo one%; /echo two

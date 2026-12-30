@@ -1,0 +1,155 @@
+# 10-base: constants, loading, logic, loop, words, strings.
+=== BAS-01.loaded-by-default
+rules: BAS-01
+--- script
+/def t = /echo $(/car a b)%; /push x%; /echo [%stack]
+--- steps
+> /t
+=== BAS-02.version
+rules: BAS-02
+--- script
+/def t = /test echo(tf_stdlib_id !~ "")
+--- steps
+> /t
+=== BAS-03.constants
+rules: BAS-03
+--- script
+/def t = /echo %maxpri%; /echo %pi%; /echo %e
+--- steps
+> /t
+=== BAS-04.prefix
+rules: BAS-04 BAS-05
+--- script
+/def t = /echo [%TINYPREFIX][%TINYSUFFIX]%; \
+  /echo ${MACROFILE} ${HILITEFILE} ${GAGFILE}%; \
+  /echo ${TRIGFILE} ${BINDFILE} ${HOOKFILE} ${WORLDFILE} ${LOGFILE}
+/def t2 = /set TINYPREFIX=zz%; /echo ${MACROFILE}%; /def MACROFILE = mine%; /echo ${MACROFILE}
+--- steps
+> /t
+> /t2
+=== BAS-06.value-macro-sends
+rules: BAS-06
+connect: yes
+--- script
+--- steps
+> /LOGFILE
+=== BAS-10.require-once
+rules: BAS-10 BAS-11
+--- script
+/def w = /test tfclose(tfopen("f.tf","w"))%; \
+  /let h=$[tfopen("f.tf","w")]%; /test tfwrite(h,"/loaded tok-f"), tfwrite(h,"/echo hi"), tfclose(h)
+--- steps
+> /w
+> /require -q f.tf
+> /require -q f.tf
+> /load -q f.tf
+=== BAS-20.true-false
+rules: BAS-20
+--- script
+/def t = /false x%; /echo %?%; /true y%; /echo %?%; /: z%; /echo %?
+--- steps
+> /t
+=== BAS-21.not
+rules: BAS-21
+--- script
+/def t = /not /true%; /echo %?%; /not /echo inner%; /echo %?%; /not /test 5%; /echo %?%; /not /false%; /echo %?
+--- steps
+> /t
+=== BAS-22.not-empty
+rules: BAS-22
+--- script
+/def t = /not%; /echo %?
+--- steps
+> /t
+=== BAS-23.expr
+rules: BAS-23
+--- script
+/def t = /expr 1+2*3%; /echo [$(/expr 7/2)]%; /expr strcat("a","b")
+--- steps
+> /t
+> /expr 2 * 21
+=== BAS-23.expr-error
+rules: BAS-23
+--- script
+--- steps
+> /expr
+> /expr 1+
+=== BAS-24.toggle
+rules: BAS-24
+--- script
+/def t = /set tg=0%; /toggle tg%; /echo %? %tg%; /toggle tg%; /echo %? %tg%; /set tg=abc%; /toggle tg%; /echo %tg%; /unset un%; /toggle un%; /echo %un
+--- steps
+> /t
+=== BAS-30.for
+rules: BAS-30
+--- script
+/def t = /for i 1 3 /echo i=%%i%; /for i 3 1 /echo x%; /let n=4%; /for i 1 n /echo %%i
+/def u = /for i 2 3 /echo a%%i%%; /echo b%%i
+--- steps
+> /t
+> /u
+> /for i 1 3 /echo k=%i
+=== BAS-31.body-changes-var
+rules: BAS-31
+--- script
+--- steps
+> /for i 1 2 /test ++i%;/echo j=%i
+=== BAS-32.var-local
+rules: BAS-32
+--- script
+/def t = /for i 1 2 /:%; /echo [%i]
+--- steps
+> /t
+=== BAS-33.nested
+rules: BAS-33
+--- script
+--- steps
+> /for a 0 1 /for b 0 1 /echo a=%a b=%b
+=== BAS-34.status
+rules: BAS-34
+--- script
+/def t = /for i 1 3 /echo x%; /echo %?
+/def u = /for i 1 2 /false%; /echo %?
+/def v = /for i 2 1 /false%; /echo %?
+/def w = /for i 1 2 /test i * 5%; /echo %?
+--- steps
+> /t
+> /u
+> /v
+> /w
+=== BAS-40.first-rest-last
+rules: BAS-40
+--- script
+/def t = /echo [$(/first a b c)][$(/rest a    b     c)][$(/last a b c)][$(/rest "a b" c)]%; \
+  /echo [$(/first)][$(/rest)][$(/last)][$(/rest a)][$(/last a)]
+--- steps
+> /t
+> /first  x y
+> /last x y
+=== BAS-41.nth
+rules: BAS-41
+--- script
+/def t = /echo [$(/nth 2 a b c)][$(/nth 2.5 a b c)][$(/nth x a)][$(/nth 0 a)][$(/nth 4 a b)][$(/nth 1 a)]
+--- steps
+> /t
+> /nth 3 a b c
+=== BAS-42.split
+rules: BAS-42
+--- script
+/def t = /split    key  =  value  %; /echo [%P1][%P2]%; /split novalue%; /echo [%P1][%P2]%; /split =x%; /echo [%P1][%P2]%; /split a = b = c%; /echo [%P1][%P2]
+--- steps
+> /t
+=== BAS-43.escape
+rules: BAS-43
+--- script
+/def t = /echo [$(/escape * a*b*c)][$(/escape * a\\*b)][$(/escape ab aabb)][$(/escape x)][$(/escape "' say "hi" it's)]
+--- steps
+> /t
+> /escape * x *
+=== BAS-44.replace
+rules: BAS-44
+--- script
+/def t = /echo [$(/replace a X banana   split)]%; /echo [$(/replace aa b aaaaa)][$(/replace a b)]
+--- steps
+> /t
+> /replace o 0 foo  boo

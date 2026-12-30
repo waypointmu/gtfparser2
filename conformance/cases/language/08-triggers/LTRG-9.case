@@ -1,0 +1,14 @@
+=== LTRG-9.output-before-line
+rules: LTRG-9
+--- script
+/def -t"hi *" a = /echo body %1
+--- steps
+< hi there
+< other
+
+=== LTRG-9.trigger-sends
+rules: LTRG-9
+--- script
+/def -t"hi *" a = wave %1%;/send nod %1
+--- steps
+< hi Bob

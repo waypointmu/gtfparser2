@@ -1,0 +1,20 @@
+=== LTRG-3.stop-priority
+rules: LTRG-3
+--- script
+/def -t"go" -p2 -F a = /echo A
+/def -t"go" -p1 b = /echo B
+/def -t"go" -p1 -F d = /echo D
+/def -t"go" -p0 -F e = /echo E
+--- steps
+> /trigger go
+
+=== LTRG-3.one-of-two
+rules: LTRG-3
+--- script
+/set n=0
+/def -t"go" b = /test ++n
+/def -t"go" c = /test ++n
+--- steps
+> /trigger go
+> /trigger go
+> /eval /echo n=%n

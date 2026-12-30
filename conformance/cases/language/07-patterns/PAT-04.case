@@ -1,0 +1,50 @@
+=== PAT-4.whole-text
+rules: PAT-4
+--- script
+/test echo(strcat("Hello World =/ h*d => ", "Hello World" =/ "h*d"))
+/test echo(strcat("hallo =/ h?llo => ", "hallo" =/ "h?llo"))
+/test echo(strcat("hllo =/ h?llo => ", "hllo" =/ "h?llo"))
+/test echo(strcat("haallo =/ h?llo => ", "haallo" =/ "h?llo"))
+/test echo(strcat("xab =/ ab => ", "xab" =/ "ab"))
+/test echo(strcat("abx =/ ab => ", "abx" =/ "ab"))
+/test echo(strcat("ab =/ ab => ", "ab" =/ "ab"))
+/test echo(strcat("abc =/ * => ", "abc" =/ "*"))
+/test echo(strcat(" =/ * => ", "" =/ "*"))
+/test echo(strcat(" =/ ? => ", "" =/ "?"))
+/test echo(strcat("ac =/ a*c => ", "ac" =/ "a*c"))
+--- steps
+
+=== PAT-4.sets
+rules: PAT-4
+--- script
+/test echo(strcat("ABC =/ a[b]c => ", "ABC" =/ "a[b]c"))
+/test echo(strcat("abc =/ a[a-z]c => ", "abc" =/ "a[a-z]c"))
+/test echo(strcat("aBc =/ a[A-Z]c => ", "aBc" =/ "a[A-Z]c"))
+/test echo(strcat("a-b =/ a[-]b => ", "a-b" =/ "a[-]b"))
+/test echo(strcat("Bob =/ [^a-c]* => ", "Bob" =/ "[^a-c]*"))
+/test echo(strcat("dob =/ [^a-c]* => ", "dob" =/ "[^a-c]*"))
+/test echo(strcat("a5 =/ a[0-9] => ", "a5" =/ "a[0-9]"))
+/test echo(strcat("ax =/ a[0-9] => ", "ax" =/ "a[0-9]"))
+/test echo(strcat("a] =/ a[(bs)]] => ", "a]" =/ "a[\]]"))
+/test echo(strcat("a- =/ a[a(bs)-z] => ", "a-" =/ "a[a\-z]"))
+/test echo(strcat("am =/ a[a(bs)-z] => ", "am" =/ "a[a\-z]"))
+--- steps
+
+=== PAT-4.escapes
+rules: PAT-4
+--- script
+/test echo(strcat("a*b =/ a(bs)*b => ", "a*b" =/ "a\*b"))
+/test echo(strcat("axb =/ a(bs)*b => ", "axb" =/ "a\*b"))
+/test echo(strcat("a?b =/ a(bs)?b => ", "a?b" =/ "a\?b"))
+/test echo(strcat("axb =/ a(bs)?b => ", "axb" =/ "a\?b"))
+/test echo(strcat("a[b =/ a(bs)[b => ", "a[b" =/ "a\[b"))
+/test echo(strcat("a{b =/ a(bs){b => ", "a{b" =/ "a\{b"))
+/test echo(strcat("a(bs)b =/ a(bs)(bs)b => ", "a\b" =/ "a\\b"))
+--- steps
+
+=== PAT-4.negated-operator
+rules: PAT-4
+--- script
+/test echo(strcat("abc !/ a* => ", "abc" !/ "a*"))
+/test echo(strcat("abc !/ b* => ", "abc" !/ "b*"))
+--- steps

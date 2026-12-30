@@ -1,0 +1,35 @@
+=== TIN.math
+show|% <lib>/tintin.tf, line 73: DEF: Redefined macro split
+show|14 [14]
+show|5
+status|1
+=== TIN.verbatim-ignore
+show|% <lib>/tintin.tf, line 73: DEF: Redefined macro split
+show|off
+show|on
+show|off
+show|on
+show|off
+show|% borg=off
+show|off
+show|% borg=on
+show|on
+show|% borg=off
+show|off
+status|1
+=== TIN.variables
+show|% <lib>/tintin.tf, line 73: DEF: Redefined macro split
+show|[hello world]
+show|[]
+show|hello  there
+show|% usage: /write <filename>
+show|zz
+status|0
+=== TIN.misc
+show|% <lib>/tintin.tf, line 73: DEF: Redefined macro split
+show|boss: Not implemented.
+show|char: Not implemented.
+show|message: Not implemented; use hooks with gags.
+show|presub: Use the -F flag in triggers that call /substitute.
+send|say x
+status|1

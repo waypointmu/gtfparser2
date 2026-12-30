@@ -1,0 +1,10 @@
+=== SUB-23.text-changes-expression
+rules: SUB-23
+--- script
+/def mk = /set v=1) + (x := 9
+/mk
+/def t = /test (%v)%;/echo x=%x
+/def u = /test echo(strcat("[",{v},"]"))
+--- steps
+> /t
+> /u

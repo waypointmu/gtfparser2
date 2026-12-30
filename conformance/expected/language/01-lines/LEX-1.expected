@@ -1,0 +1,4 @@
+=== LEX-1.crlf
+show|a ; b # c
+show|d
+status|1

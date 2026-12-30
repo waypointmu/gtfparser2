@@ -1,0 +1,13 @@
+=== LMAC-7.takes-over-builtin
+rules: LMAC-7
+--- script
+/def test = /echo not-reserved
+--- steps
+> /eval /echo [%?]
+
+=== LMAC-7.conflict-warning
+rules: LMAC-7
+--- script
+--- steps
+> /def version = /echo mine
+> /version

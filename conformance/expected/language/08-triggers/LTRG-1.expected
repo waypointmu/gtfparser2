@@ -1,0 +1,13 @@
+=== LTRG-1.args
+show|[Bob][tells][you][Bob tells you hi  there][5][a][you hi  there]
+status|1
+=== LTRG-1.unnamed
+show|#751
+status|1
+=== LTRG-1.captures
+show|[Bob gives 15][Bob][15][so ][ coins][so][so Bob gives 15 coins]
+status|1
+=== LTRG-1.game-args
+show|[Bob][Bob   waves][2]
+show|Bob   waves
+status|1

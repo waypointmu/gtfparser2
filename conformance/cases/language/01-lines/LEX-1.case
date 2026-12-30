@@ -1,0 +1,7 @@
+=== LEX-1.crlf
+rules: LEX-1
+eol: crlf
+--- script
+/echo a ; b # c
+/echo d
+--- steps

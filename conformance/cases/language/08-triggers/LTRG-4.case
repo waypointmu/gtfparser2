@@ -1,0 +1,18 @@
+=== LTRG-4.count
+rules: LTRG-4
+--- script
+/def -n2 -t"hi" a = /echo ran
+--- steps
+< hi
+< hi
+< hi
+> /list a
+
+=== LTRG-4.chance-zero
+rules: LTRG-4
+--- script
+/def -c0 -t"hi" a = /echo never
+/def -c100 -t"hi" -F b = /echo always
+--- steps
+< hi
+< hi

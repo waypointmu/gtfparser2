@@ -1,0 +1,7 @@
+=== LMAC-15.double-slash
+rules: LMAC-15
+connect: yes
+--- script
+/def t = //echo hi%;/echo [%?]
+--- steps
+> /t

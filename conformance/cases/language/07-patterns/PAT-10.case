@@ -1,0 +1,18 @@
+=== PAT-10.perl-features
+rules: PAT-10 PAT-14
+--- script
+/set warn_curly_re=on
+/def t = \
+/test n := regmatch("a.*?b", "aXbYb"), echo(strcat("a.*?b aXbYb", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("x(?=y)", "xy"), echo(strcat("x(?=y) xy", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("x(?=y)", "xz"), echo(strcat("x(?=y) xz", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("(a)\\1", "aa"), echo(strcat("(a)(bs)1 aa", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("[[:digit:]]+", "ab123c"), echo(strcat("[[:digit:]]+ ab123c", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("\\bfoo\\b", "a foo b"), echo(strcat("(bs)bfoo(bs)b a foo b", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("\\bfoo\\b", "afoob"), echo(strcat("(bs)bfoo(bs)b afoob", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("\\d{2,}", "a1b22"), echo(strcat("(bs)d{2,} a1b22", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("(?<key>\\w+)=(?<val>\\w+)", " k=v "), echo(strcat("(?<key>(bs)w+)=(?<val>(bs)w+)  k=v ", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("^.$$", "é"), echo(strcat("^.(dollar) é", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))%; \
+/test n := regmatch("(?:ab)+(c)", "ababc"), echo(strcat("(?:ab)+(c) ababc", " => ", n, n ? strcat(" [", {P0}, "][", {P1}, "][", {P2}, "]") : ""))
+--- steps
+> /t

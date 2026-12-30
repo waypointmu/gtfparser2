@@ -1,0 +1,6 @@
+=== PAT-18.backtracking-limit
+rules: PAT-18
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("(a+)+b", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac")))
+> /echo alive

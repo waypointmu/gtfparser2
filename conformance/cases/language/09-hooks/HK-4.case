@@ -1,0 +1,14 @@
+=== HK-4.by-hand-status
+rules: HK-4
+--- script
+/def -hBGTEXT a = /echo a
+--- steps
+> /trigger -hBGTEXT some words
+
+=== HK-4.by-hand-hook-off
+rules: HK-4
+--- script
+/def -hBGTEXT a = /echo a
+--- steps
+> /set hook=off
+> /trigger -hBGTEXT x

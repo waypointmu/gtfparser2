@@ -1,0 +1,34 @@
+=== DBG-80-depth
+show|+ USER: /outer
+show|++ /outer: /m a b%; 
+show|+++ /m: /test echo(strcat("m ", {*}))
+show|m a b
+show|++ /outer: /let z=1%; 
+show|++ /outer: /if (z) 
+show|++ /outer: /test echo("y")%; 
+show|y
+show|++ /outer: /endif
+show|++ /outer: /test $[1+2]
+show|+ USER: /usesh
+show|++ /usesh: /hidden
+show|h
+show|+ USER: /set mecho=all
+show|+ USER: /usesh
+show|++ /usesh: /hidden
+show|+++ /hidden: /test echo("h")
+show|h
+show|+ USER: /set mecho=off
+show|m a b
+show|y
+status|3
+=== DBG-80-prefix-eval
+show|> USER: /ev
+show|>> /ev: /eval /m x%%; /m y
+show|>>> EVAL: /m x%; 
+show|>>>> /m: /test echo("m")
+show|m
+show|>>> EVAL: /m y
+show|>>>> /m: /test echo("m")
+show|m
+show|> USER: /set mecho=off
+status|1

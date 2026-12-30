@@ -1,0 +1,28 @@
+=== ACT-01.push-pop
+rules: ACT-01
+--- script
+/def t = /push a%; /push b%; /echo [%stack]%; /echo [$(/pop)][%stack]%; /push x other%; /push y other%; /echo [%other][$(/pop other)][%other]
+/def u = /set stack=  p   q  r%; /echo [$(/pop)][%stack]%; /pop%; /echo [%stack]%; /push%; /echo [%stack]
+--- steps
+> /t
+> /u
+=== ACT-02.queue
+rules: ACT-02
+--- script
+/def t = /enqueue x%; /enqueue y%; /echo [%queue]%; /echo [$(/dequeue)][%queue]%; /enqueue z q2%; /echo [%q2][$(/dequeue q2)][%q2]
+/def u = /set queue=  p   q  r%; /echo [$(/dequeue)][%queue]
+--- steps
+> /t
+> /u
+=== ACT-03.empty
+rules: ACT-03
+--- script
+/def t = /echo [$(/pop nosuch)][$(/dequeue nosuch)]%; /echo [%nosuch]
+--- steps
+> /t
+=== ACT-14.none
+rules: ACT-14 ACT-12
+--- script
+--- steps
+> /list_active_worlds
+> /to_active_world

@@ -1,0 +1,16 @@
+=== LVAR-14.enum-special
+rules: LVAR-14
+--- script
+--- steps
+> /set borg=2
+> /set borg=ON
+> /set borg
+
+=== LVAR-14.duration-and-int-special
+rules: LVAR-14
+--- script
+--- steps
+> /set ptime=5
+> /set ptime
+> /set max_recur=-1
+> /set max_recur

@@ -1,0 +1,5 @@
+=== LEX-3.blanks-and-indent
+show|indented
+show|% <dir>/case.tf: line 2: Warning: possibly missing trailing \
+show|tabbed
+status|1

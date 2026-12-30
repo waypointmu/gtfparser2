@@ -1,0 +1,5 @@
+=== LCTL-17.return-in-capture
+show|% t: /RETURN may be called only directly from a macro, not in $() command substitution.
+show|% t: unmatched (
+show|d
+status|1

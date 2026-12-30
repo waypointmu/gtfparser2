@@ -1,0 +1,6 @@
+=== LMAC-2.end-of-options
+rules: LMAC-2
+--- script
+/def -- -dash = /echo dash
+--- steps
+> /-dash

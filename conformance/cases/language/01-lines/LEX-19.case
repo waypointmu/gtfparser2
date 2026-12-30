@@ -1,0 +1,8 @@
+=== LEX-19.not-a-separator
+rules: LEX-19
+--- script
+/def t = /echo a%%;b \%; c
+/def u = /echo $(/echo p%;/echo q) r
+--- steps
+> /t
+> /u

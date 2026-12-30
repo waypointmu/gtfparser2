@@ -1,0 +1,12 @@
+=== EXP-13.glob-operator
+rules: EXP-13
+--- script
+/test echo(strcat("Hello"=/"h*o", " ", "Hello"!/"h*o"))
+--- steps
+
+=== EXP-13.invalid-glob
+rules: EXP-13
+--- script
+/def t = /test echo(strcat("r=", "x"=/"["))
+--- steps
+> /t

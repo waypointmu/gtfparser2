@@ -1,0 +1,8 @@
+=== LMAC-17.macro-replaces-builtin
+rules: LMAC-17
+--- script
+/def test = /echo never
+/def shift = /echo my-shift %*
+/def t = /shift a%;/@test echo("orig")
+--- steps
+> /t

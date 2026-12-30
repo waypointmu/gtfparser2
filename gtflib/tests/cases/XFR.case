@@ -1,0 +1,19 @@
+=== XFR.put
+rules: XFR
+connect: yes
+--- script
+/require filexfer.tf
+/def w = /let h=$[tfopen("f","w")]%; /test tfwrite(h,"one"), tfwrite(h,"two"), tfclose(h)
+--- steps
+> /w
+> /putfile f remote
+> /putfile_UNIX f ru
+> /putfile_MUCK f prog
+> /putfile_LP f /x.c
+=== XFR.get-lp
+rules: XFR
+connect: yes
+--- script
+/require filexfer.tf
+--- steps
+> /getfile_LP o /x.c

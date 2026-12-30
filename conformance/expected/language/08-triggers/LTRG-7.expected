@@ -1,0 +1,8 @@
+=== LTRG-7.status
+show|q
+show|c
+status|1
+=== LTRG-7.status-borg
+status|0
+=== LTRG-7.status-none
+status|0

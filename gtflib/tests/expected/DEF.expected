@@ -1,0 +1,197 @@
+=== DEF-01.trig
+show|- /def -p0 -mglob -t'foo bar' = /echo hit
+show|hit
+show|foo bar
+show|nobody
+show|- /def -p3 -mglob -t'pp' = y
+show|- /def -p0 -mglob -t'cc' = z
+show|- /def -p0 -mglob -t'nobody'
+status|1
+=== DEF-02.bad-number
+show|% TRIGPC: invalid or missing numeric argument
+show|% TRIGPC: invalid or missing numeric argument
+status|0
+=== DEF-03.partial
+show|- /def -Fp0 -P0h -t'some text'
+status|1
+=== DEF-04.act
+show|% DEF: Redefined macro trig
+show|mine a = b
+show|acted
+show|zz
+status|1
+=== DEF-10.untrig
+show|0
+show|- /def -p1 -mglob -t'gl*b' g1
+show|- /def -p1 -mglob -t'gl?b' g2
+show|0
+show|- /def -p1 -mglob -t'gl*b' g1
+show|% No trigger on nothing here.
+status|0
+=== DEF-11.undeft
+show|- /def -p1 -mglob -t'und' u1
+show|done
+status|1
+=== DEF-12.nogag
+show|- /def -p1 -mglob -t'g' p1
+show|- /def -p1 -aB -mglob -t'g' p3
+show|- /def -p1 -mglob -t'g' p1
+show|% No trigger on g.
+show|% No trigger on g.
+show|% Gags disabled.
+show|[off]
+show|% Hilites disabled.
+show|[off]
+status|1
+=== DEF-14.unhook
+show|0
+show|- /def -p1 -hSEND h2
+show|% No hook on SEND nothing.
+status|0
+=== DEF-20.ismacro
+show|1
+show|0
+show|0
+show|1
+status|1
+=== DEF-21.isvar
+show|1
+show|0
+show|1
+show|0
+status|1
+=== DEF-31.listtrig
+show|- /def -p1 -mglob -t'a*b' l1
+show|- /def -p1 -P0h -t'zz' l7
+show|- /def -p1 -ag -mglob -t'g1' l2
+show|- /def -p1 -aB -mglob -t'a*b' l3
+show|- /def -p1 -aB -mglob -t'axxb' l4
+show|- /def -b'^Xz' l5
+show|- /def -p1 -mglob -h'SEND a*' l6
+show|- /def -p1 -P0h -t'zz' l7
+status|1
+=== DEF-34.listpartial
+show|% LIST -P: "-P" requires "-mregexp -t<pattern>"
+status|0
+=== DEF-41.purge
+show|- /def -p1 -mglob -t'a' p1
+show|- /def -p1 -aB -mglob -t'c' p3
+show|- /def p4 = x
+show|- /def -b'^Xz' p5
+show|- /def -p1 -mglob -h'SEND zz' p6
+show|==
+show|- /def -p1 -mglob -t'a' p1
+show|- /def p4 = x
+show|- /def -b'^Xz' p5
+show|- /def -p1 -mglob -h'SEND zz' p6
+show|==
+show|- /def p4 = x
+show|- /def -b'^Xz' p5
+show|- /def -p1 -mglob -h'SEND zz' p6
+show|- /def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+show|- /def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -t"d" = unnamed%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+show|- /def t = /s%; /purgegag%; /list p* %| /nn%; /echo ==%; /purgehilite%; /list p* %| /nn%; /echo ==%; /purgetrig%; /list p* %| /nn
+show|- /def u = /s%; /purgedeft%; /list %| /nn%; /echo ==%; /purgebind%; /list %| /nn%; /echo ==%; /purgehook%; /list %| /nn
+show|- /def v = /s%; /purgedef p*%; /list %| /nn
+show|- /def p4 = x
+show|- /def -b'^Xz' p5
+show|- /def -p1 -mglob -h'SEND zz' p6
+show|- /def -p1 -mglob -t'd' = unnamed
+show|==
+show|- /def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+show|- /def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -t"d" = unnamed%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+show|- /def t = /s%; /purgegag%; /list p* %| /nn%; /echo ==%; /purgehilite%; /list p* %| /nn%; /echo ==%; /purgetrig%; /list p* %| /nn
+show|- /def u = /s%; /purgedeft%; /list %| /nn%; /echo ==%; /purgebind%; /list %| /nn%; /echo ==%; /purgehook%; /list %| /nn
+show|- /def v = /s%; /purgedef p*%; /list %| /nn
+show|- /def p4 = x
+show|- /def -p1 -mglob -h'SEND zz' p6
+show|- /def -p1 -mglob -t'd' = unnamed
+show|==
+show|- /def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+show|- /def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -t"d" = unnamed%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+show|- /def t = /s%; /purgegag%; /list p* %| /nn%; /echo ==%; /purgehilite%; /list p* %| /nn%; /echo ==%; /purgetrig%; /list p* %| /nn
+show|- /def u = /s%; /purgedeft%; /list %| /nn%; /echo ==%; /purgebind%; /list %| /nn%; /echo ==%; /purgehook%; /list %| /nn
+show|- /def v = /s%; /purgedef p*%; /list %| /nn
+show|- /def p4 = x
+show|- /def -p1 -mglob -t'd' = unnamed
+show|- /def nn = /while (tfread(l) >= 0) /if (regmatch("^% [0-9]+: ", l)) /echo - - $[{PR}]%; /else /echo - %l%; /endif%; /done
+show|- /def s = /def -t"a" p1%; /def -ag -t"b" p2%; /def -aB -t"c" p3%; /def p4 = x%; /def -t"d" = unnamed%; /def -b"^Xz" p5%; /def -h"SEND zz" p6
+show|- /def t = /s%; /purgegag%; /list p* %| /nn%; /echo ==%; /purgehilite%; /list p* %| /nn%; /echo ==%; /purgetrig%; /list p* %| /nn
+show|- /def u = /s%; /purgedeft%; /list %| /nn%; /echo ==%; /purgebind%; /list %| /nn%; /echo ==%; /purgehook%; /list %| /nn
+show|- /def v = /s%; /purgedef p*%; /list %| /nn
+show|- /def -p1 -mglob -t'd' = unnamed
+show|- /def -p1 -mglob -t'd' = unnamed
+show|- /def -b'^Xz' p5
+show|- /def -p1 -mglob -h'SEND zz' p6
+status|1
+=== DEF-50.save
+show|% Writing macros to g
+show|% Writing macros to t
+show|% Writing macros to b
+show|% Writing macros to h
+show|g: /def -p1 -ag -mglob -t'b' p2
+show|t: /def -p1 -mglob -t'a' p1
+show|b: /def -b'^Xz' p5
+show|h: /def -p1 -mglob -h'SEND zz' p6
+show|% Loading commands from g.
+show|% Loading commands from t.
+show|- /def -p1 -ag -mglob -t'b' p2
+show|- /def -p1 -mglob -t'a' p1
+show|% LOAD: nosuch: No such file or directory
+show|0
+status|1
+=== DEF-51.savehilite
+show|% Writing macros to hi
+show|% SAVE -P: "-P" requires "-mregexp -t<pattern>"
+show|hi: /def -p1 -aB -mglob -t'c' p3
+status|1
+=== DEF-70.settings
+show|on
+show|off
+show|on
+show|5
+show|3
+show|off
+show|4
+show|off
+show|off
+show|% lp: Invalid lp value "".  Valid values are: off (0), on (1)
+show|1
+status|1
+=== DEF-73.more
+show|% "More" paging enabled.  Use TAB to scroll.
+show|on
+show|off
+status|1
+=== DEF-60.whisper
+show|% <dir>/case.tf, line 1: DEF: Redefined macro rest
+show|Bob whispers, "hi" to Al.
+show|Bob whispers "hi" 
+show|fell: Bob whispers, "hi"  to Al.
+show|Bob whispers, "hi"  to Al.
+show|Bob whispers "hi to all" to Al
+show|fell: Bob Smith whispers, "hi"
+show|Bob Smith whispers, "hi" 
+show|fell: Bob whispers, "hi" at Al.
+show|Bob whispers, "hi" at Al.
+show|fell: Bob whispers, "hi" to Al.
+show|Bob whispers, "hi" to Al.
+status|1
+=== DEF-62.page
+show|% <dir>/case.tf, line 1: DEF: Redefined macro rest
+show|Ann pages, "yo"
+show|ann PAGES: hi
+show|fell: Ann pages you.
+show|Ann pages you.
+show|You sense that Ann is looking for you in the Hall
+show|The message was: hello
+show|In a page-pose to you, Ann waves.
+show|Ann pages from the Park, "x"
+show|Ann pages from the Park: x
+show|fell: Two Words pages: hi
+show|Two Words pages: hi
+show|fell: xx The message was: hello
+show|xx The message was: hello
+show|fell: Ann pages, "yo"
+show|Ann pages, "yo"
+status|1

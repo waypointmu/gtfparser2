@@ -1,0 +1,7 @@
+=== SUB-17.deferral
+rules: SUB-17
+--- script
+/set v=V
+/def t = /echo %%v %%%v $$[1] $$$(x)
+--- steps
+> /t

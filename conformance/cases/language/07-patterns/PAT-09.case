@@ -1,0 +1,10 @@
+=== PAT-9.non-ascii-case
+rules: PAT-9
+--- script
+/test echo(strcat("ÄPFEL =/ äpfel => ", "ÄPFEL" =/ "äpfel"))
+/test echo(strcat("äpfel =/ äpfel => ", "äpfel" =/ "äpfel"))
+/test echo(strcat("Äpfel =/ ä* => ", "Äpfel" =/ "ä*"))
+/test echo(strcat("É =/ [é] => ", "É" =/ "[é]"))
+/test echo(strcat("é =/ ? => ", "é" =/ "?"))
+/test echo(strcat("ABC =/ abc => ", "ABC" =/ "abc"))
+--- steps

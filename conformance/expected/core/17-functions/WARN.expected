@@ -1,0 +1,13 @@
+=== MAC-24-prefix
+show|% <dir>/case.tf, line 2: DEF: 'zqb' is prefixed by an existing keybinding.
+show|% <dir>/case.tf, line 4: DEF: 'zw' is a prefix of an existing keybinding.
+show|% <dir>/case.tf, line 5: DEF: Redefined binding zq
+show|% <dir>/case.tf, line 6: DEF: 'zq^B' is prefixed by an existing keybinding.
+status|1
+=== MAC-27-pedantic
+show|% DEF: Warning: new macro (#752) does not have a name.
+show|% DEF: Warning: new macro (#753) does not have a name.
+show|% Warning: prompt_sec is obsolete.  Use prompt_wait instead.
+show|% status_height must be <= 6
+show|1
+status|1

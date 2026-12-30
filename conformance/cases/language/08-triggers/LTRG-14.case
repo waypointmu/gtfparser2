@@ -1,0 +1,7 @@
+=== LTRG-14.substitute
+rules: LTRG-14
+--- script
+/def -t"old line" a = /test substitute("new line")
+--- steps
+< old line
+> /test substitute("x")

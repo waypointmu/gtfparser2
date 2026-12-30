@@ -1,0 +1,56 @@
+=== IO-01.echo
+rules: IO-01
+--- script
+/def t = /echo   spaced    out%; /echo -p @{B}bold@{n} x%; /echo -w hi%; /echo %?
+--- steps
+> /t
+=== IO-02._echo
+rules: IO-02
+--- script
+/def t = /_echo -p raw @{B}x%; /echo %?
+--- steps
+> /t
+> /_echo  -w  a
+=== IO-10.send
+rules: IO-10 IO-11
+connect: yes
+--- script
+/def t = /send -n noeol%; /send -- -dash%; /send   spaced  %; /send -ww%; /send%; /send -wnope x%; /echo %?
+--- steps
+> /t
+=== IO-20.sys
+rules: IO-20
+--- script
+/def t = /sys echo a; echo b%; /sys exit 3%; /echo %?%; /sys%; /echo %?
+--- steps
+> /t
+=== IO-50.time
+rules: IO-50
+--- script
+/def t = /time %%Y-marker%; /set time_format=fixed%; /time%; /echo $[{?} > 1000000000]
+--- steps
+> /t
+=== IO-51.rand
+rules: IO-51
+--- script
+/def t = /rand 1%; /rand 5 5%; /rand 1 2 3%; /echo %?
+--- steps
+> /t
+=== IO-54.vercmp
+rules: IO-54 IO-55
+--- script
+/def t = /test echo(strcat(vercmp("5.0 beta 7","5.0 beta 8"), " ", vercmp("5.0 gamma 2","5.0 gamma 10"), " ", vercmp("5.0 stable ","5.0 stable 0"), " ", vercmp("6.0 alpha 1","5.9 stable 9"), " ", vercmp("5.0 stable 1","5.0 beta 9")))%; /test echo(vercmp("x","5.0 beta 1"))%; /test echo(vercmp("5.0 beta 1", "5.0beta1"))
+--- steps
+> /t
+=== IO-56.cd
+rules: IO-56
+--- script
+/def t = /let h=$(/pwd)%; /cd /%; /echo [$(/pwd)]%; /cd %h%; /let n=$(/pwd)%; /echo $[n =~ h]
+--- steps
+> /t
+=== IO-60.kecho
+rules: IO-60
+--- script
+/def t = /kecho >>%; /echo [%kprefix][%kecho]%; /kecho off%; /echo [%kecho]%; /kecho%; /qecho a b%; /echo [%qprefix][%qecho]%; /qecho 0%; /kecho all%; /echo [%kprefix]%; /kecho 0
+--- steps
+> /t

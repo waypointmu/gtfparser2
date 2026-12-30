@@ -1,0 +1,64 @@
+=== MAC-37.edit
+show|r=751
+show|2
+show|% EDIT: macro nosuch does not exist
+show|r=0
+status|1
+=== MAC-34.list-a
+show|% 752: /def plain = /echo x
+show|% 753: /def -Fp3 -c50 -n2 -mglob -t'a\'b' -q m = b
+show|% 754: /def -p1 -mregexp -t'x' r = y
+show|% 755: /def -p1 -msimple -t'x' s = y
+show|% 756: /def -aBCred col = y
+show|% 757: /def -p1 -aB -mglob -t'x' col2 
+show|% 758: /def -p1 -hCONNECT|DISCONNECT h = z
+show|% 759: /def -p1 -mglob -h'SEND foo*' h2 = z
+show|% 760: /def -E'1==1' e1 = q
+show|% 761: /def -n1 one = q
+show|% 762: /def -p1 -n1 -mglob -t'x' one2 = q
+show|% 763: /def -p1 -c0 -mglob -t'x' c0 = q
+show|% 764: /def -w'' -mglob -T'tiny*' tt = q
+show|% 766: /def -b'^Xq' k = y
+show|% 767: /def - -dash = 1
+show|% 768: /def = body
+show|% 769: /def -p1 -mglob -t'x\\y' bs = q
+status|769
+=== MAC-34.list-sel
+show|% 751: /def -p1 -mglob -t'abc' t1 = x
+show|% 752: /def -p3 -mglob -t'abd' t2 = y
+show|% 752: /def -p3 -mglob -t'abd' t2 = y
+show|% 753: /def -p1 -hSEND s1 = z
+show|% 751: /def -p1 -mglob -t'abc' t1 = x
+show|% 752: /def -p3 -mglob -t'abd' t2 = y
+show|% 754: /def p1 = x
+show|% 751: /def -p1 -mglob -t'abc' t1 = x
+show|% 752: /def -p3 -mglob -t'abd' t2 = y
+show|% 751: /def -p1 -mglob -t'abc' t1 = x
+show|% 754: /def p1 = x
+status|0
+=== MAC-35.short
+show|% 751: (trig) 'a' m 
+show|% 752: (underline) (bold) 'b' n 
+show|% 753: (gag) 'c' o 
+show|% 754: (nohistory) g 
+show|% 755: (bind) '^Xq' k 
+show|% 756: (hook) SEND h 
+show|% 757: p 
+show|% 754: (nohistory) g 
+show|% 756: (hook) SEND h 
+show|% 755: (bind) '^Xq' k 
+show|% 751: (trig) 'a' m 
+show|% 752: (underline) (bold) 'b' n 
+show|% 753: (gag) 'c' o 
+show|% 757: p 
+status|757
+=== MAC-36.save
+show|% Writing macros to out.tf
+show|% Appending macros to out.tf
+show|/def a = 1
+show|/def -p3 -mglob -t'q' b = /echo q
+status|1
+=== MAC-30.undef-count
+show|% UNDEF: Macro "b" was not defined.
+show|r=1
+status|1

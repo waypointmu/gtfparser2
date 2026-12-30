@@ -1,0 +1,4 @@
+=== EXP-16.arithmetic-types
+show|3 -3 3.0 3. 2. 3.5 10.
+show|int decimal float decimal
+status|1

@@ -1,0 +1,6 @@
+=== SUB-13.expression
+rules: SUB-13
+--- script
+/def t = /echo $[1+2] [$[strcat("]",")")]]
+--- steps
+> /t

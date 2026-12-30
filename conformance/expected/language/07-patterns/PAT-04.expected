@@ -1,0 +1,39 @@
+=== PAT-4.whole-text
+show|Hello World =/ h*d => 1
+show|hallo =/ h?llo => 1
+show|hllo =/ h?llo => 0
+show|haallo =/ h?llo => 0
+show|xab =/ ab => 0
+show|abx =/ ab => 0
+show|ab =/ ab => 1
+show|abc =/ * => 1
+show| =/ * => 1
+show| =/ ? => 0
+show|ac =/ a*c => 1
+status|1
+=== PAT-4.sets
+show|ABC =/ a[b]c => 1
+show|abc =/ a[a-z]c => 1
+show|aBc =/ a[A-Z]c => 1
+show|a-b =/ a[-]b => 1
+show|Bob =/ [^a-c]* => 0
+show|dob =/ [^a-c]* => 1
+show|a5 =/ a[0-9] => 1
+show|ax =/ a[0-9] => 0
+show|a] =/ a[(bs)]] => 1
+show|a- =/ a[a(bs)-z] => 1
+show|am =/ a[a(bs)-z] => 0
+status|1
+=== PAT-4.escapes
+show|a*b =/ a(bs)*b => 1
+show|axb =/ a(bs)*b => 0
+show|a?b =/ a(bs)?b => 1
+show|axb =/ a(bs)?b => 0
+show|a[b =/ a(bs)[b => 1
+show|a{b =/ a(bs){b => 1
+show|a(bs)b =/ a(bs)(bs)b => 0
+status|1
+=== PAT-4.negated-operator
+show|abc !/ a* => 0
+show|abc !/ b* => 1
+status|1

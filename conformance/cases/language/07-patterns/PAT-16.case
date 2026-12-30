@@ -1,0 +1,27 @@
+=== PAT-16.visible-in-caller
+rules: PAT-16
+--- script
+/def chk = /test regmatch("(b)","abc")
+/def t = /chk%; /echo [%P1]
+/def later = /echo later [%P1]
+--- steps
+> /t
+> /later
+> /eval /echo typed [%P1]
+
+=== PAT-16.visible-in-caller-expression
+rules: PAT-16
+--- script
+/def chk = /test regmatch("(b)","abc")
+/def t = /chk%; /test echo(strcat("[", {P1}, "]"))
+/def u = /t%; /test echo(strcat("u [", {P1}, "]"))
+--- steps
+> /u
+
+=== PAT-16.from-trigger
+rules: PAT-16
+--- script
+/def -t"go" x = /test regmatch("(o)","go")
+/def t = /trigger go%; /echo [%P1]
+--- steps
+> /t

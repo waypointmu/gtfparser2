@@ -1,0 +1,17 @@
+=== LEX-21.pipe
+rules: LEX-21
+--- script
+/def w = /echo one%;/echo two
+/def r = /while (tfread(line) >= 0) /echo got %line%; /done
+/def t = /w %| /r
+--- steps
+> /t
+
+=== LEX-21.unread-discarded
+rules: LEX-21
+--- script
+/def w = /echo one%;/echo two
+/def t = /w %| /echo only
+--- steps
+> /t
+> /eval /echo after

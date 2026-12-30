@@ -1,0 +1,7 @@
+=== PAT-11.unanchored-leftmost
+show|b+ aabbcbbbb => 1 [bb][][]
+show|^b ab => 0
+show|b(dollar) ab => 1 [b][][]
+show|a|ab xab => 1 [a][][]
+show|x* abc => 1 [][][]
+status|1

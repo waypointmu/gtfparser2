@@ -1,0 +1,9 @@
+=== LVAR-9.unset-global-only
+rules: LVAR-9
+--- script
+/def t = /let c=5%;/unset c%;/echo [%c]
+/set d=1
+/def u = /unset d%;/echo [%d]
+--- steps
+> /t
+> /u

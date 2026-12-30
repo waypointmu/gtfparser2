@@ -1,0 +1,137 @@
+=== TXT-01.car
+show|[a][b][c][][][]
+show|b
+status|b
+=== TXT-02.cdr
+show|[][b   c][c d][d  e][]
+show|b   c
+status|b   c
+=== TXT-03.length-reverse
+show|[0][3][c b a][][a][b a]
+show|z y x
+status|z y x
+=== TXT-04.remove
+show|[ a c][ a b][ ab][][][ a b]
+show| a c
+status| a c
+=== TXT-05.unique
+show|[a b c ]
+show|[ ][x ][A a ]
+show|q r 
+status|q r
+=== TXT-06.mapcar
+show|a
+show|b
+show|c
+show|d
+show|<x>
+show|<y>
+show|1
+status|1
+=== TXT-07.maplist
+show|a b c
+show|b c
+show|c
+status|1
+=== TXT-10.textencode
+show|a_95_b
+show|Hello_32_World_33_
+show|[][Az09_32__45_]
+show|x_32_y_46_
+status|x_32_y_46_
+=== TXT-11.textdecode
+show|AB
+show|a_b
+show|[_x_ _65 66_ __ xay_]
+show|Hi
+status|Hi
+=== TXT-13.tr
+show|[xxyyzzdd][xx][A b   b][]
+show|he001  w1r0d
+status|he001  w1r0d
+=== TXT-20.fgrep
+show|Beta two
+show|st=1
+show|alpha one
+show|Beta two
+show|st=2
+show|2
+show|Beta two
+show|st=0
+show|2
+show|alpha one
+show|Beta two
+status|1
+=== TXT-21.grep
+show|Beta two
+show|Beta two
+show|st=0
+show|alpha one
+show|2
+show|alpha one
+status|1
+=== TXT-22.egrep
+show|Beta two
+show|st=0
+show|Beta two
+show|1
+status|1
+=== TXT-23.head
+show|alpha one
+show|st=1
+show|st=1
+show|l1
+show|l2
+show|l3
+show|l4
+show|l5
+show|l6
+show|l7
+show|l8
+show|l9
+show|l10
+show|st=1
+status|1
+=== TXT-24.wc
+show|2 4 17
+show|st=1
+show|2
+show|4
+show|17
+show|2  17
+show|2 4 17
+status|1
+=== TXT-25.fmt
+show|[alpha one Beta two]
+show|[]
+show|[gamma]
+show|st=1
+status|1
+=== TXT-26.uniq
+show|[a]
+show|[b]
+show|[a]
+show|[A]
+show|[]
+show|st=1
+status|1
+=== TXT-27.randline
+show|[]
+status|1
+=== TXT-28.copyio
+show|alpha one
+show|Beta two
+show|st=1
+show|alpha one
+show|Beta two
+status|0
+=== TXT-29.files
+show|st=0
+show|alpha one
+show|Beta two
+show|alpha one
+show|Beta two
+show|st=0
+show|% tfopen: nosuch: No such file or directory
+show|st=0
+status|1

@@ -1,0 +1,7 @@
+=== EXP-5.string-escapes
+rules: EXP-5
+--- script
+/test echo("a\nb \" q \\ z")
+/test echo('it\'s')
+/test echo(`bq \` x`)
+--- steps

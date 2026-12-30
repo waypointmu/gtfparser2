@@ -1,0 +1,8 @@
+=== EXP-20.bare-identifiers
+rules: EXP-20
+--- script
+/test echo(strcat("[", nosuchvar, "]"))
+/test echo(strcat("[", true, "]"))
+/test echo(pi)
+/test echo(e)
+--- steps

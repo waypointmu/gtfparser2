@@ -1,0 +1,4 @@
+=== LCTL-22.max-instr
+show|% t: instruction count exceeded %max_instr (500).
+show|alive
+status|1

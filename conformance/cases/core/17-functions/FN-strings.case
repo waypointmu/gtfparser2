@@ -1,0 +1,86 @@
+=== FN-strchr.basic
+rules: FN-strchr
+--- script
+/test echo(strcat(strchr("abc","cb"), " ", strchr("abc","x"), " ", strchr("abcabc","a",1), " ", strchr("abcabc","a",-2), " ", strchr("abc",""), " ", strchr("héllo","l"), " ", strchr("abc","a",10), " ", strchr("abc","a",-10)))
+--- steps
+
+=== FN-strrchr.basic
+rules: FN-strrchr
+--- script
+/test echo(strcat(strrchr("abab","a"), " ", strrchr("abab","b",2), " ", strrchr("abc","x"), " ", strrchr("abab","a",-3), " ", strrchr("abab","a",100), " ", strrchr("abab","a",-100), " ", strrchr("ab","")))
+--- steps
+
+=== FN-strcmp.basic
+rules: FN-strcmp
+--- script
+/test echo(strcat(strcmp("abc","ab"), " ", strcmp("ab","abc"), " ", strcmp("a","a"), " ", strcmp("a","c"), " ", strcmp("é","e"), " ", strcmp("B","a")))
+--- steps
+
+=== FN-strncmp.basic
+rules: FN-strncmp
+--- script
+/test echo(strcat(strncmp("abc","abd",2), " ", strncmp("abc","abd",3), " ", strncmp("abc","abd",-1), " ", strncmp("a","b",0), " ", strncmp("ab","abc",5)))
+--- steps
+
+=== FN-pad.basic
+rules: FN-pad
+--- script
+/test echo(strcat("[", pad("a",3,"b",-3), "]"))
+/test echo(strcat("[", pad("abcd",2), "][", pad("a"), "][", pad("a",0), "][", pad("é",3), "]"))
+/test echo(strcat("[", pad("a",3,"b"), "]"))
+--- steps
+
+=== FN-ascii.basic
+rules: FN-ascii
+--- script
+/test echo(strcat(ascii("é"), " ", ascii("A"), " [", ascii(""), "] ", ascii(char(200)), " ", strlen(char(233)), " ", strlen(char(8364))))
+--- steps
+
+=== FN-rand.basic
+rules: FN-rand
+--- script
+/test echo(strcat(rand(5,5), " ", rand(1), " ", rand(5,4), " ", rand(0), " ", rand(-3)))
+/test echo(strcat(rand() >= 0, " ", rand(2,3) >= 2))
+--- steps
+
+=== FN-time.ftime
+rules: FN-ftime
+--- script
+/set TZ=UTC
+/test echo(ftime("%Y-%m-%d %H:%M:%S %a %b %j %e %y %A %B %p %I", 90061))
+/test echo(ftime("%@ %. %% %s %Z", 1.5))
+/test echo(strcat("[", ftime("", 0), "]"))
+/test echo(ftime("%D|%T|%R|%h|%x|%X|%c|%C|%u|%w|%U|%W|%V|%G|%g|%k|%l|%r|%F|%z", 1700000000))
+/test echo(strcat("[", ftime("%Q %E %", 0), "]"))
+--- steps
+
+=== FN-time.ftime-default
+rules: FN-ftime
+--- script
+/set TZ=UTC
+/test echo(mktime(1970,1,2,0,0,0,500000))
+/test echo(strcat(whatis(mktime(2000)), " ", whatis(time())))
+/test echo(mktime(1970))
+/test echo(ftime("%m-%d %H", mktime(2025,2,30)))
+/test echo(mktime(2025,1,1,0,0,0,2000000))
+/test echo(strcat(mktime(1970,13,1,25), " ", mktime(1970,0,0)))
+--- steps
+
+=== FN-nlog.none
+rules: FN-nlog FN-nmail
+--- script
+/test echo(strcat(nlog(), " ", nmail()))
+--- steps
+
+=== FN-getpid.basic
+rules: FN-getpid FN-gethostname FN-cputime
+--- script
+/test echo(strcat(getpid()>0, " ", whatis(gethostname()), " ", cputime()>=0, " ", whatis(cputime())))
+--- steps
+
+=== FN-C04.command-as-function
+rules: FN-C04
+--- script
+/test quit
+/test echo(strcat(listvar("zzq*"), " ", export("nosuchvar")))
+--- steps

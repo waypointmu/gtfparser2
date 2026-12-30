@@ -1,0 +1,6 @@
+=== EXP-2.no-octal-no-hex
+rules: EXP-2
+--- script
+/test echo(010+1)
+/test echo("0x10"+0)
+--- steps

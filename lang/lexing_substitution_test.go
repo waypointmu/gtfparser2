@@ -1,0 +1,78 @@
+package lang
+
+import "testing"
+
+func TestLines(t *testing.T) {
+	runCases(t, []ruleCase{
+		{"LEX-01", "/echo a ; b # c\r\n/echo d\r\n", "a ; b # c\nd"},
+		{"LEX-02", "; comment\n# comment\n/echo a ; b # c", "a ; b # c"},
+		{"LEX-03", "\n    /echo indented\n", "indented"},
+		{"LEX-04", "/echo before\nhello\n/echo after", "before\n! LOAD: Invalid command. Aborting.\n! t.tf: line 2: last command is incomplete because of trailing \\"},
+		{"LEX-05", "  ; indented", "! LOAD: Invalid command. Aborting.\n! t.tf: line 1: last command is incomplete because of trailing \\"},
+		{"LEX-06a", "/echo one \\\n     two\\\nthree", "one twothree"},
+		{"LEX-06b", "/ec\\\nho joined", "joined"},
+		{"LEX-06c", "/def t = /echo x %; \\\n    /echo y\n/t", "x\ny"},
+		{"LEX-07", "/echo a \\\n; in middle\nb", "a b"},
+		{"LEX-08", "/echo a \\\n\n/echo b", "a\nb"},
+		{"LEX-09", "/def t = /echo a%\\\n/echo next\n/t", "next\na"},
+		{"LEX-10", "/echo a \\ \n/echo b", "! LOAD: Warning: whitespace following final '\\'\na \\\nb"},
+		{"LEX-11", "/echo a\n    /echo b", "a\n! t.tf: line 1: Warning: possibly missing trailing \\\nb"},
+		{"LEX-13a", "/echo a%;/echo b", "a%;/echo b"},
+		{"LEX-13b", "/set v=1\n/echo %v $[1+1]", "%v $[1+1]"},
+		{"LEX-14", "/if (1) /echo %x $[1]%; /endif", "%x $[1]"},
+		{"LEX-16", "/ECHO Upper", "Upper"},
+		{"LEX-17", "/def t = /echo a%;/echo b  %;   /echo c\n/t", "a\nb\nc"},
+		{"LEX-18", "/def t = hello%;  %;bye\n/t", "> hello\n> \n> bye"},
+		{"LEX-18-end", "/def t = /echo A%;\n/t", "A"},
+		{"LEX-19", "/def t = /echo a%%;b \\%; c\n/t", "a%;b %; c"},
+		{"LEX-20", "/def t = /echo $[strcat(\"a%;b\")]%;/echo after\n/t", "a%;b\nafter"},
+		{"LEX-21", "/def w = /echo one%;/echo two\n/def r = /while (tfread(line) >= 0) /echo got %line%; /done\n/def t = /w %| /r\n/t", "got one\ngot two"},
+		{"LEX-22a", "/def t = /echo a %| hello\n/t", "! t: Piping input to a server command is not allowed."},
+		{"LEX-22b", "/def t = /echo a %|\n/t", "! t: '%|' must be followed by another command."},
+	})
+}
+
+func TestSubstitution(t *testing.T) {
+	const inject = "/def mk = /set v=a%%;/echo INJECTED\n/mk\n"
+	runCases(t, []ruleCase{
+		{"SUB-01", inject + "/def t = /echo %v\n/t", "a%;/echo INJECTED"},
+		{"SUB-02", "/set v=1\n/def t = /echo '%v' \"%v\"\n/t", "'1' \"1\""},
+		{"SUB-03", "/def t = /echo [%2]\n/t", "[]"},
+		{"SUB-04", "/def t = /echo [%*] [%#] [%1] [%2] [%3] [%0] [%-1] [%L] [%-L] [%L2]\n/t   a   b  c  ",
+			"[a   b  c] [3] [a] [b] [c] [t] [b  c] [c] [a   b] [b]"},
+		{"SUB-05", "/def t = /echo [%1][%2][%3]\n/t \"a b\" c", "[\"a][b\"][c]"},
+		{"SUB-06", "/def t = /echo [%R]\n/t only", "[only]"},
+		{"SUB-07", "/def t = /test regmatch(\"^x(\\\\d+)\", {*})%;/echo cap %P1 %P0 [%PL][%PR]\n/t x42 rest", "cap 42 x42 [][ rest]"},
+		{"SUB-08", "/set v=val\n/def t = /echo %v %{v} %{v}x %vx\n/t", "val val valx"},
+		{"SUB-09a", "/def t = /echo [%{*-none}] [%{1-a b}]\n/t", "[none] [a b]"},
+		{"SUB-09b", "/def t = /echo [%{1-%{2-none}}] [%{nov-$[1+1]}]\n/t", "[none] [2]"},
+		{"SUB-10", "/def t = /echo [%nov-dflt rest]\n/t", "[dflt rest]"},
+		{"SUB-11", "/def t = /echo 100%\n/def u = /echo a % b %. %(x)\n/t\n/u", "100%\na % b . (x)"},
+		{"SUB-12", "/def t = /set a=1%;/echo [%?]\n/t", "[1]"},
+		{"SUB-13", "/def t = /echo $[1+2] [$[strcat(\"]\",\")\")]]\n/t", "3 [])]"},
+		{"SUB-14a", "/def t = /echo <$(/echo a%%;/echo   b  c)>\n/t", "<a%;/echo   b  c>"},
+		{"SUB-14b", "/def t = /echo <$(/echo a%;/echo   b  c)>\n/t", "<a b  c>"},
+		{"SUB-14c", "/def t = /echo <$(/echo a $(/echo b $[1+1]))>\n/t", "<a b 2>"},
+		{"SUB-14d", "/def t = /echo <$(/echo (x\\) \\) )>\n/t", "<(x) )>"},
+		{"SUB-15", "/def t = /echo $(/shift%;/echo %*) / %*\n/t a b c", "b c / b c"},
+		{"SUB-16", "/def m = some %1 body $[1]\n/def t = /echo [${m}]\n/t\n/def u = /echo [${nomacro}]\n/u",
+			"[some %1 body $[1]]\n! macro not defined: nomacro\n[]"},
+		{"SUB-17", "/def t = /echo %%v %%%v $$[1] $$$(x)\n/t", "%v %%v $[1] $$(x)"},
+		{"SUB-18", "/def t = /echo $5 a$\n/t", "! macro not defined: 5\n! macro not defined: \na"},
+		{"SUB-19", "/def t = /echo a\\%v \\$[1] \\\\ \\65 \\x41 \\n \\101\n/t", "a%v $[1] \\ A x41 n e"},
+		{"SUB-19-off", "/set backslash=off\n/def t = /echo a\\b\n/t", "a\\b"},
+		{"SUB-20", inject + "/def t = /set w=%v%;/echo %w%;/echo $(/echo %v)\n/t", "a%;/echo INJECTED\na%;/echo INJECTED"},
+		{"SUB-21a", "/set c=/echo INJ3\n/def t = %c\n/t", "> /echo INJ3"},
+		{"SUB-21b", "/set cmd=echo\n/def t = /%cmd dyn\n/t", "dyn"},
+		{"SUB-21c", "/set kk=if\n/def t = /%{kk-if} (0) /echo x\n/t", "! t: if: no such command or macro"},
+		{"SUB-22a", inject + "/def t = /eval /echo %v\n/t", "a\nINJECTED"},
+		{"SUB-22b", inject + "/def t = /eval /echo %%v\n/t", "a%;/echo INJECTED"},
+		{"SUB-22c", inject + "/def t = /eval -s0 /echo %%v\n/t", "%v"},
+		{"SUB-23a", "/set v=1) + (x := 9\n/def t = /test (%v)%;/echo x=%x\n/t", "x=9"},
+		{"SUB-23b", "/set v=1) + (x := 9\n/def t = /echo $[strcat(\"[\",{v},\"]\")]\n/t", "[1) + (x := 9]"},
+		{"SUB-24a", "/def t = /echo a%;/echo %{x%;/echo c\n/def u = /t%;/echo d\n/u",
+			"! t: unmatched { or illegal character '%'\nd"},
+		{"SUB-24b", "/def t = /echo a%;/echo $[1\n/t", "! t: unmatched $["},
+		{"SUB-24c", "/def t = /echo $(/echo a\n/t", "! t: unmatched ("},
+	})
+}

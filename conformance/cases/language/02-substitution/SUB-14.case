@@ -1,0 +1,23 @@
+=== SUB-14.command-substitution
+rules: SUB-14
+--- script
+/def t = /echo <$(/echo a%;/echo   b  c)>
+/def u = /echo <$(/echo a $(/echo b $[1+1]))>
+--- steps
+> /t
+> /u
+
+=== SUB-14.escaped-paren
+rules: SUB-14
+--- script
+/def t = /echo <$(/echo (x) \) )>
+--- steps
+> /t
+
+=== SUB-14.send-not-captured
+rules: SUB-14
+connect: yes
+--- script
+/def t = /echo <$(/send hi%;/echo yo)>
+--- steps
+> /t

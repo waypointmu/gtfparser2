@@ -1,0 +1,6 @@
+=== EXP-21.selector-operands
+rules: EXP-21
+--- script
+/def t = /test echo({1})%;/test echo(strcat({*},"|",{#},"|",{-1},"|",{9-dflt},"|",{L}))
+--- steps
+> /t a b c

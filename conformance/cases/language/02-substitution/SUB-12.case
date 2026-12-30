@@ -1,0 +1,6 @@
+=== SUB-12.status
+rules: SUB-12
+--- script
+/def t = /set a=1%;/echo [%?]%;/test 0%;/echo [%?]
+--- steps
+> /t

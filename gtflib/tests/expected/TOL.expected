@@ -1,0 +1,55 @@
+=== TOL-05.name
+show|% name: Assuming this is a TinyMUD-like server.
+send|@name me=Zed 
+status|1
+=== TOL-10.pfx
+show|1
+show|1
+show|1
+send|OUTPUTPREFIX P
+send|OUTPUTSUFFIX S
+send|OUTPUTPREFIX
+send|OUTPUTSUFFIX
+send|OUTPUTPREFIX P
+send|OUTPUTSUFFIX S
+send|look
+send|OUTPUTPREFIX
+send|OUTPUTSUFFIX
+send|OUTPUTPREFIX Q
+send|OUTPUTSUFFIX R
+send|two  words
+send|OUTPUTPREFIX
+send|OUTPUTSUFFIX
+status|1
+=== TOL-20.qdef
+send|:| /def mm = b
+send|say /def mm = b
+send|:| one
+send|:| two words
+send|say > one
+send|say > two words
+send|:|` /echo hi
+send|:| hi
+send|:|! echo x
+send|:| x
+send|pp /def mm = b
+status|1
+=== TOL-40.alias
+show|/alias hi /echo yo
+show|yo
+show|% DEF: Redefined macro ~alias_body_hi
+show|again x
+show|/alias ll /send A %1%;/send B %*
+show|/alias hi /echo again %1
+show|/alias hi /echo again %1
+show|% unalias: "hi": no such alias
+send|hix y
+send|A zz
+send|B zz q
+send|hi
+send|ll zz
+status|1
+=== TOL-43.alias-old
+show|Note: you have alias=old, so argument substitutions will follow the old style, where %1 is the alias name, %2 is the first argument, etc.
+send|hi there
+status|1

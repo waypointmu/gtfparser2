@@ -1,0 +1,10 @@
+=== LCTL-7.blank-line-after-if
+show|% t: Warning: "%;" following "/IF (...)" sends blank line to server, which is probably not what was intended.
+show|x
+send|
+status|1
+=== LCTL-7.blank-line-after-else
+show|% t: Warning: "%;" following "/ELSE" sends blank line to server, which is probably not what was intended.
+show|y
+send|
+status|1

@@ -1,0 +1,7 @@
+=== SUB-4.positionals
+rules: SUB-4
+--- script
+/def t = /echo [%*] [%#] [%1] [%2] [%3] [%0] [%-1] [%L] [%-L] [%L2]
+--- steps
+> /t   a   b  c  
+> /t

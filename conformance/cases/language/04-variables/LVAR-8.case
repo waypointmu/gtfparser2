@@ -1,0 +1,15 @@
+=== LVAR-8.let-gone-after-line
+rules: LVAR-8
+--- script
+/let tl=1
+/def t = /echo [%tl]
+--- steps
+> /t
+
+=== LVAR-8.typed-let
+rules: LVAR-8
+--- script
+/def t = /echo [%tl]
+--- steps
+> /let tl=1
+> /t

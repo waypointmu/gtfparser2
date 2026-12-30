@@ -1,0 +1,7 @@
+=== HK-1.args
+rules: HK-1
+--- script
+/def -h'BGTEXT w*' h = /echo [%*][%1][%2][%#]
+--- steps
+> /trigger -hBGTEXT w1 b
+> /trigger -hBGTEXT x1

@@ -1,0 +1,56 @@
+=== PAT-13.compile-error-0
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("(ab", "ab")))
+
+=== PAT-13.compile-error-1
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("ab)", "ab")))
+
+=== PAT-13.compile-error-2
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("[ab", "ab")))
+
+=== PAT-13.compile-error-3
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("*a", "ab")))
+
+=== PAT-13.compile-error-4
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("a{2,1}", "ab")))
+
+=== PAT-13.compile-error-5
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("(?<n>a)(?<n>b)", "ab")))
+
+=== PAT-13.compile-error-6
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("a\\", "ab")))
+
+=== PAT-13.compile-error-7
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("\\", "ab")))
+
+=== PAT-13.curly-warning
+rules: PAT-13
+--- script
+--- steps
+> /test echo(strcat("r ", regmatch("a{2}", "aa")))
+> /test echo(strcat("r ", regmatch("x{,3}", "x{,3}")))
+> /set warn_curly_re=off
+> /test echo(strcat("r ", regmatch("b{2}", "bb")))

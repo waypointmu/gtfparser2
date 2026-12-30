@@ -1,0 +1,8 @@
+=== LMAC-7.takes-over-builtin
+show|% <dir>/case.tf, line 1: DEF: "test" is a reserved word.
+show|[1]
+status|1
+=== LMAC-7.conflict-warning
+show|% DEF: warning: macro "version" conflicts with the builtin command.
+show|mine
+status|1

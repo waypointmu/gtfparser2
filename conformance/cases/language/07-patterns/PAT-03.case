@@ -1,0 +1,54 @@
+=== PAT-3.def-bad-regexp-paren
+rules: PAT-3
+--- script
+--- steps
+> /def -mregexp -t"(ab" bad = /echo no
+> /eval /echo st=%?
+> /list bad
+
+=== PAT-3.def-bad-regexp-class
+rules: PAT-3
+--- script
+--- steps
+> /def -mregexp -t"a[b" bad = /echo no
+> /eval /echo st=%?
+> /list bad
+
+=== PAT-3.def-bad-regexp-star
+rules: PAT-3
+--- script
+--- steps
+> /def -mregexp -t"*a" bad = /echo no
+> /eval /echo st=%?
+> /list bad
+
+=== PAT-3.def-bad-glob-set
+rules: PAT-3
+--- script
+--- steps
+> /def -mglob -t"[ab" bad = /echo no
+> /eval /echo st=%?
+> /list bad
+
+=== PAT-3.def-bad-glob-brace
+rules: PAT-3
+--- script
+--- steps
+> /def -mglob -t"x{a}" bad = /echo no
+> /eval /echo st=%?
+> /list bad
+
+=== PAT-3.bad-m-value
+rules: PAT-3
+--- script
+--- steps
+> /def -mbogus -t"a" bad = /echo no
+> /list bad
+
+=== PAT-3.bad-pattern-in-operator
+rules: PAT-3
+--- script
+--- steps
+> /test echo(strcat("=/ ", "abc" =/ "[ab"))
+> /test echo(strcat("!/ ", "abc" !/ "{ab"))
+> /test echo(strcat("re ", regmatch("(ab", "abc")))

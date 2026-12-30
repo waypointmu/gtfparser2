@@ -1,0 +1,4 @@
+=== LVAR-6.show
+show|% sn=abc
+show|% unsetname not set globally
+status|0

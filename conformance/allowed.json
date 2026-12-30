@@ -1,0 +1,104 @@
+[
+  {
+    "case": "PAT-9.non-ascii-case",
+    "engine": "*",
+    "reason": "Deliberate difference: glob matching ignores case in every alphabet; tf folds only ASCII outside sets.",
+    "shown": [
+      "ÄPFEL =/ äpfel => 1",
+      "äpfel =/ äpfel => 1",
+      "Äpfel =/ ä* => 1",
+      "É =/ [é] => 1",
+      "é =/ ? => 1",
+      "ABC =/ abc => 1"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "FN-ascii.basic",
+    "engine": "*",
+    "reason": "Deliberate difference: ascii() and char() work on Unicode characters; tf's work on bytes.",
+    "shown": [
+      "233 65 [0] 200 1 1"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "HK-13.max-hook",
+    "engine": "*",
+    "reason": "Once %hook has gone off, tf repeats the rate message for every later /trigger -h; here it is reported once (HK-13).",
+    "shown": [
+      "x",
+      "x",
+      "% TRIGGER: Hook rate exceeded %max_hook (5) in less than 10s.  Setting %hook off.",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "hook=off"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "HK-1.args",
+    "engine": "*",
+    "reason": "Expected result recorded with tf's library, whose own BGTEXT hook is counted; the bare engine, like bare tf, counts the hooks defined.",
+    "shown": [
+      "w1 b",
+      "[w1 b][w1][b][2]",
+      "x1"
+    ],
+    "sent": null,
+    "status": "0"
+  },
+  {
+    "case": "HK-3.selection",
+    "engine": "*",
+    "reason": "Expected result recorded with tf's library, whose own BGTEXT hook is counted; the bare engine, like bare tf, counts the hooks defined.",
+    "shown": [
+      "x",
+      "a",
+      "b"
+    ],
+    "sent": null,
+    "status": "2"
+  },
+  {
+    "case": "HK-4.by-hand-status",
+    "engine": "*",
+    "reason": "Expected result recorded with tf's library, whose own BGTEXT hook is counted; the bare engine, like bare tf, counts the hooks defined.",
+    "shown": [
+      "some words",
+      "a"
+    ],
+    "sent": null,
+    "status": "1"
+  },
+  {
+    "case": "FN-nlog.none",
+    "engine": "*",
+    "reason": "FN-nmail: with no mail seam nmail() gives 0 and says once that it is not supported; tf, which reads the mailboxes itself, says nothing.",
+    "shown": [
+      "% Mail checking is not supported on this platform.",
+      "0 0"
+    ],
+    "sent": null,
+    "status": "1"
+  }
+]

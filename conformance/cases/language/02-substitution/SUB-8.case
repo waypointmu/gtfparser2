@@ -1,0 +1,7 @@
+=== SUB-8.variables
+rules: SUB-8
+--- script
+/set v=val
+/def t = /echo %v %{v} %{v}x %vx.
+--- steps
+> /t

@@ -1,0 +1,20 @@
+=== PAT-6.word-boundary
+rules: PAT-6
+--- script
+/test echo(strcat("foo, x =/ {foo} * => ", "foo, x" =/ "{foo} *"))
+/test echo(strcat("foo x =/ {foo} * => ", "foo x" =/ "{foo} *"))
+/test echo(strcat("x foo y =/ *{foo}* => ", "x foo y" =/ "*{foo}*"))
+/test echo(strcat("xfoo y =/ *{foo}* => ", "xfoo y" =/ "*{foo}*"))
+/test echo(strcat("x fooy =/ *{foo}* => ", "x fooy" =/ "*{foo}*"))
+/test echo(strcat("foo =/ *{foo}* => ", "foo" =/ "*{foo}*"))
+--- steps
+
+=== PAT-6.boundary-after-any-char
+rules: PAT-6
+--- script
+/test echo(strcat("x.foo x?{foo} => ", "x.foo" =/ "x?{foo}"))
+/test echo(strcat("x foo x?{foo} => ", "x foo" =/ "x?{foo}"))
+/test echo(strcat("x<tab>foo x?{foo} => ", strcat("x", char(9), "foo") =/ "x?{foo}"))
+/test echo(strcat("x<tab>foo * {foo} => ", strcat("x", char(9), "foo") =/ "x {foo}"))
+/test echo(strcat("x<tab>foo *{foo} => ", strcat("x", char(9), "foo") =/ "*{foo}"))
+--- steps

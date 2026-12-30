@@ -1,0 +1,7 @@
+=== LCTL-6.list-condition
+rules: LCTL-6
+--- script
+/def t = /if /test %1%; /then /echo yes%; /else /echo no%; /endif
+--- steps
+> /t 1
+> /t 0

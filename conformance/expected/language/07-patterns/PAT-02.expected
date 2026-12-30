@@ -1,0 +1,61 @@
+=== PAT-2.case-lower-simple
+show|m hit [abc]
+status|0
+=== PAT-2.case-upper-simple
+show|m hit [Abc]
+status|0
+=== PAT-2.hi-there-simple
+show|m hit [Hi There]
+status|0
+=== PAT-2.case-lower-substr
+show|m hit [abc]
+show|m hit [xabcx]
+status|0
+=== PAT-2.case-upper-substr
+show|m hit [Abc]
+show|m hit [xAbcx]
+status|1
+=== PAT-2.hi-there-substr
+show|m hit [Hi There]
+show|m hit [say Hi There]
+status|1
+=== PAT-2.case-lower-glob
+show|m hit [abc]
+show|m hit [ABC]
+status|0
+=== PAT-2.case-upper-glob
+show|m hit [abc]
+show|m hit [Abc]
+show|m hit [ABC]
+status|0
+=== PAT-2.hi-there-glob
+show|m hit [Hi There]
+show|m hit [hi there]
+status|0
+=== PAT-2.case-lower-regexp
+show|m hit [abc]
+show|m hit [ABC]
+show|m hit [xabcx]
+show|m hit [xABCx]
+status|1
+=== PAT-2.case-upper-regexp
+show|m hit [Abc]
+show|m hit [xAbcx]
+status|1
+=== PAT-2.hi-there-regexp
+show|m hit [Hi There]
+show|m hit [hi there]
+status|0
+=== PAT-2.received-lines
+show|glob abc
+show|substr abc
+show|simple abc
+show|regexp abc
+show|abc
+show|glob ABC
+show|regexp ABC
+show|ABC
+show|substr xx abc yy
+show|regexp xx abc yy
+show|xx abc yy
+status|1

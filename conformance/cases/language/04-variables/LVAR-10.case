@@ -1,0 +1,11 @@
+=== LVAR-10.assign-nearest
+rules: LVAR-10
+--- script
+/def o3 = /let v=loc3%;/as%;/echo %v
+/def as = /test v := "assigned"
+/def mk = /test nv := 4
+--- steps
+> /o3
+> /eval /echo [%v]
+> /mk
+> /eval /echo [%nv]

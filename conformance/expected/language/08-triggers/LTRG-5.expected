@@ -1,0 +1,10 @@
+=== LTRG-5.expr
+show|hi
+show|ran
+show|hi
+status|1
+=== LTRG-5.expr-only
+show|hi one
+show|ran hi
+show|hi two
+status|1

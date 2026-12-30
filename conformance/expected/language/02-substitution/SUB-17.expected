@@ -1,0 +1,3 @@
+=== SUB-17.deferral
+show|%v %%v $[1] $$(x)
+status|1

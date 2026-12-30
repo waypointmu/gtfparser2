@@ -1,0 +1,9 @@
+=== HK-5.hook-off
+rules: HK-5
+--- script
+/def -hNOMACRO a = /echo hooked %*
+--- steps
+> /set hook=off
+> /nosuch
+> /set hook=on
+> /nosuch

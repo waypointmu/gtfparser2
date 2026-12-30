@@ -1,0 +1,5 @@
+=== LEX-10.blank-after-backslash
+show|% <dir>/case.tf, line 1: LOAD: Warning: whitespace following final '\'
+show|a \
+show|b
+status|1

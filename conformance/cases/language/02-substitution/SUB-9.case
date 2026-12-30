@@ -1,0 +1,7 @@
+=== SUB-9.defaults
+rules: SUB-9
+--- script
+/def t = /echo [%{*-none}] [%{1-a b}] [%{1-%{2-none}}] [%{nov-$[1+1]}]
+--- steps
+> /t
+> /t x y

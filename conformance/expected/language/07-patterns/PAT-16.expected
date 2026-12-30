@@ -1,0 +1,12 @@
+=== PAT-16.visible-in-caller
+show|[b]
+show|later [b]
+show|typed [b]
+status|1
+=== PAT-16.visible-in-caller-expression
+show|[b]
+show|u [b]
+status|1
+=== PAT-16.from-trigger
+show|[]
+status|1

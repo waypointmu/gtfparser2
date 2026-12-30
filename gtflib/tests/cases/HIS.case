@@ -1,0 +1,9 @@
+=== HIS-01.relog
+rules: HIS-01
+--- script
+/require relog.tf
+/addworld rw h 1
+/def cat = /let h=$[tfopen("f","r")]%; /test tfread(h, a)%; /echo - <%a>%; /test tfclose(h)
+/def t = /recordline -wrw abc%; /recordline -wrw def%; /relog f -wrw 1%; /echo %?%; /log off%; /cat
+--- steps
+> /t

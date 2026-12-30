@@ -1,0 +1,85 @@
+=== PAT-8.malformed-0
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "x{a}"))
+> /def -mglob -t"x{a}" g = /echo no
+> /list g
+
+=== PAT-8.malformed-1
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "{a}x"))
+> /def -mglob -t"{a}x" g = /echo no
+> /list g
+
+=== PAT-8.malformed-2
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "{a b}"))
+> /def -mglob -t"{a b}" g = /echo no
+> /list g
+
+=== PAT-8.malformed-3
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "[ab"))
+> /def -mglob -t"[ab" g = /echo no
+> /list g
+
+=== PAT-8.malformed-4
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "{ab"))
+> /def -mglob -t"{ab" g = /echo no
+> /list g
+
+=== PAT-8.malformed-5
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "{a{b}}"))
+> /def -mglob -t"{a{b}}" g = /echo no
+> /list g
+
+=== PAT-8.malformed-6
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "x{a b"))
+> /def -mglob -t"x{a b" g = /echo no
+> /list g
+
+=== PAT-8.malformed-7
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "[ab{c d}"))
+> /def -mglob -t"[ab{c d}" g = /echo no
+> /list g
+
+=== PAT-8.malformed-8
+rules: PAT-8
+--- script
+--- steps
+> /test echo(strcat("r ", "zz" =/ "{a}{b}"))
+> /def -mglob -t"{a}{b}" g = /echo no
+> /list g
+
+=== PAT-8.allowed-neighbours
+rules: PAT-8
+--- script
+/test echo(strcat("a =/ {a} => ", "a" =/ "{a}"))
+/test echo(strcat("x a =/ x {a} => ", "x a" =/ "x {a}"))
+/test echo(strcat("xxa =/ *{a} => ", "xxa" =/ "*{a}"))
+/test echo(strcat("x a =/ ??{a} => ", "x a" =/ "??{a}"))
+/test echo(strcat("a x =/ {a}* => ", "a x" =/ "{a}*"))
+/test echo(strcat("a x =/ {a}?? => ", "a x" =/ "{a}??"))
+/test echo(strcat("a  =/ {a}? => ", "a " =/ "{a}?"))
+/test echo(strcat("b a =/ [b] {a} => ", "b a" =/ "[b] {a}"))
+/test echo(strcat("a b =/ {a}[ ]b => ", "a b" =/ "{a}[ ]b"))
+--- steps

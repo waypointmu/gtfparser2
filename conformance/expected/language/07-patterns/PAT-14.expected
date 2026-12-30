@@ -1,0 +1,23 @@
+=== PAT-14.regmatch-captures
+show|2 [abbbc][bbb][][xx][yy]
+status|1
+=== PAT-14.expression-form
+show|42 r | z
+status|1
+=== PAT-14.unused-and-absent
+show|[b][][b][][]
+status|1
+=== PAT-14.trigger-captures
+show|42 x42 [][ rest] [x42 rest][x42]
+show|42 x42 [][ rest] [x42 rest][x42]
+show|x42 rest
+show|ax42
+status|1
+=== PAT-14.trigger-captures-middle
+show|[> ][Bob tells][Bob][ you hi]
+show|> Bob tells you hi
+status|1
+=== PAT-14.glob-trigger-has-no-captures
+show|[][]
+show|Bob tells you
+status|1

@@ -1,0 +1,8 @@
+=== LMAC-12.status
+show|[5]
+show|[7]
+status|1
+=== LMAC-12.empty-body
+show|[1]
+send|
+status|1

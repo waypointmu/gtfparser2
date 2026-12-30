@@ -1,0 +1,5 @@
+=== SUB-11.literal-percent
+show|100%
+show|a % b
+show|. (x)
+status|1

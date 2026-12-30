@@ -1,0 +1,8 @@
+=== PAT-7.one-word
+show|one =/ {*} => 1
+show|one two =/ {*} => 0
+show| =/ {*} => 1
+show|one,two =/ {*} => 1
+show|a one =/ a {*} => 1
+show|a one two =/ a {*} => 0
+status|1

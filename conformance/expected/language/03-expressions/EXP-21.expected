@@ -1,0 +1,4 @@
+=== EXP-21.selector-operands
+show|a
+show|a b c|3|b c|dflt|c
+status|1

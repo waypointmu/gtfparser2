@@ -1,0 +1,12 @@
+=== EXP-15.conditional
+rules: EXP-15
+--- script
+/test echo(strcat(7 ?: 3, " ", 0 ?: 3, " ", 1 ? "y" : "n", " ", 0 ? 1 : 0 ? 2 : 3))
+--- steps
+
+=== EXP-15.colon-reads-as-time
+rules: EXP-15
+--- script
+/def t = /test echo(1 ? 2:3)
+--- steps
+> /t

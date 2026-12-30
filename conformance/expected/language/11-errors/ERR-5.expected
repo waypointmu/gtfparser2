@@ -1,0 +1,30 @@
+=== ERR-5.operand-at-end
+show|% t: expression syntax error: expected operand, found end of body.
+status|0
+=== ERR-5.missing-paren
+show|% t: expression syntax error: expected ')' after '(...', found end of body.
+status|0
+=== ERR-5.missing-colon
+show|% expression syntax error: expected ':' after '?...', found end of body.
+status|0
+=== ERR-5.two-operands
+show|% t: expression syntax error: expected end of expression, found '2'.
+status|0
+=== ERR-5.power
+show|% t: expression syntax error: expected operand, found '*'.
+status|0
+=== ERR-5.modulo
+show|% t: expression syntax error: expected end of expression, found '%'.
+status|0
+=== ERR-5.illegal-object
+show|% t: illegal object of assignment
+status|
+=== ERR-5.unmatched-string
+show|% t: unmatched " in string literal
+status|0
+=== ERR-5.no-such-function
+show|% t: nofunc: no such function
+status|
+=== ERR-5.argument-count
+show|% t: strlen: found 2 arguments, expected 1
+status|1

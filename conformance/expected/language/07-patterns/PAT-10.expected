@@ -1,0 +1,14 @@
+=== PAT-10.perl-features
+show|a.*?b aXbYb => 1 [aXb][][]
+show|x(?=y) xy => 1 [x][][]
+show|x(?=y) xz => 0
+show|(a)(bs)1 aa => 2 [aa][a][]
+show|[[:digit:]]+ ab123c => 1 [123][][]
+show|(bs)bfoo(bs)b a foo b => 1 [foo][][]
+show|(bs)bfoo(bs)b afoob => 0
+show|% regmatch: Warning: regexp contains '{', which has a new meaning in version 5.0.  (This warning can be disabled with '/set warn_curly_re=off'.)
+show|(bs)d{2,} a1b22 => 1 [22][][]
+show|(?<key>(bs)w+)=(?<val>(bs)w+)  k=v  => 3 [k=v][k][v]
+show|^.(dollar) é => 1 [é][][]
+show|(?:ab)+(c) ababc => 2 [ababc][c][]
+status|1

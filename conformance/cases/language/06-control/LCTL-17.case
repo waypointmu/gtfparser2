@@ -1,0 +1,7 @@
+=== LCTL-17.return-in-capture
+rules: LCTL-17
+--- script
+/def t = /echo a%;/echo [$(/return 1)]%;/echo b
+/def u = /t%;/echo d
+--- steps
+> /u

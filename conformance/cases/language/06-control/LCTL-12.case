@@ -1,0 +1,8 @@
+=== LCTL-12.break-levels
+rules: LCTL-12
+--- script
+/def t = /let one=1%;/while (one) /while (one) /break 2%; /done%; /echo no%; /done%; /echo out2
+/def u = /let i=0%;/let one=1%;/while (i<2) /test ++i%; /while (one) /break%; /done%; /echo p%i%; /done
+--- steps
+> /t
+> /u

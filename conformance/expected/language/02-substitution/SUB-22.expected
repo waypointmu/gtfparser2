@@ -1,0 +1,6 @@
+=== SUB-22.eval-creates-statements
+show|a
+show|INJECTED
+show|a%;/echo INJECTED
+show|%v
+status|1

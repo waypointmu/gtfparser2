@@ -1,0 +1,8 @@
+=== PAT-9.non-ascii-case
+show|ÄPFEL =/ äpfel => 0
+show|äpfel =/ äpfel => 1
+show|Äpfel =/ ä* => 0
+show|É =/ [é] => 1
+show|é =/ ? => 1
+show|ABC =/ abc => 1
+status|1

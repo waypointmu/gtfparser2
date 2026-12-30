@@ -1,0 +1,38 @@
+# /!name on a built-in runs it and negates its status.
+
+=== LMAC-15.negated-builtin
+rules: LMAC-15
+--- script
+/def t = /!test 1%; /test echo(strcat("a=", {?}))%; /!test 0%; /test echo(strcat("b=", {?}))
+/def u = /if /!test 0%; /then /test echo("yes")%; /else /test echo("no")%; /endif
+/def v = /if /!purge -msimple nosuchmacro%; /then /test echo("none")%; /endif
+/def w = /test echo(strcat("v=", $(/!test 1)))
+--- steps
+> /t
+> /u
+> /v
+> /!test 0
+> /test echo(strcat("typed=", {?}))
+
+=== LMAC-15.negated-commands
+rules: LMAC-15
+--- script
+/def a = /!set zz=1%; /test echo(strcat("set=", {?}))
+/def b = /!let q=1%; /test echo(strcat("let=", {?}))
+/def c = /!unset zz%; /test echo(strcat("unset=", {?}))
+/def d = /!eval /test 1%; /test echo(strcat("eval=", {?}))
+/def e = /!def zz = 1%; /test echo(strcat("def=", {?} > 0))
+/def f = /!undef zz%; /test echo(strcat("undef=", {?}))
+/def g = /!purge -msimple nosuch%; /test echo(strcat("purge=", {?}))
+/def h = /!load%; /test echo(strcat("load=", {?}))
+/def i = /if /!purge -msimple nosuch%; /then /test echo("yes")%; /else /test echo("no")%; /endif
+--- steps
+> /a
+> /b
+> /c
+> /d
+> /e
+> /f
+> /g
+> /h
+> /i

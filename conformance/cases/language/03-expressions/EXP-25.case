@@ -1,0 +1,10 @@
+=== EXP-25.function-value
+rules: EXP-25
+--- script
+/def add = /result {1}+{2}
+/def stat = /test 1+1
+/def none = /set z=1
+/def shown = /echo inside%;/return 4
+/def t = /test echo(add(2,3))%;/test echo(whatis(add(2,3)))%;/test echo(stat())%;/test echo(strcat("[",none(),"]"))%;/test echo(shown()+1)
+--- steps
+> /t

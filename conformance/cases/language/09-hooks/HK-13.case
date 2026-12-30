@@ -1,0 +1,9 @@
+=== HK-13.max-hook
+rules: HK-13
+--- script
+/set max_hook=5
+/def -hBGTEXT a = /test 1
+/def many = /let i=0%;/while (i<20) /trigger -hBGTEXT x%;/test ++i%;/done
+--- steps
+> /many
+> /eval /echo hook=%hook

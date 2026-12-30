@@ -1,0 +1,15 @@
+=== EXP-23.builtin-function-wins
+rules: EXP-23
+--- script
+/def strlen = /result 99
+/def t = /test echo(strlen("ab"))%;/strlen
+--- steps
+> /t
+
+=== EXP-23.macro-as-function
+rules: EXP-23
+--- script
+/def MyFn = /result {1}*2
+/def t = /test echo(myfn(4))%;/test echo(MYFN(5))
+--- steps
+> /t

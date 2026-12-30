@@ -1,0 +1,76 @@
+=== WORLD-13.unworld
+show|r=1
+show|% UNWORLD: No world nosuch
+show|r=0
+status|0
+=== WORLD-14.rename
+show|% World renamed.
+show|r=1
+show|bb
+show|w
+show|% RENAMEWORLD: no such world
+show|r=0
+status|1
+=== CONN-04.dc
+show|% DC: Not connected to nosuch
+show|r=0
+show|% DC: no current socket
+show|r=0
+show|% LISTSOCKETS: Not connected to any sockets.
+show|r=0
+show|% No open streams.
+show|r=0
+show|HANDLE MODE FLUSH NAME
+show|     1   q        
+status|1
+=== CONN-05.fg
+show|% FG: no socket named 'nosuch'
+show|r=0
+show|% CONNECT: nosuch: no such world
+show|r=0
+status|1
+=== WORLD-15.listworlds
+show|aa
+show|bb
+show|cc
+show|w
+show|/test addworld("aa", "", "h1", "23", "ch", "pw", "f.tf")
+show|/test addworld("bb", "tiny", "h2", "24")
+show|/test addworld("cc", "", "h0", "22", "", "", "", "x")
+show|/test addworld("w", "", "127.0.0.1", "<port>")
+show|aa
+show|cc
+show|aa
+show|bb
+show|w
+show|w
+show|cc
+show|aa
+show|bb
+show|w
+show|bb
+show|aa
+show|cc
+show|bb
+show|r=0
+show|% LISTWORLDS -S: invalid sort criterion
+status|0
+=== WORLD-16.saveworld
+show|% Writing world definitions to out.w
+show|r=4
+show|/test addworld("default", "", "", "", "u", "p")
+show|/test addworld("w", "", "127.0.0.1", "<port>")
+show|/test addworld("bb", "tiny", "h2", "24", "", "", "", "x")
+show|/test addworld("aa", "", "h1", "23", "ch", "p\"w", "f.tf")
+status|1
+=== FN-world_info.fields
+show|aa|tiny|ch|pw|h1|23|f.tf||0|
+show|% world_info: illegal field name 'bogus'
+show|[][][]
+status|1
+=== WORLD-12.addworld-fn
+show|% addworld: illegal world name: a b
+show|% addworld: world x: host and port must be both blank or both non-blank.
+show|% addworld: Redefined world y
+show|0 0 1 1 h tiny
+status|1

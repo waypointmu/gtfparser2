@@ -1,0 +1,4 @@
+=== EXP-6.string-to-number
+show|1 12 5400.0 0
+show|11 1000. 0 0.5
+status|1
