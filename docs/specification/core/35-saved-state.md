@@ -20,3 +20,8 @@ state: the application calls `Connected` again.
   running session from one, the application starts the new engine as at any start, keeps its
   connections and calls `Connected` for each (which raises `CONNECT` again). What the old engine held
   only in memory has to be written out by it first, with `/save` and `/saveworld`.
+- **SEAM-STATE-17** A saved timer or quote that the start files have already started again (same
+  command, interval, world, kind, lane and jail) is not started twice: the one there takes the saved
+  time to its next run, runs left and remaining lines. They are paired one for one, so identical ones
+  beyond what the start files make are added. One stopped by hand before the restart, but made by a
+  start file, is running again.

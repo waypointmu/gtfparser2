@@ -308,12 +308,19 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 	}
 
 	now := in.Now()
+	// What the start files have started again (SEAM-STATE-17).
+	started := slices.Clone(in.procs)
 	for _, p := range s.Procs {
 		who := enterIn(p.Lane, p.Jail, p.Origins)
-		// One the start files have started in the jail again is not doubled.
-		if who == nil || changed(p.Jail) || p.Jail != 0 && slices.ContainsFunc(in.procs, func(o *Process) bool {
-			return o.who.Jail() == who.Jail() && o.Command == p.Command && o.Interval == p.Interval && o.World == p.World && o.Quote == p.Quote
-		}) {
+		if who == nil || changed(p.Jail) {
+			continue
+		}
+		if i := slices.IndexFunc(started, func(o *Process) bool { return in.sameProcess(o, &p, who.Jail()) }); i >= 0 {
+			// The one there carries on from where the saved one was.
+			o := started[i]
+			started = slices.Delete(started, i, i+1)
+			o.Next, o.Left, o.lines = now.Add(p.Wait), p.Left, lineQueue{lines: p.Lines}
+			o.who = perm.Call(who, o.who).Stored() // no more than either had
 			continue
 		}
 		site := in.hostSite()
@@ -333,6 +340,19 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 	// Last, so that it does not refuse what is being put back.
 	in.Policy.Narrow(s.Policy)
 	return s.Worlds, nil
+}
+
+// sameProcess reports that o, running already, is the timer or quote that p was
+// saved from, however far each has got.
+func (in *Interp) sameProcess(o *Process, p *savedProc, jail *perm.Jail) bool {
+	if o.dead || o.event != nil || o.who.Jail() != jail || o.Quote != p.Quote || o.Command != p.Command ||
+		o.Interval != p.Interval || o.World != p.World || o.OnPrompt != p.OnPrompt || o.prefix != p.Prefix || o.disp != p.Disp {
+		return false
+	}
+	if jail == nil {
+		return in.savedLane(o.who) == p.Lane
+	}
+	return (o.who.Rank() >= perm.RankUser) == (p.Lane == perm.User)
 }
 
 // restoreSession puts back the status rows, the /lcd directory and the logs
