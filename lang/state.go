@@ -81,6 +81,7 @@ type savedMacro struct {
 	Origins []string    `json:"origins,omitempty"`
 	Jail    int         `json:"jail,omitempty"`
 	Shared  bool        `json:"shared,omitempty"` // /export in a jail
+	Yields  bool        `json:"yields,omitempty"` // /~yield_to_host
 }
 
 type savedOpts struct {
@@ -157,7 +158,7 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 		if lane == "" {
 			continue
 		}
-		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane, Origins: m.Principal.Origins(), Jail: jail, Shared: m.shared}
+		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane, Origins: m.Principal.Origins(), Jail: jail, Shared: m.shared, Yields: m.yields}
 		for _, o := range m.Options {
 			// "the current world" is the one it was then.
 			if o.Letter == 'w' && (o.Arg == "" || o.Arg == "+") {
@@ -274,7 +275,7 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 		have[key(m.Principal.Jail(), m.Name, m.Body, m.Options)] = true
 	}
 	for _, sm := range s.Macros {
-		m := &Macro{Name: sm.Name, Body: sm.Body, lib: sm.Lib, smap: in.typed(), Site: in.hostSite()}
+		m := &Macro{Name: sm.Name, Body: sm.Body, lib: sm.Lib, smap: in.typed(), Site: in.hostSite(), yields: sm.Yields}
 		for _, o := range sm.Options {
 			if o.L != "" {
 				m.Options = append(m.Options, DefOption{o.L[0], o.A})
