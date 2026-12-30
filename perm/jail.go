@@ -7,13 +7,15 @@ import (
 
 // Jail confines code to one world and its grants (JAIL-01).
 type Jail struct {
-	World   string
-	grants  []capability
-	exposed map[string]bool
-	parent  *Jail
-	unit    *Unit
-	dead    bool
-	stopped bool // over its limits (JAIL-13)
+	World    string
+	who      *Principal   // the authority its file ran with
+	extended []capability // granted later (Extend)
+	grants   []capability
+	exposed  map[string]bool
+	parent   *Jail
+	unit     *Unit
+	dead     bool
+	stopped  bool // over its limits (JAIL-13)
 }
 
 // JailSpec is /load -jail [-world] [-grant] [-expose].
@@ -68,6 +70,7 @@ func (pol *Policy) NewJail(loader, code *Principal, s JailSpec) (*Principal, *Ja
 	q.restricted, q.declares, q.typed, q.caller = true, false, nil, ""
 	q.path, q.origin = code.path, code.origin
 	q.parties = joinParties(loader.parties, code.parties)
+	j.who = q.Stored()
 	return &q, j, nil
 }
 

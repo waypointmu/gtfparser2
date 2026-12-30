@@ -6,7 +6,7 @@ IDs `SEAM-STATE-*`.
 (magic `gtfparser2-state`, format 1; SEAM-STATE-10 to -13). Another format is refused with
 `ErrStateIncompatible`. A suspended or running script gives `ErrStateBusy`. Saved: global variables
 (containers come back as lists, maps or sets), definitions of user rank and below, histories,
-processes, and the worlds when the engine keeps them. It holds world passwords. Connections are not
+processes, jails with what they made (JAIL-16, JAIL-17), and the worlds when the engine keeps them. It holds world passwords. Connections are not
 state: the application calls `Connected` again.
 
 - **SEAM-STATE-14** Also saved: open log files the engine writes itself (a host's own logger keeps its

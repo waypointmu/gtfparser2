@@ -6,8 +6,8 @@ package lang
 // Saved: global variables, the definitions of user rank and below, histories,
 // processes, the world definitions it is given, what narrows the policy (restriction
 // levels, denials, protections, locks), open log files, the status rows and the
-// /lcd directory. Not saved: System and Admin
-// definitions and those of jails and packages (the boot loads them again),
+// /lcd directory, and jails with what they made. Not saved: System and Admin
+// definitions and those of packages (the boot loads them again),
 // compiled code, breakpoints, traces, suspended runs, open files and world
 // variables, which last as long as a session. The text holds world passwords:
 // an application keeps it as privately as its world file.
@@ -55,6 +55,7 @@ type savedState struct {
 	Logs   []savedLog      `json:"logs,omitempty"`
 	Status [][]StatusField `json:"status,omitempty"`
 	Dir    string          `json:"dir,omitempty"` // /lcd
+	Jails  []savedJail     `json:"jails,omitempty"`
 }
 
 type savedLog struct {
@@ -68,6 +69,7 @@ type savedVar struct {
 	Value  string `json:"value"`
 	Export bool   `json:"export,omitempty"`
 	Lane   string `json:"lane"`
+	Jail   int    `json:"jail,omitempty"` // 1-based, among the saved jails
 }
 
 type savedMacro struct {
@@ -77,6 +79,8 @@ type savedMacro struct {
 	Lib     string      `json:"lib,omitempty"`
 	Lane    string      `json:"lane"`
 	Origins []string    `json:"origins,omitempty"`
+	Jail    int         `json:"jail,omitempty"`
+	Shared  bool        `json:"shared,omitempty"` // /export in a jail
 }
 
 type savedOpts struct {
@@ -106,6 +110,7 @@ type savedProc struct {
 	Lane     string        `json:"lane"`
 	Lib      string        `json:"lib,omitempty"`
 	Origins  []string      `json:"origins,omitempty"`
+	Jail     int           `json:"jail,omitempty"`
 }
 
 // savedLane is the lane an entry of who's is restored in; "" if it is not saved.
@@ -131,26 +136,28 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 		return ErrStateBusy
 	}
 	s := savedState{Magic: stateMagic, Format: StateFormat, Front: in.front, IDs: in.worldIDs, Worlds: worlds}
+	jails, number := in.saveJails()
+	s.Jails = jails
 	for _, name := range slices.Sorted(maps.Keys(in.vars)) {
 		c := in.vars[name]
 		if !c.isSet || c.hostOnly || c.hidden != 0 || c.set == in.reg.builtin || c.special != nil && c.global.String() == c.special.Default && !c.export {
 			continue
 		}
-		lane := perm.User
+		lane, jail := perm.User, 0
 		if c.owner != nil {
-			lane = in.savedLane(c.owner)
+			jail, lane = in.savedIn(c.owner, number)
 		}
 		if lane != "" {
 			c.global.share()
-			s.Vars = append(s.Vars, savedVar{name, c.global.kind, c.global.String(), c.export, lane})
+			s.Vars = append(s.Vars, savedVar{name, c.global.kind, c.global.String(), c.export, lane, jail})
 		}
 	}
 	for _, m := range in.Macros() {
-		lane := in.savedLane(m.Principal)
+		jail, lane := in.savedIn(m.Principal, number)
 		if lane == "" {
 			continue
 		}
-		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane, Origins: m.Principal.Origins()}
+		sm := savedMacro{Name: m.Name, Body: m.Body, Lib: m.lib, Lane: lane, Origins: m.Principal.Origins(), Jail: jail, Shared: m.shared}
 		for _, o := range m.Options {
 			// "the current world" is the one it was then.
 			if o.Letter == 'w' && (o.Arg == "" || o.Arg == "+") {
@@ -179,13 +186,19 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 		s.History.Worlds[k] = lines(b)
 	}
 	now := in.Now()
-	for _, p := range in.procs {
-		lane := in.savedLane(p.who)
+	procs := slices.Clone(in.procs)
+	for _, j := range in.jails {
+		if u := in.jailUses[j]; u != nil {
+			procs = append(procs, u.held...) // of a disabled jail
+		}
+	}
+	for _, p := range procs {
+		jail, lane := in.savedIn(p.who, number)
 		if lane == "" || p.dead || p.event != nil {
 			continue
 		}
 		s.Procs = append(s.Procs, savedProc{p.Quote, p.World, p.Interval, max(p.Next.Sub(now), 0), p.Left, p.Command,
-			p.OnPrompt, p.lines.lines, p.prefix, p.disp, lane, p.lib, p.who.Origins()})
+			p.OnPrompt, p.lines.lines, p.prefix, p.disp, lane, p.lib, p.who.Origins(), jail})
 	}
 	s.Policy = in.Policy.Narrowing()
 	for _, f := range in.logs {
@@ -232,19 +245,33 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 	in.restoring = true
 	defer func() { in.restoring = false }()
 	in.worldIDs = in.worldIDs || s.IDs
-	in.restoreVars(s.Vars, enter)
+	jails := in.restoreJails(s.Jails)
+	// enterIn is the authority of a saved entry; nil for one of a jail that
+	// is not there.
+	enterIn := func(lane string, jail int, origins []string) *perm.Principal {
+		who := enter(lane)
+		if jail != 0 {
+			if jail < 0 || jail > len(jails) || jails[jail-1].j == nil {
+				return nil
+			}
+			who = perm.Call(who, jails[jail-1].j.Principal()).Stored()
+		}
+		return in.Policy.WithOrigins(who, origins)
+	}
+	in.restoreVars(s.Vars, enterIn)
+	changed := func(jail int) bool { return jail > 0 && jail <= len(jails) && jails[jail-1].changed }
 
 	have := map[string]bool{}
-	key := func(name, body string, options []DefOption) string {
+	key := func(j *perm.Jail, name, body string, options []DefOption) string {
 		var b strings.Builder
-		fmt.Fprintf(&b, "%q %q", name, body)
+		fmt.Fprintf(&b, "%p %q %q", j, name, body)
 		for _, o := range options {
 			fmt.Fprintf(&b, " %c%q", o.Letter, o.Arg)
 		}
 		return b.String()
 	}
 	for _, m := range in.Macros() {
-		have[key(m.Name, m.Body, m.Options)] = true
+		have[key(m.Principal.Jail(), m.Name, m.Body, m.Options)] = true
 	}
 	for _, sm := range s.Macros {
 		m := &Macro{Name: sm.Name, Body: sm.Body, lib: sm.Lib, smap: in.typed(), Site: in.hostSite()}
@@ -253,10 +280,14 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 				m.Options = append(m.Options, DefOption{o.L[0], o.A})
 			}
 		}
-		if have[key(m.Name, m.Body, m.Options)] {
+		who := enterIn(sm.Lane, sm.Jail, sm.Origins)
+		if who == nil || changed(sm.Jail) || have[key(who.Jail(), m.Name, m.Body, m.Options)] {
 			continue
 		}
-		who := in.Policy.WithOrigins(enter(sm.Lane), sm.Origins)
+		m.shared = sm.Shared && who.Jail() != nil
+		if sm.Jail != 0 {
+			m.Site = jails[sm.Jail-1].site
+		}
 		in.entry(who, func() { in.define(m, who) })
 	}
 
@@ -278,14 +309,26 @@ func (in *Interp) LoadState(r io.Reader) ([]WorldDef, error) {
 
 	now := in.Now()
 	for _, p := range s.Procs {
+		who := enterIn(p.Lane, p.Jail, p.Origins)
+		// One the start files have started in the jail again is not doubled.
+		if who == nil || changed(p.Jail) || p.Jail != 0 && slices.ContainsFunc(in.procs, func(o *Process) bool {
+			return o.who.Jail() == who.Jail() && o.Command == p.Command && o.Interval == p.Interval && o.World == p.World && o.Quote == p.Quote
+		}) {
+			continue
+		}
+		site := in.hostSite()
+		if p.Jail != 0 {
+			site = jails[p.Jail-1].site
+		}
 		in.lastPID++
 		in.procs = append(in.procs, &Process{PID: in.lastPID, Quote: p.Quote, World: p.World, Interval: p.Interval,
 			Next: now.Add(p.Wait), Left: p.Left, Command: p.Command, OnPrompt: p.OnPrompt, lines: lineQueue{lines: p.Lines},
-			prefix: p.Prefix, disp: p.Disp, lib: p.Lib, who: in.Policy.WithOrigins(enter(p.Lane), p.Origins).Stored(), Site: in.hostSite()})
+			prefix: p.Prefix, disp: p.Disp, lib: p.Lib, who: who.Stored(), Site: site})
 	}
 	if s.Front != "" {
 		in.SetFront(s.Front)
 	}
+	in.holdJails(s.Jails, jails)
 	in.restoreSession(&s, enter(perm.User))
 	// Last, so that it does not refuse what is being put back.
 	in.Policy.Narrow(s.Policy)
@@ -326,7 +369,7 @@ func (in *Interp) restoreSession(s *savedState, who *perm.Principal) {
 
 // restoreVars sets the saved globals. A container comes back as a list or a
 // map, or as a set if it was one.
-func (in *Interp) restoreVars(vars []savedVar, enter func(string) *perm.Principal) {
+func (in *Interp) restoreVars(vars []savedVar, enter func(string, int, []string) *perm.Principal) {
 	for _, sv := range vars {
 		if !validName(sv.Name) {
 			continue
@@ -359,11 +402,15 @@ func (in *Interp) restoreVars(vars []savedVar, enter func(string) *perm.Principa
 		if c.hostOnly {
 			continue
 		}
+		who := enter(sv.Lane, sv.Jail, nil)
+		// A jail's variable never takes the place of one that is not its own.
+		if who == nil || sv.Jail != 0 && c.isSet && (c.owner == nil || c.owner.Jail() != who.Jail()) {
+			continue
+		}
 		if c.global.String() == sv.Value && c.isSet {
 			c.export = c.export || sv.Export
 			continue
 		}
-		who := enter(sv.Lane)
 		if err := in.setGlobal(who, c, v, in.hostSite()); err != nil {
 			in.report("", "%s", err)
 		}

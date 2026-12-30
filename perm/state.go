@@ -17,6 +17,7 @@ type Narrowing struct {
 	Locked      map[string]SavedLockRule `json:"locked,omitempty"`
 	Libs        map[string]int           `json:"libs,omitempty"`
 	Sealed      bool                     `json:"sealed,omitempty"`
+	Revoked     []string                 `json:"revoked,omitempty"` // refusals in the engine's own permission store
 }
 
 // SavedRule is one /deny: of a capability, or with -c of a command.
@@ -72,6 +73,15 @@ func (pol *Policy) Narrowing() *Narrowing {
 	}
 	for lib, rank := range pol.libs {
 		n.Libs[lib] = rank
+	}
+	// A host's own Gate keeps its answers itself.
+	if store, ok := pol.Gate.(*Store); ok {
+		for k, d := range store.m {
+			if d == Deny {
+				n.Revoked = append(n.Revoked, k)
+			}
+		}
+		slices.Sort(n.Revoked)
 	}
 	return n
 }
@@ -136,6 +146,19 @@ func (pol *Policy) Narrow(n *Narrowing) {
 			pol.libs = map[string]int{}
 		}
 		pol.libs[lib] = max(pol.libs[lib], min(rank, RankAdmin))
+	}
+	if len(n.Revoked) > 0 {
+		if pol.Gate == nil {
+			pol.Gate = &Store{}
+		}
+		if store, ok := pol.Gate.(*Store); ok {
+			if store.m == nil {
+				store.m = map[string]Decision{}
+			}
+			for _, k := range n.Revoked {
+				store.m[k] = Deny
+			}
+		}
 	}
 	pol.sealed = pol.sealed || n.Sealed
 	pol.gen++

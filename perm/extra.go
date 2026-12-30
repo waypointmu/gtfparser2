@@ -147,5 +147,6 @@ func (pol *Policy) Extend(j *Jail, k GrantKey, capName string) {
 	}
 	if j.unit != nil && j.unit.Origin == k.Origin && j.unit.Hash == k.Hash && j.unit.World == k.World {
 		j.grants = append(j.grants, c)
+		j.extended = append(j.extended, c)
 	}
 }
