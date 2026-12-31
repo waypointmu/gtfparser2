@@ -166,6 +166,22 @@ func parseStyleArg(v Value) (MatchStyle, error) {
 	return MatchGlob, nil
 }
 
+// patternOf makes the element of one pattern.
+func (in *Interp) patternOf(id string, style MatchStyle, src string) (entry, error) {
+	m, err := in.matcher(style, src)
+	if err != nil {
+		return entry{}, err
+	}
+	p := &patEntry{style: style, m: m}
+	if r, ok := m.(interface{ Required() (match.Literal, bool) }); ok {
+		p.lit, _ = r.Required()
+	}
+	e := entryOf("", Str(src))
+	e.Key, e.X = id, p
+	e.Size += int32(textSize(id) + 10)
+	return e, nil
+}
+
 func (in *Interp) registerPatsets() {
 	in.dataFn("patset_new", 0, 1, func(c *Call, a []Value) (Value, error) {
 		m := &patMeta{MatchGlob}
@@ -187,19 +203,12 @@ func (in *Interp) registerPatsets() {
 				return Value{}, err
 			}
 		}
-		id, src := a[1].String(), a[2].String()
-		m, err := c.In.matcher(style, src)
+		id := a[1].String()
+		e, err := c.In.patternOf(id, style, a[2].String())
 		if err != nil {
 			c.In.report("", "%s", err) // warns as =/ does
 			return Int(0), nil
 		}
-		p := &patEntry{style: style, m: m}
-		if r, ok := m.(interface{ Required() (match.Literal, bool) }); ok {
-			p.lit, _ = r.Required()
-		}
-		e := entryOf("", Str(src))
-		e.Key, e.X = id, p
-		e.Size += int32(textSize(id) + 10)
 		n, bytes := s.Len()+1, s.Bytes+int(e.Size)
 		if old := s.Get(id); old != nil {
 			n, bytes = n-1, bytes-int(old.Size)

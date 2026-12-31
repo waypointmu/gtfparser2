@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"io"
 	"maps"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -64,12 +65,13 @@ type savedLog struct {
 }
 
 type savedVar struct {
-	Name   string `json:"name"`
-	Kind   Kind   `json:"kind,omitempty"`
-	Value  string `json:"value"`
-	Export bool   `json:"export,omitempty"`
-	Lane   string `json:"lane"`
-	Jail   int    `json:"jail,omitempty"` // 1-based, among the saved jails
+	Name   string      `json:"name"`
+	Kind   Kind        `json:"kind,omitempty"`
+	Value  string      `json:"value"`
+	Export bool        `json:"export,omitempty"`
+	Lane   string      `json:"lane"`
+	Jail   int         `json:"jail,omitempty"`  // 1-based, among the saved jails
+	Shape  *savedShape `json:"shape,omitempty"` // what Value's JSON leaves out
 }
 
 type savedMacro struct {
@@ -150,7 +152,7 @@ func (in *Interp) SaveState(w io.Writer, worlds []WorldDef) error {
 		}
 		if lane != "" {
 			c.global.share()
-			s.Vars = append(s.Vars, savedVar{name, c.global.kind, c.global.String(), c.export, lane, jail})
+			s.Vars = append(s.Vars, savedVar{name, c.global.kind, c.global.String(), c.export, lane, jail, shapeOf(c.global)})
 		}
 	}
 	for _, m := range in.Macros() {
@@ -388,8 +390,8 @@ func (in *Interp) restoreSession(s *savedState, who *perm.Principal) {
 	}
 }
 
-// restoreVars sets the saved globals. A container comes back as a list or a
-// map, or as a set if it was one.
+// restoreVars sets the saved globals. A container comes back as the kind it
+// was, with its settings, and so do those inside it.
 func (in *Interp) restoreVars(vars []savedVar, enter func(string, int, []string) *perm.Principal) {
 	for _, sv := range vars {
 		if !validName(sv.Name) {
@@ -403,18 +405,9 @@ func (in *Interp) restoreVars(vars []savedVar, enter func(string, int, []string)
 				v.s = sv.Value
 			}
 		case sv.Kind > kRef:
-			d, err := in.decodeJSON(sv.Value)
-			if sv.Kind.String() == "set" {
-				var texts []string
-				if err = json.Unmarshal([]byte(sv.Value), &texts); err == nil {
-					var items []Value
-					for _, t := range texts {
-						items = append(items, Str(t))
-					}
-					d, err = in.newSet(items)
-				}
-			}
+			d, err := in.restoreContainer(&sv)
 			if err != nil {
+				in.warn("% variable " + sv.Name + " not restored: " + err.Error())
 				continue
 			}
 			v = d
@@ -428,7 +421,9 @@ func (in *Interp) restoreVars(vars []savedVar, enter func(string, int, []string)
 		if who == nil || sv.Jail != 0 && c.isSet && (c.owner == nil || c.owner.Jail() != who.Jail()) {
 			continue
 		}
-		if c.global.String() == sv.Value && c.isSet {
+		// The same text may be of another kind of container.
+		if c.isSet && c.global.String() == sv.Value &&
+			(!v.isData() || c.global.kind == v.kind && reflect.DeepEqual(shapeOf(c.global), shapeOf(v))) {
 			c.export = c.export || sv.Export
 			continue
 		}

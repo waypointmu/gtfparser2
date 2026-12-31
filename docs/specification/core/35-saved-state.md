@@ -5,7 +5,7 @@ IDs `SEAM-STATE-*`.
 `SaveState(w)` and `LoadState(r)` on the engine write and read this engine's own format
 (magic `gtfparser2-state`, format 1; SEAM-STATE-10 to -13). Another format is refused with
 `ErrStateIncompatible`. A suspended or running script gives `ErrStateBusy`. Saved: global variables
-(containers come back as lists, maps or sets), definitions of user rank and below, histories,
+(SEAM-STATE-18), definitions of user rank and below, histories,
 processes, jails with what they made (JAIL-16, JAIL-17), and the worlds when the engine keeps them. It holds world passwords. Connections are not
 state: the application calls `Connected` again.
 
@@ -25,3 +25,9 @@ state: the application calls `Connected` again.
   time to its next run, runs left and remaining lines. They are paired one for one, so identical ones
   beyond what the start files make are added. One stopped by hand before the restart, but made by a
   start file, is running again.
+- **SEAM-STATE-18** A container comes back as the kind it was, inside another one too: list, map, set,
+  queue, ring with its limit, table with its key and indexes, pattern set with its default style and
+  each pattern's own. A variable's saved text is its JSON (DATA-60); what that leaves out is written
+  beside it, so the format number is unchanged. State written without it still loads: sets, queues and
+  pattern sets (default style `glob`) by the outer kind, a ring as a queue with no limit, a table as
+  the list of its records. A variable that cannot be rebuilt is left out with a warning.

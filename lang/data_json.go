@@ -16,6 +16,10 @@ type jsonReader struct {
 	d     *json.Decoder
 	count int
 	depth int
+	// stored reads what appendJSON wrote of a value this engine held. The
+	// limits are then left to the containers being built: the text of one is
+	// not measured as it is.
+	stored bool
 }
 
 func (r *jsonReader) value(t json.Token) (Value, error) {
@@ -50,7 +54,8 @@ func (r *jsonReader) number(s string) (Value, error) {
 }
 
 func (r *jsonReader) container(object bool) (Value, error) {
-	if r.depth++; r.depth > r.in.limits().Depth {
+	// A pattern is written as an array of its own.
+	if r.depth++; r.depth > r.in.limits().Depth && !(r.stored && r.depth == r.in.limits().Depth+1) {
 		return Value{}, errDepth
 	}
 	defer func() { r.depth-- }()
@@ -72,7 +77,7 @@ func (r *jsonReader) container(object bool) (Value, error) {
 		if err != nil {
 			return Value{}, err
 		}
-		if r.count++; r.count > r.in.limits().Elements {
+		if r.count++; r.count > r.in.limits().Elements && !r.stored {
 			return Value{}, errElements
 		}
 		e := entryOf(key, v)
@@ -92,10 +97,14 @@ func (in *Interp) decodeJSON(s string) (Value, error) {
 	if len(s) > in.limits().Bytes {
 		return Value{}, errBytes
 	}
+	return in.readJSON(s, false)
+}
+
+func (in *Interp) readJSON(s string, stored bool) (Value, error) {
 	if !json.Valid([]byte(s)) {
 		return Value{}, errJSON
 	}
-	r := &jsonReader{in: in, d: json.NewDecoder(strings.NewReader(s))}
+	r := &jsonReader{in: in, d: json.NewDecoder(strings.NewReader(s)), stored: stored}
 	r.d.UseNumber()
 	t, err := r.d.Token()
 	if err != nil {

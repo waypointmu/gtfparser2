@@ -134,6 +134,9 @@ func TestSaveAndLoadState(t *testing.T) {
 /test n := 5
 /test l := list_new(1, 2)
 /test s := set_new("a")
+/test r := ring_new(1), queue_push(r, 1)
+/test t := table_new("id"), table_put(t, map_new("id", 1))
+/test ps := list_new(patset_new()), ignored := 0
 /def greet = /echo hello %{name} %{*}
 /def -t"ping" -p3 p = pong
 /def -t"gag" -ag
@@ -157,7 +160,8 @@ func TestSaveAndLoadState(t *testing.T) {
 	b.out = nil
 	f.Exec("/greet x", engine.Source{})
 	f.Exec(`/test echo(strcat(n + 1, " ", list_len(l), " ", set_has(s, "a")))`, engine.Source{})
-	if got := strings.Join(b.out, "\n"); !strings.Contains(got, "|hello old man x") || !strings.Contains(got, "|6 2 1") {
+	f.Exec(`/test echo(strcat(queue_push(r, 2), " ", table_len(t), " ", whatis(list_get(ps, 0))))`, engine.Source{})
+	if got := strings.Join(b.out, "\n"); !strings.Contains(got, "|hello old man x") || !strings.Contains(got, "|6 2 1") || !strings.Contains(got, "|1 1 patset") {
 		t.Errorf("restored: %q\nstate: %s", got, saved.String())
 	}
 	f.Connected("w")
