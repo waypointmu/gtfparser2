@@ -11,8 +11,8 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/waypointmu/gtfparser2/internal/data"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/internal/data"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // The container kinds. They follow kRef so that "a constant of compiled code"

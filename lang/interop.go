@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Runtime is one language of the host, such as "lua" or "js". The engine calls

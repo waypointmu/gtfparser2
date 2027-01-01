@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // The library under test; taken before a test changes directory.

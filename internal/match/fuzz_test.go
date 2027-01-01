@@ -6,7 +6,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 // oracle is a second, plain implementation of globs without sets and brace

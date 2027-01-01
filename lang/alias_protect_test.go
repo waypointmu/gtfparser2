@@ -3,7 +3,7 @@ package lang
 import (
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // var_alias gives no way past /protect or /lockset (LANE-52, 53, 55, 57).

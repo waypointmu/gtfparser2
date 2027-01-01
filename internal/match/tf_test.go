@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 // TestAgainstTF compares random patterns with a running tf. It is skipped

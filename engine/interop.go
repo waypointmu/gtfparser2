@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // The host seam for other languages; see lang.Runtime.
 type (

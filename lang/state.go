@@ -24,8 +24,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/internal/data"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/internal/data"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // StateFormat is the version SaveState writes.

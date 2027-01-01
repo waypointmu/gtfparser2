@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // boundary is what a frame whose authority differs from its caller's has set

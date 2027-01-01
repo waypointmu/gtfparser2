@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // What a host asks of the engine: how a run ended, its processes and macros.

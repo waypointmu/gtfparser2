@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // "/( ... )" is /test of what the parentheses enclose (ENH-24).

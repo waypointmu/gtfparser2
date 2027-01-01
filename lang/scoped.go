@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // scopedVar holds the per-world bindings of one name. A variable that has none

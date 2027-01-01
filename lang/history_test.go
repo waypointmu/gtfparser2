@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Tests of docs/specification/core/12-keys-input-history-log.md HIST-01..08 by rule ID.

@@ -12,7 +12,7 @@ package lang
 import (
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // workspace is a world's context; nil is the system context. Whatever outlives

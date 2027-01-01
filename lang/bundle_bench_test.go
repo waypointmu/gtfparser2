@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 func gtflibBundle(b *testing.B) (dir string, files map[string][]byte, data []byte) {

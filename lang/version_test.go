@@ -15,24 +15,24 @@ func TestVersionLines(t *testing.T) {
 		want           string
 	}{
 		{"", "", Identity{},
-			"% gtfparser2 version 1.0.\n% Copyright (C) 2026 Rick Bird.\n% Engine: gtfparser2-1.0"},
+			"% gtfparser2 version 2.0.\n% Copyright (C) 2026 Rick Bird.\n% Engine: gtfparser2-2.0"},
 		{"main", "d3434", Identity{Name: "Example App", Version: "0.4.7-beta.4", Variant: "desktop", Branch: "main", Commit: "9a79e3f",
 			Year: 2026, Holder: "Rick Bird", Engine: "host", EngineVersion: "0.1.0", EngineBranch: "main", EngineCommit: "d718d05"},
 			"% Example App version 0.4.7-beta.4 [main:9a79e3f] (desktop).\n% Copyright (C) 2026 Rick Bird.\n" +
-				"% Engine: host-0.1.0 [main:d718d05], gtfparser2-1.0 [main:d3434]"},
+				"% Engine: host-0.1.0 [main:d718d05], gtfparser2-2.0 [main:d3434]"},
 		{"", "d3434", Identity{Name: "X", Commit: "abc"},
-			"% X [abc].\n% Engine: gtfparser2-1.0 [d3434]"},
+			"% X [abc].\n% Engine: gtfparser2-2.0 [d3434]"},
 		{"main", "", Identity{Holder: "H", Engine: "e", EngineCommit: "1"},
-			"% gtfparser2 version 1.0 [main].\n% Copyright (C) H.\n% Engine: e [1], gtfparser2-1.0 [main]"},
+			"% gtfparser2 version 2.0 [main].\n% Copyright (C) H.\n% Engine: e [1], gtfparser2-2.0 [main]"},
 		{"", "", Identity{Name: "X", Version: "2", Year: 2027, EngineVersion: "9"},
-			"% X version 2.\n% Copyright (C) 2027.\n% Engine: gtfparser2-1.0"},
+			"% X version 2.\n% Copyright (C) 2027.\n% Engine: gtfparser2-2.0"},
 	} {
 		Branch, Commit = x.branch, x.commit
 		in.SetIdentity(x.id)
 		if got := runLines(in, h, "/version"); got != x.want {
 			t.Errorf("%+v:\n%s\nwant:\n%s", x.id, got, x.want)
 		}
-		if got := runLines(in, h, "/ver"); got != cmp.Or(x.id.Version, "1.0") {
+		if got := runLines(in, h, "/ver"); got != cmp.Or(x.id.Version, "2.0") {
 			t.Errorf("/ver %+v: %q", x.id, got)
 		}
 	}
@@ -42,7 +42,7 @@ func TestVersionLines(t *testing.T) {
 func TestVersionReplaced(t *testing.T) {
 	in, h := newTest(nil)
 	in.RegisterCommand("version", func(in *Interp, _ string) Value { in.Run("/echo app"); return Int(1) })
-	if got := runLines(in, h, "/version\n/ver"); got != "app\n1.0" {
+	if got := runLines(in, h, "/version\n/ver"); got != "app\n2.0" {
 		t.Errorf("got %q", got)
 	}
 	in.RegisterCommand("ver", func(in *Interp, _ string) Value { in.Run("/echo short"); return Int(1) })

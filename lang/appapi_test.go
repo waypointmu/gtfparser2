@@ -59,11 +59,11 @@ func TestDisableAndHelp(t *testing.T) {
 
 func TestIdentity(t *testing.T) {
 	in, h := newTest(nil)
-	if got := runLines(in, h, "/version\n/ver"); !strings.HasPrefix(got, "% gtfparser2 version 1.0") || !strings.HasSuffix(got, "\n1.0") {
+	if got := runLines(in, h, "/version\n/ver"); !strings.HasPrefix(got, "% gtfparser2 version 2.0") || !strings.HasSuffix(got, "\n2.0") {
 		t.Errorf("no identity: %q", got)
 	}
 	in.SetIdentity(Identity{Name: "X", Version: "1.0", Variant: "v", Commit: "s", Year: 2026, Holder: "Rick Bird", Engine: "E", EngineVersion: "2"})
-	want := "% X version 1.0 [s] (v).\n% Copyright (C) 2026 Rick Bird.\n% Engine: E-2, " + joinSome(" ", "gtfparser2-1.0", wrapped("[", joinSome(":", Branch, Commit), "]"))
+	want := "% X version 1.0 [s] (v).\n% Copyright (C) 2026 Rick Bird.\n% Engine: E-2, " + joinSome(" ", "gtfparser2-2.0", wrapped("[", joinSome(":", Branch, Commit), "]"))
 	if got := runLines(in, h, "/version"); got != want {
 		t.Errorf("version: %q", got)
 	}

@@ -3,7 +3,7 @@ package engine
 // What the application supplies and asks for the platform variables, module
 // storage, unloading a script file and reading typed lines.
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 type (
 	// Platform fills %gtf_platform, %gtf_os and the rest.

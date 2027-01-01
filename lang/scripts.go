@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Budget limits what a script, or all scripts of a lane, may use. 0 is no

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 type host struct{ out []string }

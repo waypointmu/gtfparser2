@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // /for runs its passes with the engine's /for_range. slowfor is the

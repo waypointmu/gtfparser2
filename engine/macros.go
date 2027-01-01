@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 type (
 	// Definition is a macro as it stands.

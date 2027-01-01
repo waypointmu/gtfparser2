@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // menuClient answers /charset_menu: it takes the sets in allow.
@@ -134,9 +134,9 @@ func TestVersionIsNotOurs(t *testing.T) {
 // /ver is a version number vercmp() reads (IO-53, IO-54).
 func TestVerCompares(t *testing.T) {
 	e, h, _ := start(t)
-	for _, c := range []struct{ version, want string }{{"", "1.0 0"}, {"0.4.7-beta.4", "0.4.7-beta.4 -1"}} {
+	for _, c := range []struct{ version, want string }{{"", "2.0 0"}, {"0.4.7-beta.4", "0.4.7-beta.4 -1"}} {
 		e.SetIdentity(engine.Identity{Name: "X", Version: c.version})
-		other := "1.0 stable 0"
+		other := "2.0 stable 0"
 		if c.version != "" {
 			other = "0.4.7"
 		}

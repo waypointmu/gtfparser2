@@ -3,7 +3,7 @@ package engine_test
 import (
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // DBG-22: a disabled macro's trigger, hook and key do not run it.

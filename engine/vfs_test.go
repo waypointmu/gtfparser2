@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/engine/nullhost"
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine/nullhost"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // vhost is a host whose files are f alone, with no logger of its own.

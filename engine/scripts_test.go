@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 func scriptEngine(t *testing.T, script string) (*engine.Engine, *host, *vfs.Mem) {

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/engine/refhost"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine/refhost"
 )
 
 func TestPlatformAndStorage(t *testing.T) {
@@ -30,7 +30,7 @@ func TestIdentity(t *testing.T) {
 	defer h.Close()
 	h.Engine.TypeIn(engine.System, "/version")
 	got := h.View(engine.System)
-	if !strings.HasPrefix(got, "% refhost (terminal).\n% Engine: gtfparser2-1.0") {
+	if !strings.HasPrefix(got, "% refhost (terminal).\n% Engine: gtfparser2-2.0") {
 		t.Errorf("got %q", got)
 	}
 }

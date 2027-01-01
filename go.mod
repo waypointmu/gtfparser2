@@ -1,4 +1,4 @@
-module github.com/waypointmu/gtfparser2
+module github.com/waypointmu/gtfparser2/v2
 
 go 1.24
 

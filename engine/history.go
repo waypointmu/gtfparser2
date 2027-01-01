@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // The history seam. The engine records the lines a world sends (ProcessLine),
 // its own output, what is typed and /recordline. A client that keeps history

@@ -36,9 +36,9 @@ A session shows what happens:
 
 ```session
 > /version
-% gtfparser2 version 1.0.
+% gtfparser2 version 2.0.
 % Copyright (C) 2026 Rick Bird.
-% Engine: gtfparser2-1.0
+% Engine: gtfparser2-2.0
 ```
 
 | Mark | Meaning |

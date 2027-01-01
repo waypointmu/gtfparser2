@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 type savedJail struct {

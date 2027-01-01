@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 func TestSourceRegistry(t *testing.T) {

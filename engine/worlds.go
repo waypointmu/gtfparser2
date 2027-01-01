@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // The ways a change to the world database is refused, besides ErrWorldName,

@@ -6,7 +6,7 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 // The functions the language tests need. The full set is wave 3; each group

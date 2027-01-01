@@ -14,9 +14,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 const maxBundles = 64

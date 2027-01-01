@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // A file is one file however it is reached, within a run too.

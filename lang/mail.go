@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // MailHost is a Host that can watch mailboxes. files is what scripts name

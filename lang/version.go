@@ -11,14 +11,14 @@ import (
 )
 
 // Version is this library's version, as /version and %version say it.
-const Version = "1.0"
+const Version = "2.0"
 
-const modulePath = "github.com/waypointmu/gtfparser2"
+const modulePath = "github.com/waypointmu/gtfparser2/v2"
 
 // Branch and Commit name the source this library was built from. A build sets
 // them with
 //
-//	-ldflags "-X github.com/waypointmu/gtfparser2/lang.Branch=main -X github.com/waypointmu/gtfparser2/lang.Commit=abc1234"
+//	-ldflags "-X github.com/waypointmu/gtfparser2/v2/lang.Branch=main -X github.com/waypointmu/gtfparser2/v2/lang.Commit=abc1234"
 //
 // Without that the commit comes from Go's build information, which has no
 // branch.

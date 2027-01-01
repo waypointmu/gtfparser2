@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // TaskKind is what a task is.

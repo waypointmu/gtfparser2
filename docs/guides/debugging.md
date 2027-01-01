@@ -40,9 +40,9 @@ package main
 import (
 	"fmt"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/lang"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/lang"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 type app struct{}

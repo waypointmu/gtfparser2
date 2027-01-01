@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // Effect is one thing a test would have done.

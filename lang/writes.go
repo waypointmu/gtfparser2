@@ -11,7 +11,7 @@ import (
 	"io"
 	"slices"
 
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // pendingWrite is text still to be appended to one file.

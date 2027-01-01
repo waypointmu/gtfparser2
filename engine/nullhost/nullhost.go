@@ -13,9 +13,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // Call is one call the engine made of a seam.

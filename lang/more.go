@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // extState is what these built-ins keep between calls.

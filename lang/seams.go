@@ -1,6 +1,6 @@
 package lang
 
-import "github.com/waypointmu/gtfparser2/vfs"
+import "github.com/waypointmu/gtfparser2/v2/vfs"
 
 // The interfaces through which lang uses the host and pattern/. Permissions
 // come from perm/.

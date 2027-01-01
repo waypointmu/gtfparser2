@@ -45,7 +45,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 type app struct{}
@@ -95,7 +95,7 @@ only the sequences of its own table, which `PressKey` runs.
 A folder of scripts can be shipped as one `.gtfx` file:
 
 ```sh
-go run github.com/waypointmu/gtfparser2/cmd/gtfx pack -name mylib -version 1.0 -entry main.tf -o mylib.gtfx mylib/
+go run github.com/waypointmu/gtfparser2/v2/cmd/gtfx pack -name mylib -version 1.0 -entry main.tf -o mylib.gtfx mylib/
 ```
 
 `gtfx list mylib.gtfx` shows what is inside. A script or person runs `/load mylib.gtfx`: the entry file

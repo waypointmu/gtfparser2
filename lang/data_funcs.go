@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/internal/data"
+	"github.com/waypointmu/gtfparser2/v2/internal/data"
 )
 
 type dataFunc = func(c *Call, a []Value) (Value, error)

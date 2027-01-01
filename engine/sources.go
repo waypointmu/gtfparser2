@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // Queries on the source registry: what was loaded, and where each thing the
 // engine holds came from. All results are copies.

@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/internal/data"
+	"github.com/waypointmu/gtfparser2/v2/internal/data"
 )
 
 // Ceilings are limits an application sets and no script can raise (ENH-08).

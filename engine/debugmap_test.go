@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/lang"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/lang"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // The debugger points at lines of the file a macro was loaded from, whatever

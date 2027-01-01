@@ -5,7 +5,7 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"github.com/waypointmu/gtfparser2/attr"
+	"github.com/waypointmu/gtfparser2/v2/attr"
 	"io/fs"
 	"os"
 	"path/filepath"

@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // globals are the set globals a pattern matches, sorted, that who may read.

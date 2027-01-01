@@ -5,13 +5,13 @@ package lang
 
 import (
 	"fmt"
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/width"
 	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // inputLine is the host's input line, the cursor kept inside it.

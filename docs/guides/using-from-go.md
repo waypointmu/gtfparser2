@@ -1,7 +1,7 @@
 # Using the library from a Go app
 
 ```sh
-go get github.com/waypointmu/gtfparser2
+go get github.com/waypointmu/gtfparser2/v2
 ```
 
 You give the engine two things: somewhere to show text and somewhere to send it. This is the whole
@@ -13,7 +13,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 type app struct{}

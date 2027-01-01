@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/engine/hosttest"
-	"github.com/waypointmu/gtfparser2/engine/refhost"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine/hosttest"
+	"github.com/waypointmu/gtfparser2/v2/engine/refhost"
 )
 
 // server is a fake world that keeps the lines it is sent.

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 var updateKeys = flag.Bool("update-keys", false, "rewrite testdata/bindings.txt")

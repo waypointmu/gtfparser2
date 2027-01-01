@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 func TestSockets(t *testing.T) {

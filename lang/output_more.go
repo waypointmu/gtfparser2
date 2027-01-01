@@ -7,7 +7,7 @@ package lang
 import (
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/attr"
+	"github.com/waypointmu/gtfparser2/v2/attr"
 )
 
 // decodeAttr takes the @{...} codes out of s; "@@" is "@". The result has no

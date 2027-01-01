@@ -8,13 +8,13 @@ package lang
 import (
 	"errors"
 	"fmt"
-	"github.com/waypointmu/gtfparser2/attr"
+	"github.com/waypointmu/gtfparser2/v2/attr"
 	"math"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/internal/data"
+	"github.com/waypointmu/gtfparser2/v2/internal/data"
 )
 
 // HistoryKind names a history.

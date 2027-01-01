@@ -3,7 +3,7 @@ package engine
 import (
 	"time"
 
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // Mail is the optional seam of an application that can watch mailboxes. The

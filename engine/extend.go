@@ -1,8 +1,8 @@
 package engine
 
 import (
-	"github.com/waypointmu/gtfparser2/lang"
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/lang"
+	"github.com/waypointmu/gtfparser2/v2/width"
 )
 
 // CommandFunc is a command the application adds. args is the text after the

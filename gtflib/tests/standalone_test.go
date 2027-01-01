@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 var loads = regexp.MustCompile(`/(?:load|require)(?:once)?(?: +-[a-z]+)* +([A-Za-z0-9_-]+\.tf)`)

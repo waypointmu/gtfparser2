@@ -24,8 +24,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/lang"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/lang"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Types shared with package lang.

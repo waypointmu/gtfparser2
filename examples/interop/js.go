@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/go-quickjs/go-quickjs"
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 type jsRealm struct {

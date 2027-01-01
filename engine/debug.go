@@ -9,7 +9,7 @@ package engine
 import (
 	"slices"
 
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // Types of package lang that a debugger uses.

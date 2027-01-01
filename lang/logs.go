@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/attr"
+	"github.com/waypointmu/gtfparser2/v2/attr"
 )
 
 // NoLogHost is for a Host that forwards LogHost to something that may not be

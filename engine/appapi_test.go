@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
-	"github.com/waypointmu/gtfparser2/engine/nullhost"
+	"github.com/waypointmu/gtfparser2/v2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine/nullhost"
 )
 
 func TestAppSettings(t *testing.T) {

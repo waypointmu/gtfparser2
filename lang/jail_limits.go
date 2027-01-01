@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // JailLimits is what each jail may use. 0 in Budget is no limit; 0 SendRate is

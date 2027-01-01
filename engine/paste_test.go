@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // /paste and /cat of the library read the lines typed after them (IO-30..48).

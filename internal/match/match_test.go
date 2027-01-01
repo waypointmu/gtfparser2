@@ -7,7 +7,7 @@ import (
 	"unicode"
 
 	pcre "github.com/waypointmu/go-pcre"
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 type row struct {

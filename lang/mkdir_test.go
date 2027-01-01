@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // A host without a shell makes a directory, the owner's alone, and writes in it.

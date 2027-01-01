@@ -24,9 +24,9 @@ The application, copyright and engine. `/ver` (from the library) gives the numbe
 
 ```session
 > /version
-% gtfparser2 version 1.0.
+% gtfparser2 version 2.0.
 % Copyright (C) 2026 Rick Bird.
-% Engine: gtfparser2-1.0
+% Engine: gtfparser2-2.0
 ```
 
 ## /ver
@@ -39,7 +39,7 @@ Prints just the version number.
 
 ```session
 > /ver
-1.0
+2.0
 ```
 
 ## /features

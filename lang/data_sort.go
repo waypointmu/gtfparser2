@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 type order struct {

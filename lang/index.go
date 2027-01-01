@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 // The literal index: most triggers have a piece of text every matching line

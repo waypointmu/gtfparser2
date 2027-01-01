@@ -1,6 +1,6 @@
 package lang
 
-import "github.com/waypointmu/gtfparser2/internal/match"
+import "github.com/waypointmu/gtfparser2/v2/internal/match"
 
 // matchPatterns is internal/match as the engine's pattern compiler.
 type matchPatterns struct{ cache *match.Cache }

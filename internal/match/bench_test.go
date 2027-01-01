@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/internal/match"
+	"github.com/waypointmu/gtfparser2/v2/internal/match"
 )
 
 const benchLine = "[chat] Zaphod Beeblebrox tells you, 'meet me at the Restaurant at the End of the Universe'"

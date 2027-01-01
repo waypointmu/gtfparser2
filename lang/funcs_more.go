@@ -3,8 +3,8 @@ package lang
 // Strings, math and introspection (core/17-functions-general.md).
 
 import (
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/width"
 	"math"
 	"math/rand/v2"
 	"os"

@@ -18,7 +18,7 @@ import (
 	"sync"
 
 	lua "github.com/waypointmu/gopher-lua"
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // stopper is the Interrupt of both adapters.

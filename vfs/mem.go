@@ -8,7 +8,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Mem is a file system in memory. It never touches the disk. Parent

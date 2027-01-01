@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/waypointmu/gtfparser2/attr"
+	"github.com/waypointmu/gtfparser2/v2/attr"
 )
 
 // styling is the attributes of one string value. It is not changed once made.

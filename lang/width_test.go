@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/width"
 )
 
 type lineHost struct {

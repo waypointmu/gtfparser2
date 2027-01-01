@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // A breakpoint holds a run given to Submit, whichever kind of work it is, until

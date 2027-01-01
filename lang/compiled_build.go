@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
 )
 
 // CompileOptions says how to build a compiled bundle.

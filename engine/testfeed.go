@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // What Debugger.TestLine, TestType and DryRun give (DBG-20, DBG-21).
 type (

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/attr"
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/attr"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // gameLine handles a line received from a connected world: triggers run, then

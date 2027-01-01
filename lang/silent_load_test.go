@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // /load -s drops the notices of redefinition and conflict, and only those,

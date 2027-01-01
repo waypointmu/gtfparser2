@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/waypointmu/gtfparser2/vfs"
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/width"
 )
 
 // makePrivate is file_private(path): the file is left to its owner. 0 if the

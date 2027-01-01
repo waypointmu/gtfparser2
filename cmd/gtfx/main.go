@@ -20,8 +20,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 const usage = "usage: gtfx pack [-name n] [-version v] [-entry file] [-add file] -o out.gtfx dir\n       gtfx compile [the same] [-strip] -o out.gtfx dir\n       gtfx list file.gtfx"

@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // The translation seam. The engine translates nothing: an application may, and
 // scripts then use op_translate() with /await or /async.

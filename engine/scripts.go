@@ -1,6 +1,6 @@
 package engine
 
-import "github.com/waypointmu/gtfparser2/lang"
+import "github.com/waypointmu/gtfparser2/v2/lang"
 
 // Budget limits what a script, or all scripts of a lane, may use (DBG-60).
 type Budget = lang.Budget

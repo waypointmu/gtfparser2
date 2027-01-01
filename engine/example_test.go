@@ -6,7 +6,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 // app is the least an application needs: the Display and Network seams.

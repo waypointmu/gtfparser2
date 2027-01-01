@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Suspension (SEAM-RUN-05, -20 to -23). A run begun by a Start call may stop

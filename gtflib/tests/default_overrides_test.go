@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/engine"
+	"github.com/waypointmu/gtfparser2/v2/engine"
 )
 
 var replaceable = strings.Fields("tick_warn tick_action proxy_connect proxy_command complete _complete_from_list " +

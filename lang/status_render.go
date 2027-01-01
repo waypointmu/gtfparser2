@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/waypointmu/gtfparser2/attr"
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/attr"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // RenderStatus is row drawn width columns wide, as in.Width measures them.

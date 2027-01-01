@@ -15,7 +15,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // SetFS gives the engine its file system. With a complete one (vfs.FS) other

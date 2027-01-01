@@ -25,7 +25,7 @@ import (
 	"io"
 	"io/fs"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Info is what the engine and the ownership checks need of one path element:

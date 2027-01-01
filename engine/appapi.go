@@ -5,7 +5,7 @@ package engine
 // of the same name of lang.Interp.
 
 import (
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 type (

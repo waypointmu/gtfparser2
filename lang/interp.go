@@ -5,7 +5,7 @@ package lang
 import (
 	"errors"
 	"fmt"
-	"github.com/waypointmu/gtfparser2/width"
+	"github.com/waypointmu/gtfparser2/v2/width"
 	"hash/maphash"
 	"io/fs"
 	"path/filepath"
@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
-	"github.com/waypointmu/gtfparser2/vfs"
+	"github.com/waypointmu/gtfparser2/v2/perm"
+	"github.com/waypointmu/gtfparser2/v2/vfs"
 )
 
 // Interp is one script engine. One goroutine owns it; only Interrupt may be

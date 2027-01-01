@@ -2,7 +2,7 @@
 
 package vfs
 
-import "github.com/waypointmu/gtfparser2/perm"
+import "github.com/waypointmu/gtfparser2/v2/perm"
 
 // Disk is the real file system, the engine's default. Ownership says how user
 // and group ids rank; the zero value is perm.OS's default.

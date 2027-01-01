@@ -9,8 +9,8 @@ package engine
 //	err = e.LoadFile(entry, engine.Source{})
 
 import (
-	"github.com/waypointmu/gtfparser2/bundle"
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/bundle"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 // BundleInfo describes a mounted bundle.

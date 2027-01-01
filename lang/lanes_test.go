@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // secFS is a file system whose files under /adm are the administrator's.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/waypointmu/gtfparser2/perm"
+	"github.com/waypointmu/gtfparser2/v2/perm"
 )
 
 // Tests of docs/specification/core/20-data-structures.md by rule ID. None of these

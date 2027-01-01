@@ -1,6 +1,6 @@
 package lang
 
-import "github.com/waypointmu/gtfparser2/perm"
+import "github.com/waypointmu/gtfparser2/v2/perm"
 
 // State of the additions: platform variables (platform.go), per-module storage
 // (storage.go), /ondone (ondone.go), /unload (unload.go) and reading typed

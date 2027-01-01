@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/waypointmu/gtfparser2/lang"
+	"github.com/waypointmu/gtfparser2/v2/lang"
 )
 
 var testWorld = lang.WorldDef{Name: "w", Host: "127.0.0.1", Port: "<port>"} // as the runner writes the recorded one
