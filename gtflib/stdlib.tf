@@ -92,9 +92,6 @@
 /unset gtf_first
 /unset gtf_first_taken
 /unset gtf_first_heads
-;; Empty status fields are blank rather than tf's underscores, unless the
-;; person's files, which load later, say otherwise.
-/(status_pad := " ")
 
 ;;; /load -s end
 ;; The site file, after the base; a missing one is silent (BAS-05).

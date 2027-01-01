@@ -89,10 +89,10 @@ func TestCommandsAreThere(t *testing.T) {
 	}
 }
 
-// STA: empty fields are blank, and a person's own padding stands.
+// STA: the library leaves the padding of the status line as the engine has it.
 func TestStatusPadding(t *testing.T) {
 	e, _, _ := start(t)
-	if got := e.Var("status_pad"); got != " " {
+	if got := e.Var("status_pad"); got != "_" {
 		t.Errorf("status_pad: %q", got)
 	}
 }

@@ -101,7 +101,7 @@ func TestActivityField(t *testing.T) {
 	a.text("Two Words")
 	a.field("Cee:2 Bee:1 Two Word:1")
 	row, _ := a.e.StatusRow(0, 100, nil)
-	if !strings.Contains(row, "Home        (Cee:2 Bee:1 Two Word:1)") || strings.Contains(row, "Active") {
+	if !strings.Contains(row, "Home________(Cee:2 Bee:1 Two Word:1)") || strings.Contains(row, "Active") {
 		t.Errorf("status %q", row)
 	}
 
